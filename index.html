@@ -137,6 +137,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
     <div class="err" id="lg-err"></div>
     <button class="btn" id="lg-btn">Login</button>
     <p class="mut sm" style="text-align:center;margin:14px 0 4px">First time? Log in with your mobile number and the password <b style="color:var(--gold2)">math@2027</b>. You'll then set your own password.</p>
+    <p class="xs mut" style="text-align:center;margin:8px 0 0">Your name and mobile number are shared with the app admin.</p>
     <p class="xs" style="text-align:center;margin:8px 0 0"><a href="#" id="lg-forgot" style="color:var(--mut)">Forgot password?</a></p>
   </div>
 </section>
@@ -273,24 +274,29 @@ function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove(
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ---------- login ---------- */
-$('#lg-btn').onclick=()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
-  if(!/^[6-9]\d{9}$/.test(m))return e.textContent='Enter a valid 10-digit mobile number.';
+const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkdG5pa21zeHllamltdnVkenZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MzU5NzUsImV4cCI6MjEwOTUxMTk3NX0.3vmEUx7f6XsXROfyIFcLr6zqO4jhd7dapenBy17BZXk';
+async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
+const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
+function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
+async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const r=await rpc('apt_save_attempt',{p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans});if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  data.pending=left;saveData()}
+$('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
+  if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
   if(!p)return e.textContent='Enter your password.';
-  const U=users();
-  if(!U[m]){if(p!==DEF_PW)return e.textContent='New user? Use the first-time password math@2027.';U[m]={name:'',h:pwh(m,DEF_PW),must:1};LS.set('ad25_users',U)}
-  if(U[m].h!==pwh(m,p))return e.textContent='Wrong password.';
-  e.textContent='';login(m)};
+  const b=$('#lg-btn');b.disabled=true;b.textContent='Logging in…';e.textContent='';
+  try{const r=await rpc('apt_login',{p_mobile:m,p_pw:p});if(!r.ok){e.textContent=ERR[r.err]||'Login failed.';return}
+    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});mergeAtt(r.attempts);
+    if(r.must){$('#su-name').value=r.name||'';go('setup')}else{flush();afterLogin()}}
+  catch(x){e.textContent='No internet. Connect to the internet to log in (needed once).'}
+  finally{b.disabled=false;b.textContent='Login'}};
 $('#lg-pw').onkeydown=e=>{if(e.key==='Enter')$('#lg-btn').click()};
-$('#lg-forgot').onclick=e=>{e.preventDefault();const m=$('#lg-mob').value.trim();if(!/^[6-9]\d{9}$/.test(m))return $('#lg-err').textContent='Type your mobile number first, then tap Forgot password.';
-  const U=users();if(!U[m])return $('#lg-err').textContent='This number has not logged in on this phone yet. Use math@2027.';
-  sheet(`<div class="h3">Reset password?</div><p class="mut sm">Your password for +91 ${m} will be reset to <b style="color:var(--gold2)">math@2027</b> on this phone. Your scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="rs-ok">Reset</button></div>`);
-  $('#rs-ok').onclick=()=>{U[m].h=pwh(m,DEF_PW);U[m].must=1;LS.set('ad25_users',U);closeSheet();toast('Password reset. Log in with math@2027.');$('#lg-pw').value='';$('#lg-pw').focus()}};
-function login(m){const U=users();user={m,...U[m]};LS.set('ad25_sess',m);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});
-  if(U[m].must){$('#su-name').value=U[m].name||'';go('setup')}else afterLogin()}
-$('#su-btn').onclick=()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').value,p2=$('#su-pw2').value,e=$('#su-err');
+$('#lg-forgot').onclick=e=>{e.preventDefault();sheet(`<div class="h3">Forgot password?</div><p class="mut sm">Please ask the app admin to reset your password. After the reset, log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Your scores are kept.</p><button class="btn" onclick="closeSheet()">OK</button>`)};
+$('#su-btn').onclick=async()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').value,p2=$('#su-pw2').value,e=$('#su-err');
   if(n.length<2)return e.textContent='Please enter your name.';if(p.length<6)return e.textContent='Password must be at least 6 characters.';
   if(p===DEF_PW)return e.textContent='Choose a password different from math@2027.';if(p!==p2)return e.textContent='Passwords do not match.';
-  const U=users();U[user.m]={name:n,h:pwh(user.m,p),must:0};LS.set('ad25_users',U);user={m:user.m,...U[user.m]};afterLogin()};
+  try{const r=await rpc('apt_set_profile',{p_mobile:user.m,p_token:user.t,p_name:n,p_pw:p});if(!r.ok)return e.textContent=ERR[r.err]||'Could not save.';
+    user.name=n;user.must=false;LS.set('ad25_sess',user);afterLogin()}catch(x){e.textContent='No internet. Please connect and try again.'}};
 function afterLogin(){if(data.cur&&data.cur.end>Date.now()-5000&&!data.cur.done){resumeExam();return}go('home')}
 $('#logout').onclick=()=>{LS.set('ad25_sess',null);user=null;$('#lg-pw').value='';go('login')};
 
@@ -382,7 +388,7 @@ function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).len
 function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;const qs=ex.qs;let cr=0,w=0;
   qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
   const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date};
-  res.qs=qs;if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'){data.lastP=res}else data.att[c.key]=res;
+  res.qs=qs;if(c.mode==='daily'){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'){data.lastP=res}else data.att[c.key]=res;
   c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'?'LASTP':c.key)}
 
 /* ---------- result ---------- */
@@ -452,9 +458,10 @@ function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — con
 
 /* ---------- profile ---------- */
 function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
-$('#cp-btn').onclick=()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');const U=users();
-  if(U[user.m].h!==pwh(user.m,o))return e.textContent='Current password is wrong.';if(n.length<6)return e.textContent='New password must be at least 6 characters.';
-  U[user.m].h=pwh(user.m,n);LS.set('ad25_users',U);$('#cp-old').value=$('#cp-new').value='';e.textContent='';toast('Password updated')};
+$('#cp-btn').onclick=async()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');
+  if(n.length<6)return e.textContent='New password must be at least 6 characters.';
+  try{const r=await rpc('apt_change_pw',{p_mobile:user.m,p_token:user.t,p_old:o,p_new:n});if(!r.ok)return e.textContent=r.err==='wrong'?'Current password is wrong.':(ERR[r.err]||'Could not update.');
+    $('#cp-old').value=$('#cp-new').value='';e.textContent='';toast('Password updated')}catch(x){e.textContent='No internet. Please connect and try again.'}};
 
 /* ---------- sheet ---------- */
 function sheet(h){$('#sheet').innerHTML=h;$('#modal').style.display='flex'}
@@ -469,7 +476,10 @@ if(!standalone)setTimeout(()=>{$('#install-card').style.display='block'},1500);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
 
 /* ---------- boot ---------- */
-(function(){const m=LS.get('ad25_sess',null);const U=users();if(m&&U[m]&&!U[m].must)login(m);else go('login')})();
+(function(){const S=LS.get('ad25_sess',null);if(S&&S.t&&!S.must){user=S;data=LS.get('ad25_d_'+S.m,{att:{},ts:{},cur:null});afterLogin();
+  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);flush();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
+  else go('login')})();
+addEventListener('online',()=>flush());
 </script>
 </body>
 </html>
