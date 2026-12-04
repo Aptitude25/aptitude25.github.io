@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aptitude Daily 25</title>
+<meta name="description" content="Daily 25-question Arithmetic & Reasoning paper for Civils (CSAT), Groups, SSC and Bank Clerk/PO with explanations, shortcuts and PDF downloads.">
+<meta name="theme-color" content="#070b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aptitude 25">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="engine.js"></script>
+<style>
+:root{--bg:#070b1f;--card:#10173a;--card2:#172050;--gold:#f6c453;--gold2:#ffe39a;--teal:#34e0c1;--red:#ff6b81;--blue:#7aa2ff;--txt:#eef1ff;--mut:#9aa3c7;--line:rgba(246,196,83,.18);--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 520px at 0% -10%,#2b1d63 0,transparent 60%),radial-gradient(800px 480px at 110% 5%,#0c4d5c 0,transparent 55%),radial-gradient(700px 600px at 50% 120%,#3a2a08 0,transparent 60%),var(--bg);background-attachment:fixed;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 0}
+.view{display:none;animation:fade .35s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.brand{font-family:Cinzel,serif;font-weight:800;letter-spacing:.06em;background:linear-gradient(100deg,#fff6d8,var(--gold) 40%,#c98b1a 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px);margin-bottom:14px}
+.mut{color:var(--mut)}.sm{font-size:.82rem}.xs{font-size:.72rem}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:600;font-size:1rem;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,#d99a22);box-shadow:0 10px 24px -10px rgba(246,196,83,.7);width:100%;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,#8ff5e2,var(--teal));color:#002a22;box-shadow:0 10px 24px -12px rgba(52,224,193,.7)}
+.btn.sm{padding:9px 12px;font-size:.82rem;border-radius:11px;width:auto}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.field{margin:12px 0}.field label{display:block;font-size:.8rem;color:var(--mut);margin:0 0 6px 4px}
+.inp{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,26,.6);color:var(--txt);font:inherit;font-size:1.05rem;outline:none}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,196,83,.18)}
+.prefix{display:flex;align-items:center;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,26,.6)}
+.prefix span{padding:0 4px 0 16px;color:var(--gold);font-weight:600}.prefix .inp{border:0;background:transparent;box-shadow:none}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em;margin:6px 4px}
+/* login */
+.hero-login{text-align:center;padding:34px 8px 10px}
+.logo{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;background:conic-gradient(from 200deg,#f6c453,#ffe39a,#c98b1a,#f6c453);box-shadow:0 0 0 6px rgba(246,196,83,.12),0 20px 50px -10px rgba(246,196,83,.5);font-family:Cinzel,serif;font-weight:800;font-size:1.9rem;color:#20160a}
+.hero-login h1{font-size:2rem;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 2px}
+.chip{font-size:.72rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(246,196,83,.07)}
+/* home */
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.today{position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1d66 0%,#162a6b 45%,#0b3d4d 100%);border:1px solid rgba(246,196,83,.35)}
+.today:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.35),transparent 70%)}
+.today h2{margin:2px 0 4px;font-size:1.5rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(246,196,83,.15);color:var(--gold2)}
+.meta{display:flex;gap:14px;margin:12px 0 16px;font-size:.85rem;color:#cfd6ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--gold2)}.stat span{font-size:.68rem;color:var(--mut)}
+.h3{font-size:1rem;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.bar{margin:9px 0}.bar .lbl{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px}
+.bar .tr{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar .fl{height:100%;border-radius:9px}
+/* archive */
+.day{display:flex;align-items:center;gap:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px}
+.dbox{width:54px;text-align:center;border-radius:12px;padding:6px 0;background:rgba(246,196,83,.1)}
+.dbox b{display:block;font-size:1.3rem;color:var(--gold2);line-height:1.1}.dbox span{font-size:.65rem;color:var(--mut);text-transform:uppercase}
+.day .info{flex:1;min-width:0}.day .acts{display:flex;flex-direction:column;gap:6px}
+.st{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-block;margin-top:4px}
+.st.ok{background:rgba(52,224,193,.15);color:var(--teal)}.st.miss{background:rgba(255,107,129,.13);color:var(--red)}.st.new{background:rgba(122,162,255,.15);color:var(--blue)}
+.pdfb{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold2);border-radius:10px;padding:7px 10px;font-size:.74rem;font-weight:600;white-space:nowrap}
+/* practice */
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.seg button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);padding:8px 14px;border-radius:999px;font-size:.82rem}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1300;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp{text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:var(--txt);border-radius:16px;padding:14px 12px;min-height:86px}
+.tp b{display:block;font-size:.9rem;margin-bottom:4px}.tp span{font-size:.7rem;color:var(--mut)}
+/* exam */
+.ebar{position:sticky;top:0;z-index:5;background:rgba(7,11,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px calc(10px)}
+.ebar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;color:var(--gold2);padding:6px 12px;border-radius:12px;background:rgba(246,196,83,.12)}
+.timer.low{color:#fff;background:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.prog{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:8px;overflow:hidden;max-width:560px;margin-left:auto;margin-right:auto}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.qno{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qt{font-size:1.06rem;line-height:1.6;white-space:pre-wrap;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:.98rem;transition:all .15s}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.08);color:var(--gold2)}
+.opt.sel{border-color:var(--gold);background:rgba(246,196,83,.13)}.opt.sel .l{background:var(--gold);color:#1b1300}
+.opt.right{border-color:var(--teal);background:rgba(52,224,193,.12)}.opt.right .l{background:var(--teal);color:#002a22}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,129,.12)}.opt.wrong .l{background:var(--red);color:#fff}
+table.dt{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:.82rem}
+table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table.dt tr:first-child td{background:rgba(246,196,83,.12);color:var(--gold2);font-weight:600}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-weight:600}
+.pal .a{background:rgba(52,224,193,.18);border-color:var(--teal)}.pal .m{background:rgba(160,120,255,.25);border-color:#a078ff}.pal .c{outline:2px solid var(--gold)}
+.legend{display:flex;gap:12px;font-size:.72rem;color:var(--mut);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* result */
+.ring{width:150px;height:150px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring div{width:118px;height:118px;border-radius:50%;background:#0d1433;display:grid;place-items:center;text-align:center}
+.ring b{font-size:2rem;color:var(--gold2);line-height:1}.ring span{font-size:.75rem;color:var(--mut)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.exp{margin-top:6px;padding:12px;border-radius:14px;background:rgba(52,224,193,.07);border:1px solid rgba(52,224,193,.25);font-size:.88rem;line-height:1.55;white-space:pre-wrap}
+.sc{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(246,196,83,.08);border:1px dashed rgba(246,196,83,.45);font-size:.85rem}
+.rq{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(9,13,36,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{background:none;border:0;color:var(--mut);font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+.nav button svg{width:23px;height:23px}.nav button.on{color:var(--gold)}
+.foot{text-align:center;font-size:.75rem;color:var(--mut);margin:18px 0 6px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1d2656;border:1px solid var(--gold);color:var(--txt);padding:10px 18px;border-radius:14px;font-size:.88rem;z-index:30;display:none;max-width:90%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.modal .sheet{width:100%;max-width:560px;background:#0f1638;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="ebar hide" id="ebar"><div class="in"><button class="pdfb" id="quit">✕</button><div style="flex:1"><div style="font-weight:600;font-size:.9rem" id="e-title">Paper</div><div class="xs mut" id="e-sub">Q 1 of 25</div></div><div class="timer" id="timer">30:00</div></div><div class="prog"><i id="progbar" style="width:0"></i></div></div>
+<div class="wrap">
+
+<!-- LOGIN -->
+<section class="view" id="v-login">
+  <div class="hero-login">
+    <div class="logo">25</div>
+    <h1 class="brand">APTITUDE DAILY</h1>
+    <div class="mut sm">Arithmetic &amp; Reasoning · a fresh 25-question paper every day</div>
+    <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC / TSPSC Groups</span><span class="chip">SSC</span><span class="chip">Bank Clerk &amp; PO</span></div>
+  </div>
+  <div class="card">
+    <div class="field"><label>Mobile number</label><div class="prefix"><span>+91</span><input id="lg-mob" class="inp" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"></div></div>
+    <div class="field"><label>Password</label><input id="lg-pw" class="inp" type="password" placeholder="Password" autocomplete="current-password"></div>
+    <div class="err" id="lg-err"></div>
+    <button class="btn" id="lg-btn">Login</button>
+    <p class="mut sm" style="text-align:center;margin:14px 0 4px">First time? Log in with your mobile number and the password <b style="color:var(--gold2)">math@2027</b>. You'll then set your own password.</p>
+    <p class="xs" style="text-align:center;margin:8px 0 0"><a href="#" id="lg-forgot" style="color:var(--mut)">Forgot password?</a></p>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="view" id="v-setup">
+  <div class="hero-login"><div class="logo">25</div><h1 class="brand" style="font-size:1.6rem">WELCOME</h1><div class="mut sm">Set up your profile</div></div>
+  <div class="card">
+    <div class="field"><label>Your name</label><input id="su-name" class="inp" placeholder="Name"></div>
+    <div class="field"><label>New password (min 6 characters)</label><input id="su-pw" class="inp" type="password" placeholder="New password"></div>
+    <div class="field"><label>Confirm password</label><input id="su-pw2" class="inp" type="password" placeholder="Confirm password"></div>
+    <div class="err" id="su-err"></div>
+    <button class="btn" id="su-btn">Save &amp; continue</button>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="avatar" id="h-av">A</div></div>
+  <div class="card today">
+    <span class="badge">Today's paper</span>
+    <h2 class="brand" id="t-date">—</h2>
+    <div class="meta"><span>📝 25 Questions</span><span>⏱ 30 Min</span><span>➖ ⅓ negative</span></div>
+    <div id="t-act"></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="s-streak">0</b><span>Day streak</span></div>
+    <div class="stat"><b id="s-done">0</b><span>Papers</span></div>
+    <div class="stat"><b id="s-avg">–</b><span>Avg /25</span></div>
+    <div class="stat"><b id="s-acc">–</b><span>Accuracy</span></div>
+  </div>
+  <div class="card" id="install-card" style="display:none">
+    <div class="h3">📲 Install app</div>
+    <div class="mut sm" id="install-txt">Add Aptitude Daily to your home screen for one-tap access and offline use.</div>
+    <button class="btn teal" id="install-btn" style="margin-top:12px">Install</button>
+  </div>
+  <div class="card">
+    <div class="h3">Topic strength <span class="xs mut">weakest first</span></div>
+    <div id="bars"><div class="mut sm">Attempt a paper to see your strong and weak topics.</div></div>
+  </div>
+  <div class="card">
+    <div class="h3">Recent papers <button class="pdfb" onclick="go('archive')">See all</button></div>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="view" id="v-archive">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">ALL PAPERS</div><div class="mut xs">Missed a day? Take it now or download the PDF with explanations.</div></div></div>
+  <div id="arch"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">PRACTICE</div><div class="mut xs">10 new questions per topic, every time</div></div></div>
+  <div class="seg" id="exseg"></div>
+  <button class="btn" id="mix-btn" style="margin-bottom:14px">⚡ Mixed practice (10 questions)</button>
+  <div class="grid2" id="topics"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile">
+  <div class="top"><div class="brand" style="font-size:1.4rem">PROFILE</div></div>
+  <div class="card" style="text-align:center"><div class="avatar" id="p-av" style="width:70px;height:70px;font-size:1.6rem;margin:0 auto 10px">A</div><div style="font-weight:700;font-size:1.15rem" id="p-name">—</div><div class="mut sm" id="p-mob">—</div></div>
+  <div class="card">
+    <div class="h3">Change password</div>
+    <input id="cp-old" class="inp" type="password" placeholder="Current password" style="margin-bottom:10px">
+    <input id="cp-new" class="inp" type="password" placeholder="New password (min 6)" style="margin-bottom:10px">
+    <div class="err" id="cp-err"></div>
+    <button class="btn ghost" id="cp-btn">Update password</button>
+  </div>
+  <div class="card">
+    <div class="h3">About</div>
+    <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 25 questions opens — 17 Arithmetic and 8 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 &amp; 2, SSC and Bank Clerk/PO papers. Everyone gets the same paper for a date. Every question has an explanation and a shortcut.</div>
+  </div>
+  <button class="btn ghost" id="logout">Log out</button>
+</section>
+
+<!-- EXAM -->
+<section class="view" id="v-exam">
+  <div class="card" id="qcard"></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="prev">‹ Prev</button><button class="btn ghost" id="mark">☆ Mark</button><button class="btn" id="next">Next ›</button></div>
+  <div class="card">
+    <div class="h3">Question palette <span class="xs mut" id="ansd"></span></div>
+    <div class="pal" id="pal"></div>
+    <div class="legend"><span><i style="background:rgba(52,224,193,.5)"></i>Answered</span><span><i style="background:#a078ff"></i>Marked</span><span><i style="border:1px solid var(--line)"></i>Not answered</span></div>
+  </div>
+  <button class="btn teal" id="submit2" style="margin-bottom:20px">Submit paper</button>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result"></section>
+
+<div class="foot">Designed by Sivananda Pujari</div>
+</div>
+
+
+<nav class="nav" id="nav"><div class="in">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-v="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Papers</button>
+  <button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>Practice</button>
+  <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Profile</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const START='2026-11-01',DEF_PW='math@2027',DAILY_SECS=30*60;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fdate=s=>{const d=pd(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+const pwh=(m,p)=>hash('ad25|'+m+'|'+p+'|salt2027');
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+
+let user=null,data=null,ex=null,tick=null;
+const users=()=>LS.get('ad25_users',{});
+const saveData=()=>LS.set('ad25_d_'+user.m,data);
+const paperCache={};const paper=d=>paperCache[d]||(paperCache[d]=AD25.buildPaper(d));
+
+/* ---------- navigation ---------- */
+function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+  const examish=v==='exam';$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---------- login ---------- */
+$('#lg-btn').onclick=()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
+  if(!/^[6-9]\d{9}$/.test(m))return e.textContent='Enter a valid 10-digit mobile number.';
+  if(!p)return e.textContent='Enter your password.';
+  const U=users();
+  if(!U[m]){if(p!==DEF_PW)return e.textContent='New user? Use the first-time password math@2027.';U[m]={name:'',h:pwh(m,DEF_PW),must:1};LS.set('ad25_users',U)}
+  if(U[m].h!==pwh(m,p))return e.textContent='Wrong password.';
+  e.textContent='';login(m)};
+$('#lg-pw').onkeydown=e=>{if(e.key==='Enter')$('#lg-btn').click()};
+$('#lg-forgot').onclick=e=>{e.preventDefault();const m=$('#lg-mob').value.trim();if(!/^[6-9]\d{9}$/.test(m))return $('#lg-err').textContent='Type your mobile number first, then tap Forgot password.';
+  const U=users();if(!U[m])return $('#lg-err').textContent='This number has not logged in on this phone yet. Use math@2027.';
+  sheet(`<div class="h3">Reset password?</div><p class="mut sm">Your password for +91 ${m} will be reset to <b style="color:var(--gold2)">math@2027</b> on this phone. Your scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="rs-ok">Reset</button></div>`);
+  $('#rs-ok').onclick=()=>{U[m].h=pwh(m,DEF_PW);U[m].must=1;LS.set('ad25_users',U);closeSheet();toast('Password reset. Log in with math@2027.');$('#lg-pw').value='';$('#lg-pw').focus()}};
+function login(m){const U=users();user={m,...U[m]};LS.set('ad25_sess',m);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});
+  if(U[m].must){$('#su-name').value=U[m].name||'';go('setup')}else afterLogin()}
+$('#su-btn').onclick=()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').value,p2=$('#su-pw2').value,e=$('#su-err');
+  if(n.length<2)return e.textContent='Please enter your name.';if(p.length<6)return e.textContent='Password must be at least 6 characters.';
+  if(p===DEF_PW)return e.textContent='Choose a password different from math@2027.';if(p!==p2)return e.textContent='Passwords do not match.';
+  const U=users();U[user.m]={name:n,h:pwh(user.m,p),must:0};LS.set('ad25_users',U);user={m:user.m,...U[user.m]};afterLogin()};
+function afterLogin(){if(data.cur&&data.cur.end>Date.now()-5000&&!data.cur.done){resumeExam();return}go('home')}
+$('#logout').onclick=()=>{LS.set('ad25_sess',null);user=null;$('#lg-pw').value='';go('login')};
+
+/* ---------- home ---------- */
+function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));const n=keys.length;
+  let sum=0,c=0,t=0;keys.forEach(k=>{const a=data.att[k];sum+=a.c;c+=a.c;t+=a.c+a.w});
+  let st=0;let d=pd(today());if(!data.att['D:'+today()])d.setDate(d.getDate()-1);
+  while(true){const k='D:'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(data.att[k]){st++;d.setDate(d.getDate()-1)}else break}
+  return {n,avg:n?(sum/n).toFixed(1):'–',acc:t?Math.round(c/t*100)+'%':'–',st}}
+function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('#h-name').textContent=user.name||'Aspirant';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
+  const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
+  const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
+  $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/25</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
+    :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button>`;
+  const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
+  const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
+  $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
+    :'<div class="mut sm">Attempt a paper to see your strong and weak topics.</div>';
+  const ds=dates().slice(1,4);$('#recent').innerHTML=ds.map(dayRow).join('');
+  if(a){const upd=()=>{const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.max(0,Math.floor((m-n)/1000));const e=$('#nextin');if(e)e.textContent=`Next paper opens in ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};upd();clearInterval(window._ni);window._ni=setInterval(upd,1000)}
+}
+function dates(){const out=[];const d=pd(today()),s=pd(START);while(d>=s){out.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));d.setDate(d.getDate()-1)}return out}
+function dayRow(dt){const d=pd(dt),a=data.att['D:'+dt],isT=dt===today();
+  const st=a?`<span class="st ok">Score ${a.c}/25</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Missed</span>`;
+  return `<div class="day"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}<br>${WD[d.getDay()]}</span></div>
+  <div class="info"><div style="font-weight:600">Daily Paper</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('D:${dt}')">Review</button>`:`<button class="pdfb" onclick="startDaily('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="pdfMenu('${dt}')">⬇ PDF</button></div></div>`}
+function renderArchive(){$('#arch').innerHTML=dates().map(dayRow).join('')}
+
+/* ---------- practice ---------- */
+let exf='All';
+function renderPractice(){const EX=['All','CSAT','Groups','SSC','Bank'];
+  $('#exseg').innerHTML=EX.map(x=>`<button class="${x===exf?'on':''}" data-x="${x}">${x==='Groups'?'APPSC/TSPSC Groups':x==='Bank'?'Bank Clerk/PO':x==='CSAT'?'UPSC CSAT':x}</button>`).join('');
+  $('#exseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{exf=b.dataset.x;renderPractice()});
+  const okEx=g=>exf==='All'||g.ex.includes(exf);
+  const tops=[...new Set(AD25.ALL.filter(okEx).map(g=>g.t))];
+  $('#topics').innerHTML=tops.map(t=>{const g=AD25.ALL.find(x=>x.t===t);const v=data.ts[t];return `<button class="tp" data-t="${esc(t)}"><b>${esc(t)}</b><span>${g.sec}${v&&v.t?` · ${Math.round(v.c/v.t*100)}% right`:''}</span></button>`}).join('');
+  $('#topics').querySelectorAll('.tp').forEach(b=>b.onclick=()=>startPractice(b.dataset.t));
+  $('#mix-btn').onclick=()=>startPractice(null)}
+function startPractice(t){const seed='P|'+(t||exf)+'|'+Date.now();const okEx=g=>exf==='All'||g.ex.includes(exf);
+  const qs=AD25.buildPractice(g=>okEx(g)&&(!t||g.t===t),10,seed);
+  startExam({key:'P:'+seed,title:t||('Mixed practice'+(exf!=='All'?' · '+exf:'')),qs,secs:12*60,mode:'practice',filt:t,exf})}
+
+/* ---------- exam engine ---------- */
+function startDaily(dt){if(data.att['D:'+dt])return showResult('D:'+dt);
+  if(data.cur&&!data.cur.done&&data.cur.key==='D:'+dt)return resumeExam();
+  startExam({key:'D:'+dt,title:'Daily Paper · '+fdate(dt),date:dt,secs:DAILY_SECS,mode:'daily'})}
+function startExam(o){const qs=o.qs||paper(o.date);
+  data.cur={key:o.key,title:o.title,date:o.date||null,mode:o.mode,ans:Array(qs.length).fill(-1),mark:Array(qs.length).fill(0),i:0,start:Date.now(),end:Date.now()+o.secs*1000,secs:o.secs,qs:o.mode==='practice'?qs:null,done:0};
+  saveData();ex={qs};runExam()}
+function resumeExam(){const c=data.cur;ex={qs:c.qs||paper(c.date)};runExam()}
+function runExam(){go('exam');$('#e-title').textContent=data.cur.title;renderQ();clearInterval(tick);tick=setInterval(tickF,500);tickF()}
+function tickF(){const c=data.cur;if(!c)return;const s=Math.max(0,Math.round((c.end-Date.now())/1000));const t=$('#timer');t.textContent=pad(Math.floor(s/60))+':'+pad(s%60);t.classList.toggle('low',s<120);if(s<=0){clearInterval(tick);toast('Time up! Paper submitted.');finish()}}
+function renderQ(){const c=data.cur,q=ex.qs[c.i],n=ex.qs.length;
+  $('#e-sub').textContent=`Q ${c.i+1} of ${n} · ${q.sec}`;$('#progbar').style.width=((c.ans.filter(x=>x>=0).length)/n*100)+'%';
+  $('#qcard').innerHTML=`<div class="qno"><span class="badge">${esc(q.t)}</span><span class="xs mut">${q.ex.join(' · ')}</span></div>
+    <div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${esc(q.q)}</div>${q.tbl?tblHTML(q.tbl):''}
+    ${q.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}
+    ${c.ans[c.i]>=0?'<button class="pdfb" id="clr" style="margin-top:4px">Clear response</button>':''}`;
+  $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{c.ans[c.i]=+b.dataset.j;saveData();renderQ()});
+  const cl=$('#clr');if(cl)cl.onclick=()=>{c.ans[c.i]=-1;saveData();renderQ()};
+  $('#prev').disabled=c.i===0;$('#prev').style.opacity=c.i===0?.4:1;$('#next').textContent=c.i===n-1?'Finish ✓':'Next ›';
+  $('#mark').textContent=c.mark[c.i]?'★ Marked':'☆ Mark';
+  $('#pal').innerHTML=ex.qs.map((_,j)=>`<button class="${c.ans[j]>=0?'a':''} ${c.mark[j]?'m':''} ${j===c.i?'c':''}" data-j="${j}">${j+1}</button>`).join('');
+  $('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>{c.i=+b.dataset.j;saveData();renderQ();window.scrollTo(0,0)});
+  $('#ansd').textContent=`${c.ans.filter(x=>x>=0).length}/${n} answered`}
+function tblHTML(t){return `<table class="dt">${t.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`}
+$('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();window.scrollTo(0,0)}};
+$('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
+$('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
+$('#submit2').onclick=askSubmit;
+$('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
+function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
+  sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
+function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;const qs=ex.qs;let cr=0,w=0;
+  qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
+  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date};
+  res.qs=qs;if(c.mode==='practice'){data.lastP=res}else data.att[c.key]=res;
+  c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'?'LASTP':c.key)}
+
+/* ---------- result ---------- */
+function showResult(key){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
+  const qs=r.qs||paper(r.date);const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const mm=Math.floor(r.time/60),ss=r.time%60;
+  const v=$('#v-result');
+  v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
+  <div class="card" style="text-align:center">
+   <div class="ring" style="background:conic-gradient(var(--gold) ${deg}deg,rgba(255,255,255,.08) 0)"><div><div><b>${r.c}</b><br><span>out of ${n}</span></div></div></div>
+   <div style="font-weight:600;font-size:1.1rem">${p>=.8?'Outstanding! 🏆':p>=.6?'Great work! 🌟':p>=.4?'Good effort 👍':'Keep practising 💪'}</div>
+   <div class="trio"><div class="stat"><b style="color:var(--teal)">${r.c}</b><span>Correct</span></div><div class="stat"><b style="color:var(--red)">${r.w}</b><span>Wrong</span></div><div class="stat"><b style="color:var(--mut)">${r.s}</b><span>Skipped</span></div></div>
+   <div class="mut sm">Marks with ⅓ negative: <b style="color:var(--gold2)">${r.mk.toFixed(2)}</b> · Time: ${mm}m ${ss}s</div>
+   ${r.date?`<button class="btn" style="margin-top:14px" onclick="pdfMenu('${r.date}')">⬇ Download PDF with explanations</button>`:''}
+  </div>
+  <div class="card"><div class="h3">Answers &amp; explanations</div>
+   ${qs.map((q,i)=>{const ua=r.ans[i];return `<div class="${i?'rq':''}"><div class="qno"><span class="badge">${esc(q.t)}</span><span class="xs" style="color:${ua<0?'var(--mut)':ua===q.a?'var(--teal)':'var(--red)'}">${ua<0?'Skipped':ua===q.a?'✓ Correct':'✗ Wrong'}</span></div>
+   <div class="qt" style="font-size:.95rem"><b style="color:var(--gold2)">Q${i+1}.</b> ${esc(q.q)}</div>${q.tbl?tblHTML(q.tbl):''}
+   ${q.o.map((o,j)=>`<div class="opt ${j===q.a?'right':j===ua?'wrong':''}" style="padding:10px"><span class="l" style="width:26px;height:26px">${'ABCD'[j]}</span><span>${esc(o)}</span></div>`).join('')}
+   <div class="exp"><b>Explanation</b>\n${esc(q.e)}</div><div class="sc">⚡ <b>Shortcut:</b> ${esc(q.k)}</div></div>`}).join('')}
+  </div>`;
+  go('result')}
+
+/* ---------- PDF ---------- */
+function pdfMenu(dt){sheet(`<div class="h3">Download · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',true)">📘 Paper with answers, explanations &amp; shortcuts</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',false)">📄 Question paper only (answer key at end)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+const pdfTxt=s=>String(s).replace(/₹/g,'Rs.').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/→/g,'->').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/✓/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/⅓/g,'1/3').replace(/[^\x00-\xFF]/g,'');
+function makePDF(dt,sol){if(!window.jspdf){toast('PDF tool not loaded — connect to the internet once and try again.');return}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=14,CW=W-2*M;let y=0;
+  const a=user&&data.att['D:'+dt];const qs=(a&&a.qs)||paper(dt);
+  const head=()=>{doc.setFillColor(12,17,48);doc.rect(0,0,W,40,'F');doc.setFillColor(246,196,83);doc.rect(0,40,W,1.4,'F');
+    doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text('APTITUDE DAILY 25',M,16);
+    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text('Arithmetic & Reasoning  |  UPSC CSAT  -  Groups  -  SSC  -  Bank Clerk/PO',M,23);
+    doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text(`Daily Paper - ${fdate(dt)}`,M,32);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`25 Questions  |  30 Minutes  |  ${sol?'With answers, explanations & shortcuts':'Question paper'}`,M,37);
+    if(a&&sol){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your score: ${a.c}/25   Marks: ${a.mk.toFixed(2)}`,W-M,32,{align:'right'})}
+    y=50};
+  const need=h=>{if(y+h>282){doc.addPage();y=16}};
+  const lines=(t,sz,w)=>{doc.setFontSize(sz);return doc.splitTextToSize(pdfTxt(t),w||CW)};
+  head();
+  let sec='';
+  qs.forEach((q,i)=>{
+    if(q.sec!==sec){sec=q.sec;need(14);doc.setFillColor(246,196,83);doc.roundedRect(M,y,CW,8,2,2,'F');doc.setTextColor(30,20,0);doc.setFont('helvetica','bold');doc.setFontSize(11);
+      doc.text(sec==='Arithmetic'?'SECTION A - ARITHMETIC (Q1-17)':'SECTION B - REASONING (Q18-25)',M+3,y+5.6);y+=12}
+    doc.setFont('helvetica','normal');const ql=lines(`Q${i+1}. ${q.q}`,10.5,CW);
+    const ol=q.o.map((o,j)=>lines(`(${'ABCD'[j]}) ${o}`,10,CW-6));
+    let h=ql.length*5+ol.reduce((s,l)=>s+l.length*4.6,0)+6+(q.tbl?q.tbl.length*6+3:0);
+    let el=[],kl=[];if(sol){el=lines(q.e,9.5,CW-6);kl=lines('Shortcut: '+q.k,9.5,CW-6);h+=10+el.length*4.4+kl.length*4.4+6}
+    need(Math.min(h,260));
+    doc.setTextColor(150,110,20);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(pdfTxt(q.t.toUpperCase()),W-M,y,{align:'right'});
+    doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(10.5);ql.forEach((l,k)=>{if(k>0)need(5);doc.text(l,M,y+4);y+=5});y+=1;
+    if(q.tbl){const cw=CW/q.tbl[0].length;const first=Math.min(46,cw*2);const rest=(CW-first)/(q.tbl[0].length-1);
+      q.tbl.forEach((r,ri)=>{need(6);let x=M;r.forEach((c,ci)=>{const w=ci===0?first:rest;if(ri===0){doc.setFillColor(250,238,205);doc.rect(x,y,w,6,'F')}doc.setDrawColor(200,180,120);doc.rect(x,y,w,6);doc.setFont('helvetica',ri===0?'bold':'normal');doc.setFontSize(ci===0?7.5:8.5);doc.text(pdfTxt(c),x+w/2,y+4.1,{align:'center',maxWidth:w-1});x+=w});y+=6});y+=3}
+    doc.setFont('helvetica','normal');doc.setFontSize(10);
+    ol.forEach((l,j)=>{const right=sol&&j===q.a;doc.setTextColor(right?0:50,right?140:55,right?100:80);doc.setFont('helvetica',right?'bold':'normal');l.forEach(t=>{need(5);doc.text(t,M+5,y+3.6);y+=4.6})});
+    doc.setFont('helvetica','normal');
+    if(sol){y+=2;const bh=8+el.length*4.4+kl.length*4.4+2;need(Math.min(bh,200));doc.setFillColor(235,250,246);doc.setDrawColor(52,190,160);doc.roundedRect(M,y,CW,bh,2,2,'FD');
+      doc.setTextColor(0,110,85);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Answer: (${'ABCD'[q.a]}) ${pdfTxt(q.o[q.a])}`+(a?`     Your answer: ${a.ans[i]<0?'Skipped':'('+'ABCD'[a.ans[i]]+')'}`:''),M+3,y+5);
+      let yy=y+9.5;doc.setTextColor(40,45,70);doc.setFont('helvetica','normal');el.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');kl.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});y+=bh}
+    y+=6;doc.setDrawColor(230,225,210);doc.line(M,y-3,W-M,y-3)});
+  if(!sol){need(40);doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('ANSWER KEY',M,y+4);y+=9;doc.setFont('helvetica','normal');doc.setFontSize(10);
+    qs.forEach((q,i)=>{const c=i%5,r=Math.floor(i/5);doc.text(`${i+1}. (${'ABCD'[q.a]})`,M+c*36,y+r*6)});y+=32}
+  const pc=doc.getNumberOfPages();for(let p=1;p<=pc;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(140,140,160);doc.text(`Aptitude Daily 25  |  ${fdate(dt)}  |  Page ${p} of ${pc}`,W/2,292,{align:'center'})}
+  doc.save(`Aptitude-Daily-${dt}${sol?'-solutions':'-paper'}.pdf`);toast('PDF downloaded')}
+
+/* ---------- profile ---------- */
+function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
+$('#cp-btn').onclick=()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');const U=users();
+  if(U[user.m].h!==pwh(user.m,o))return e.textContent='Current password is wrong.';if(n.length<6)return e.textContent='New password must be at least 6 characters.';
+  U[user.m].h=pwh(user.m,n);LS.set('ad25_users',U);$('#cp-old').value=$('#cp-new').value='';e.textContent='';toast('Password updated')};
+
+/* ---------- sheet ---------- */
+function sheet(h){$('#sheet').innerHTML=h;$('#modal').style.display='flex'}
+function closeSheet(){$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+
+/* ---------- install / offline ---------- */
+let dip=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#install-card').style.display='block'});
+$('#install-btn').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('#install-card').style.display='none'}else{$('#install-txt').innerHTML=/iphone|ipad/i.test(navigator.userAgent)?'On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'In Chrome: tap the <b>⋮ menu</b>, then <b>Add to Home screen</b> / <b>Install app</b>.'}};
+if(!standalone)setTimeout(()=>{$('#install-card').style.display='block'},1500);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+
+/* ---------- boot ---------- */
+(function(){const m=LS.get('ad25_sess',null);const U=users();if(m&&U[m]&&!U[m].must)login(m);else go('login')})();
+</script>
+</body>
+</html>
