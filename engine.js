@@ -607,11 +607,11 @@
   const ALL=A.map(g=>Object.assign({sec:'Arithmetic'},g)).concat(R.map(g=>Object.assign({sec:'Reasoning'},g)));
   function gen(g,r){for(let i=0;i<20;i++){try{const x=g.fn(r);if(x&&x.o.length===4&&x.a>=0&&!x.o.some(s=>/NaN|undefined|Infinity/.test(s)))return Object.assign(x,{t:g.t,sec:g.sec,ex:g.ex,id:g.id})}catch(e){}}return null}
   function buildPaper(date){
-    const r=RNG('AD25s|'+date);
+    const r=RNG('AD30|'+date);
     const take=(list,n)=>{const out=[];for(const g of r.shuf(list)){if(out.length>=n)break;const x=gen(g,r);if(x)out.push(x)}return out};
     const AR_=ALL.filter(g=>g.sec==='Arithmetic'),RE_=ALL.filter(g=>g.sec==='Reasoning');
-    const a=r.shuf(take(AR_.filter(g=>!g.st),14).concat(take(AR_.filter(g=>g.st),3)));
-    const b=r.shuf(take(RE_.filter(g=>!g.st),5).concat(take(RE_.filter(g=>g.st),3)));
+    const a=r.shuf(take(AR_.filter(g=>!g.st),17).concat(take(AR_.filter(g=>g.st),3)));
+    const b=r.shuf(take(RE_.filter(g=>!g.st),7).concat(take(RE_.filter(g=>g.st),3)));
     return a.concat(b);
   }
   function buildPractice(filter,n,seed){
