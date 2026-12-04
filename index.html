@@ -157,7 +157,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="avatar" id="h-av">A</div></div>
+  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div style="display:flex;gap:8px;align-items:center"><button class="pdfb" id="h-admin" style="display:none" onclick="location.href='admin.html'">🛡️ Admin</button><div class="avatar" id="h-av">A</div></div></div>
   <div class="card today">
     <span class="badge">Today's paper</span>
     <h2 class="brand" id="t-date">—</h2>
@@ -215,6 +215,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
     <div class="h3">About</div>
     <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 &amp; 2, SSC and Bank Clerk/PO papers. Everyone gets the same paper for a date. Every question has an explanation and a shortcut.</div>
   </div>
+  <button class="btn" id="adminbtn" style="display:none;margin-bottom:12px" onclick="location.href='admin.html'">🛡️ Admin panel — users, logins &amp; scores</button>
   <button class="btn ghost" id="logout">Log out</button>
 </section>
 
@@ -248,7 +249,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 <div class="toast" id="toast"></div>
 
 <script>
-const START='2026-11-01',DEF_PW='math@2027',DAILY_SECS=36*60,REV_DAYS=10;
+const ADMINS=['9347946239'],START='2026-11-01',DEF_PW='math@2027',DAILY_SECS=36*60,REV_DAYS=10;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -308,7 +309,7 @@ function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));
   while(true){const k='D:'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(data.att[k]){st++;d.setDate(d.getDate()-1)}else break}
   return {n,avg:n?(sum/n).toFixed(1):'–',acc:t?Math.round(c/t*100)+'%':'–',st}}
 function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  $('#h-name').textContent=user.name||'Aspirant';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
+  $('#h-name').textContent=user.name||'Aspirant';$('#h-admin').style.display=ADMINS.includes(user.m)?'inline-block':'none';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
   const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
@@ -478,7 +479,7 @@ function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — con
   doc.save(cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':'-paper'}.pdf`);toast('PDF downloaded')}
 
 /* ---------- profile ---------- */
-function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
+function renderProfile(){$('#adminbtn').style.display=user&&ADMINS.includes(user.m)?'block':'none';$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
 $('#cp-btn').onclick=async()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');
   if(n.length<6)return e.textContent='New password must be at least 6 characters.';
   try{const r=await rpc('apt_change_pw',{p_mobile:user.m,p_token:user.t,p_old:o,p_new:n});if(!r.ok)return e.textContent=r.err==='wrong'?'Current password is wrong.':(ERR[r.err]||'Could not update.');
