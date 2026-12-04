@@ -436,14 +436,183 @@
     if(t===2){let i=r.int(0,4),j;do{j=r.int(0,4)}while(j===i);const g=gcd(v[i],v[j]);ans=[v[i]/g,v[j]/g];fmt=x=>x.join(' : ');q=`What is the ratio of production in ${yrs[i]} to that in ${yrs[j]}?`;e=`${v[i]} : ${v[j]} = ${ans.join(' : ')} (divide by ${g}).`;d=[[ans[1],ans[0]],[ans[0]+1,ans[1]],[ans[0],ans[1]+1]]}
     return Q(`The table shows the production of a company.\n${q}`,opts(r,ans,d,fmt),e,`Percentage change always uses the OLD value as base`,{tbl})});
 
+  // ---------------- STATEMENT-BASED (original questions in CSAT / Groups / SSC styles) ----------------
+  const ST=[];const addS=(arr,id,t,ex,fn)=>{arr.push({id,t,ex,fn,st:1})};
+
+  // "Which of the statements given above is/are correct?" — numeric facts, some true and some false
+  const unitD=(b,e)=>{let u=b%10,a=1;for(let i=0;i<((e-1)%4)+1;i++)a=a*u%10;return a};
+  const lcm=(a,b)=>a*b/gcd(a,b);
+  const nfac=n=>{let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return c};
+  const FACTS=[
+    r=>{const b=r.pick([2,3,7,8,13,17,22,27]),e=r.int(21,99),u=unitD(b,e),v=r.f()<.5,s=v?u:(u+r.pick([2,4,6]))%10;return {t:`The unit digit of ${b}^${e} is ${s}.`,v,w:`Unit digit of ${b}^${e} is ${u}`}},
+    r=>{let a=r.int(4,24),b=r.int(4,24);if(a===b)b++;const L=lcm(a,b),v=r.f()<.5,s=v?L:L+r.pick([a,b,2]);return {t:`The LCM of ${a} and ${b} is ${s}.`,v,w:`LCM(${a}, ${b}) = ${L}`}},
+    r=>{const x=r.pick([8,12,15,20,25,40]),y=r.pick([30,45,60,75,80,90]);return {t:`${x}% of ${y} is equal to ${y}% of ${x}.`,v:true,w:`Always true: x% of y = xy/100 = y% of x`}},
+    r=>{const n=r.int(10,40),S=n*(n+1)/2,v=r.f()<.5,s=v?S:S+r.pick([n,1,10]);return {t:`The sum of the first ${n} natural numbers is ${s}.`,v,w:`1 + 2 + … + ${n} = ${n}×${n+1}/2 = ${S}`}},
+    r=>{const n=r.pick([12,18,24,30,36,48,60,72,100]),F=nfac(n),v=r.f()<.5,s=v?F:F+r.pick([1,2,-2]);return {t:`The number ${n} has exactly ${s} factors.`,v,w:`${n} has ${F} factors`}},
+    r=>{const P=r.pick([1000,2000,5000,8000]),R=r.pick([5,8,10,12]),T=r.int(2,5),SI=P*R*T/100,v=r.f()<.5,s=v?SI:SI+P*R/100;return {t:`Simple interest on ₹${P} at ${R}% per annum for ${T} years is ₹${s}.`,v,w:`SI = ${P}×${R}×${T}/100 = ₹${SI}`}},
+    r=>{const k=r.pick([3,9,11]);let n=r.int(1000,9999);const v=r.f()<.5;if(v)n-=n%k;else if(n%k===0)n++;return {t:`${n} is divisible by ${k}.`,v,w:`${n} ÷ ${k} leaves remainder ${n%k}`}},
+    r=>{const p=r.pick([10,20,25,50]);const net=-p*p/100;const v=r.f()<.5;return {t:v?`A ${p}% increase followed by a ${p}% decrease results in a net loss of ${f2(p*p/100)}%.`:`A ${p}% increase followed by a ${p}% decrease leaves the value unchanged.`,v,w:`Net = ${p} − ${p} − ${p}×${p}/100 = ${f2(net)}%`}},
+    r=>{const n=r.pick([5,6,7,8]);const v=r.f()<.5;return {t:v?`2^${n} is greater than ${n}².`:`${n}² is greater than 2^${n}.`,v,w:`2^${n} = ${2**n}, ${n}² = ${n*n}`}},
+    r=>{const p=r.pick([97,89,83,79,73,91,87,93,77,51]);const pr=[97,89,83,79,73].includes(p);return {t:`${p} is a prime number.`,v:pr,w:pr?`${p} is prime`:`${p} = ${(()=>{for(let i=3;i<p;i++)if(p%i===0)return i+' × '+p/i})()}`}}
+  ];
+  const CODES3=s=>{const t=[1,2,3].filter((_,i)=>s[i]);if(!t.length)return 'None of the above';if(t.length===3)return '1, 2 and 3';return t.join(' and ')+' only'};
+  addS(A,'st_correct','Statements – Which are Correct',['CSAT','Groups'],r=>{
+    const fs=r.shuf(FACTS).slice(0,3).map(f=>f(r));const truth=fs.map(f=>f.v);const ans=CODES3(truth);
+    const others=['1 only','2 only','3 only','1 and 2 only','2 and 3 only','1 and 3 only','1, 2 and 3','None of the above'].filter(x=>x!==ans);
+    return Q(`Consider the following statements:\n1. ${fs[0].t}\n2. ${fs[1].t}\n3. ${fs[2].t}\nWhich of the statements given above is/are correct?`,
+      opts(r,ans,r.shuf(others)),fs.map((f,i)=>`${i+1}. ${f.v?'Correct':'Wrong'} — ${f.w}.`).join('\n'),
+      `Check each statement separately, then eliminate options — one wrong statement removes every option that contains it`)});
+
+  // Assertion & Reason
+  const AR=[
+    ['The unit digit of 7^100 is 1.','The unit digits of powers of 7 repeat in a cycle of 4 (7, 9, 3, 1).',0,'100 is a multiple of 4, so 7^100 ends like 7^4, i.e. in 1. R gives exactly this reason.'],
+    ['A 20% increase followed by a 20% decrease leaves a price unchanged.','Two successive changes of a% and b% give a net change of a + b + ab/100 %.',3,'A is false: net = 20 − 20 − 4 = −4%. R is the correct formula.'],
+    ['Every prime number greater than 3 is of the form 6k ± 1.','Every prime number is odd.',2,'A is true. R is false because 2 is an even prime.'],
+    ['When the radius of a circle is doubled, its area becomes 4 times.','The area of a circle is directly proportional to its radius.',2,'A is true (area ∝ r²). R is false: area is proportional to the square of the radius.'],
+    ['If the cost price equals the selling price, there is neither profit nor loss.','Profit = Selling price − Cost price.',0,'Both true; with SP = CP, R gives profit = 0, which explains A.'],
+    ['A sum doubles itself in 10 years at 10% per annum simple interest.','At 10% per annum compound interest, a sum also doubles in exactly 10 years.',2,'A is true (SI = P×10×10/100 = P). R is false: at 10% CI it doubles in about 7.3 years.'],
+    ['The average of 1, 2, 3, …, 99 is 50.','In an arithmetic progression, average = (first term + last term)/2.',0,'(1 + 99)/2 = 50. R is the rule that gives A.'],
+    ['When two trains move in the same direction, their relative speed is the sum of their speeds.','When two trains move in opposite directions, their relative speed is the sum of their speeds.',3,'A is false: in the same direction relative speed is the difference. R is true.'],
+    ['The square of every whole number leaves remainder 0 or 1 when divided by 4.','(2k)² = 4k² and (2k + 1)² = 4k(k + 1) + 1.',0,'Even squares give 0, odd squares give 1; R proves A.'],
+    ['At 3:00, the angle between the hands of a clock is 90°.','The hour hand moves 0.5° every minute.',1,'A is true (3 × 30° = 90°). R is true, but it does not explain A (at 3:00 no minutes have passed).'],
+    ['Every year divisible by 4 is a leap year.','A leap year has 366 days.',3,'A is false: century years must be divisible by 400 (1900 was not a leap year). R is true.'],
+    ['Two successive discounts of 10% each are equal to a single discount of 19%.','Single equivalent discount = d1 + d2 − d1 × d2/100.',0,'10 + 10 − 1 = 19. R explains A.'],
+    ['1 is a prime number.','A prime number has exactly two distinct factors.',3,'A is false: 1 has only one factor. R is the correct definition.'],
+    ['The sum of any two odd numbers is even.','The product of any two odd numbers is odd.',1,'Both are true, but R (about products) does not explain A (about sums).'],
+    ['If A can do a work in 10 days and B in 15 days, together they finish it in 6 days.','Combined time = (a × b)/(a + b).',0,'10×15/25 = 6. R gives A.'],
+    ['The HCF of two consecutive natural numbers is always 1.','Two consecutive numbers are always prime.',2,'A is true. R is false (e.g. 8 and 9 are not prime).']
+  ];
+  const ARO=['Both A and R are true, and R is the correct explanation of A','Both A and R are true, but R is not the correct explanation of A','A is true, but R is false','A is false, but R is true'];
+  addS(A,'st_ar','Assertion & Reason',['CSAT','Groups','SSC'],r=>{
+    const [a,re,k,e]=r.pick(AR);const O={o:ARO.slice(),a:k};
+    return Q(`Assertion (A): ${a}\nReason (R): ${re}`,O,e,`First test A alone, then R alone; only if both are true, ask "does R answer WHY A is true?"`)});
+
+  // Data sufficiency (arithmetic)
+  const DSO=['Statement I alone is sufficient','Statement II alone is sufficient','Both statements together are needed','Either statement alone is sufficient','Neither statement is sufficient'];
+  addS(A,'st_ds','Data Sufficiency',['CSAT','Groups','SSC'],r=>{
+    const T=[
+      ()=>{const x=r.int(2,9),y=r.int(2,9),a=r.int(2,5),b=r.int(2,5);return [`What is the value of x?\nI. ${a}x + ${b}y = ${a*x+b*y}\nII. x + y = ${x+y}`,2,`Each equation alone has two unknowns. Together: solve to get x = ${x}, y = ${y}.`]},
+      ()=>{const v=r.pick([36,54,72]),t=r.int(8,20),L=v*5/18*t;return [`What is the speed of a train?\nI. It crosses a pole in ${t} seconds.\nII. Its length is ${L} m.`,2,`Speed = length/time needs both: ${L}/${t} = ${v*5/18} m/s = ${v} km/h.`]},
+      ()=>{const b=r.int(10,25),s=r.pick([20,25]);return [`What is the cost price of an article?\nI. It was sold for ₹${b*(100+s)} at a profit of ${s}%.\nII. Its marked price is ₹${b*(100+s)+b*20}.`,0,`I alone: CP = ${b*(100+s)} × 100/${100+s} = ₹${b*100}. II gives no link to CP.`]},
+      ()=>[`Is the integer n even?\nI. n² is even.\nII. n + 1 is odd.`,3,`I: if n² is even, n is even. II: if n + 1 is odd, n is even. Each alone answers it.`],
+      ()=>{const l=r.int(11,20),w=r.int(4,10);return [`What is the area of a rectangle?\nI. Its perimeter is ${2*(l+w)} cm.\nII. Its length is ${l} cm.`,2,`Together: breadth = ${l+w} − ${l} = ${w}, area = ${l*w} cm². Alone, neither fixes both sides.`]},
+      ()=>{const n=r.pick([49,64,81,121]),s=Math.sqrt(n);return [`What is the value of x?\nI. x² = ${n}\nII. x > 0`,2,`I gives x = ±${s}; II removes −${s}. Both are needed.`]},
+      ()=>{const S=r.int(20,60)*5;return [`What is the average of five numbers?\nI. Their sum is ${S}.\nII. The largest of them is ${r.int(70,99)}.`,0,`I alone: average = ${S}/5 = ${S/5}. II does not help.`]},
+      ()=>{const t=r.int(8,20),b=r.int(8,25);return [`How many students are there in the class?\nI. Ravi is ${ord(t)} from the top.\nII. Ravi is ${ord(b)} from the bottom.`,2,`Total = ${t} + ${b} − 1 = ${t+b-1}; needs both positions.`]},
+      ()=>[`What is the two-digit number?\nI. The sum of its digits is 9.\nII. The difference between its digits is 3.`,4,`Both 36 and 63 satisfy I and II together, so the number cannot be fixed.`],
+      ()=>{const a=r.int(10,25);return [`What is A's present age?\nI. A is twice as old as B.\nII. Five years ago, B was ${a-5} years old.`,2,`II gives B = ${a}; then I gives A = ${2*a}. Both needed.`]}
+    ];
+    const [q,k,e]=r.pick(T)();const ans=DSO[k];
+    return Q(q,opts(r,ans,r.shuf(DSO.filter(x=>x!==ans))),e,`Don't solve fully — just check whether a single unique answer is possible`)});
+
+  // Statement & Conclusion
+  const C4=['Only conclusion I follows','Only conclusion II follows','Both I and II follow','Neither I nor II follows'];
+  const SC=[
+    ['The municipality has announced that water supply will be stopped for two days next week for pipeline repair work.','Residents should store water in advance.','The pipeline needs repair.',1,'II is stated directly. I is a piece of advice, not something that can be concluded from the statement.'],
+    ['Of the 500 candidates who attended the interview, only 50 were selected.','Most of the candidates were not selected.','The interview was very easy.',0,'450 of 500 were not selected, so I follows. Selecting only 10% does not show the interview was easy.'],
+    ['Every cigarette packet carries the warning "Smoking is injurious to health".','Everyone who smokes will surely fall ill.','The authorities want people to know that smoking is harmful.',1,'"Injurious" does not mean every smoker will fall ill. The warning clearly aims to make people aware.'],
+    ['The ward secretariat will remain open this Sunday to receive pension applications.','Pension applications can be submitted this Sunday.','The secretariat normally remains closed on Sundays.',2,'I is stated. Announcing that it will "remain open on Sunday" implies Sunday is normally a holiday, so II also follows.'],
+    ['Every train that stops at station P also stops at station Q. The Express X stops at P.','Express X stops at Q.','Every train that stops at Q also stops at P.',0,'I follows directly. II reverses the rule, which is not given.'],
+    ['Despite heavy rain, the attendance in the examination hall was 98%.','The rain did not stop most candidates from attending.','The candidates who were absent stayed away because of the rain.',0,'98% attended, so I follows. The reason for the 2% absence is not stated.'],
+    ['The price of onions has doubled in the last one month.','People will stop eating onions.','Onions were cheaper a month ago.',1,'II follows directly. I is an extreme guess.'],
+    ['No one except Class 10 students is allowed into the computer lab after 4 pm.','A Class 9 student cannot enter the lab at 5 pm.','All Class 10 students use the lab after 4 pm.',0,'I follows from the rule. Being allowed does not mean all of them use it.'],
+    ['This medicine should be taken only after meals.','Taking it on an empty stomach may be harmful or less effective.','The medicine is very costly.',0,'The instruction implies a reason related to food (I). Nothing is said about cost.'],
+    ['The bank has extended the last date for loan applications by one week.','The bank received fewer applications than it expected.','Applications can still be submitted for one more week.',1,'II follows directly. The reason for extension (I) is not given.'],
+    ['A survey found that 60% of the people in the town prefer buses to auto-rickshaws.','40% of the people in the town prefer auto-rickshaws.','Buses are more popular than auto-rickshaws in the town.',1,'The other 40% may have no preference, so I does not follow. II follows.'],
+    ['Ravi is older than Sita, and Sita is older than Mohan.','Ravi is older than Mohan.','Mohan is the youngest child in the family.',0,'I follows from the chain. We do not know about other children in the family.'],
+    ['Children who read newspapers daily score better in general knowledge tests.','Reading newspapers daily helps improve general knowledge.','Children who do not read newspapers fail in general knowledge tests.',0,'I is a reasonable conclusion. "Fail" in II is too extreme.'],
+    ['Road accidents in the city fell by 30% after the helmet rule was strictly enforced.','The helmet rule may have helped improve road safety.','There are no road accidents in the city now.',0,'I is reasonable. II contradicts the statement (accidents fell, not stopped).'],
+    ['The examination will be held either on 10 May or on 17 May.','The examination will be held on 10 May.','The examination will be held on 17 May.',4,'Exactly one of the two dates is correct, so either I or II follows.'],
+    ['All government schools in the district will now serve breakfast along with mid-day meals.','Students of government schools in the district will get breakfast.','Private schools in the district do not serve breakfast.',0,'I follows. Nothing is said about private schools.']
+  ];
+  addS(R,'st_conc','Statement & Conclusion',['CSAT','Groups','SSC'],r=>{
+    const [s,c1,c2,k,e]=r.pick(SC);let pool=C4.slice();if(k===4)pool=['Only conclusion I follows','Only conclusion II follows','Either I or II follows','Neither I nor II follows'];
+    const ans=k===4?'Either I or II follows':C4[k];
+    return Q(`Statement: ${s}\nConclusions:\nI. ${c1}\nII. ${c2}`,opts(r,ans,r.shuf(pool.filter(x=>x!==ans))),e,
+      `A conclusion must follow from the statement alone — reject advice, guesses about causes, and extreme words like "all", "never", "surely"`)});
+
+  // Statement & Assumption
+  const A4=['Only assumption I is implicit','Only assumption II is implicit','Both I and II are implicit','Neither I nor II is implicit'];
+  const SA=[
+    ['Please send your application by registered post to avoid loss in transit.','Registered post is more reliable than ordinary post.','Applications sent by ordinary post may get lost.',2,'The advice only makes sense if registered post is safer (I) and ordinary post carries some risk (II).'],
+    ['Advertisement: Use "Sparkle" toothpaste for whiter teeth.','People want whiter teeth.','No other toothpaste whitens teeth.',0,'An advertisement assumes people want the benefit (I). It need not assume all others fail (II).'],
+    ['The government has decided to open 100 new primary schools in rural areas.','There is a need for more primary schools in rural areas.','Teachers will be available for the new schools.',2,'A decision to open schools assumes need (I) and that it can be run (II).'],
+    ['"If you want to clear the Group 1 exam, practise aptitude daily," the teacher told the students.','Daily practice helps in clearing the exam.','Aptitude is a part of the Group 1 exam.',2,'The advice assumes both that practice helps and that aptitude is tested.'],
+    ['Ravi told his friend, "Take the 8 am bus to reach the office on time."','The 8 am bus usually runs on time.','There is no other way to reach the office.',0,'Ravi assumes the bus is punctual. He does not assume it is the only way.'],
+    ['The library will be closed tomorrow for stock verification.','Stock verification is difficult while the library is open to readers.','People do not read books on holidays.',0,'Closing for verification assumes it cannot be done properly while open. II is unrelated.'],
+    ['The doctor advised the patient to walk for 30 minutes every day.','Walking will improve the patient\'s health.','The patient is able to walk.',2,'Advice assumes it will help (I) and can be followed (II).'],
+    ['Notice in a zoo: Visitors are requested not to feed the animals.','Some visitors may try to feed the animals.','Food given by visitors may harm the animals.',2,'The notice exists because visitors may feed animals (I), and feeding is considered harmful (II).'],
+    ['The company has increased the salaries of all its employees by 10%.','The employees had gone on strike.','The company will now make losses.',3,'Neither a strike nor future losses is needed for the decision to make sense.'],
+    ['Railway tickets can now be booked 120 days in advance.','Some passengers plan their journeys well in advance.','Trains are always fully booked.',0,'Advance booking assumes some people plan early. "Always fully booked" is extreme.'],
+    ['The ward office has put up a board: "Bring a photocopy of your Aadhaar card with every application."','The office needs a copy of the Aadhaar card for processing applications.','Every citizen has a photocopy machine at home.',0,'The board assumes the copy is required. People can get copies anywhere, so II is not assumed.']
+  ];
+  addS(R,'st_assume','Statement & Assumption',['CSAT','Groups','SSC'],r=>{
+    const [s,a1,a2,k,e]=r.pick(SA);const ans=A4[k];
+    return Q(`Statement: ${s}\nAssumptions:\nI. ${a1}\nII. ${a2}`,opts(r,ans,r.shuf(A4.filter(x=>x!==ans))),e,
+      `An assumption is something the speaker takes for granted — ask "would the statement make sense if this were false?"`)});
+
+  // Course of Action
+  const CA4=['Only course I follows','Only course II follows','Both I and II follow','Neither I nor II follows'];
+  const CA=[
+    ['Many children in the ward are not getting vaccinated on time.','Health workers should visit homes to remind parents about vaccination dates.','Parents who miss a vaccination date should be sent to jail.',0,'I is practical and solves the problem. II is extreme.'],
+    ['The pass percentage in mathematics in the district has fallen sharply this year.','The reasons should be studied and remedial classes started.','Mathematics should be removed from the syllabus.',0,'I addresses the problem. II avoids it and is impractical.'],
+    ['There is a heavy traffic jam near the bus stand every evening.','Traffic police should be posted there during evening hours.','Parking of vehicles near the bus stand should be regulated.',2,'Both are practical steps that reduce the jam.'],
+    ['Several people fell ill after eating at a wedding feast.','Food samples should be tested and the caterer questioned.','All wedding feasts should be banned.',0,'I is a sensible follow-up. II is an extreme over-reaction.'],
+    ['Rainwater stagnates in many streets after every shower, leading to mosquito breeding.','Drains in those streets should be cleaned and repaired.','Anti-larval spraying should be done in those streets.',2,'I removes the cause; II controls the immediate effect. Both are practical.'],
+    ['A false rumour about an exam paper leak is spreading on social media.','The exam board should issue an official clarification.','All social media should be shut down permanently.',0,'I counters the rumour. II is impractical and extreme.'],
+    ['Citizens complain that they are asked for bribes in some government offices.','The complaints should be inquired into and guilty staff punished.','All government offices should be closed.',0,'I deals with the problem. Closing offices is absurd.'],
+    ['The price of tomatoes has risen this week because of heavy rain.','Tomato imports from all countries should be banned.','People should stop buying all vegetables.',3,'Neither step solves a short, weather-related price rise; both are illogical.'],
+    ['Many elderly people in the ward find it hard to travel to the office to submit pension documents.','Staff should collect the documents through door-to-door visits.','The pension scheme should be stopped.',0,'I solves the difficulty. II harms the very people affected.'],
+    ['A school building has developed cracks after an earthquake.','Classes should be shifted to a safe place until the building is inspected.','Engineers should inspect the building and suggest repairs.',2,'I protects students now; II solves the problem. Both follow.']
+  ];
+  addS(R,'st_course','Course of Action',['CSAT','Groups','SSC'],r=>{
+    const [s,a1,a2,k,e]=r.pick(CA);const ans=CA4[k];
+    return Q(`Statement: ${s}\nCourses of action:\nI. ${a1}\nII. ${a2}`,opts(r,ans,r.shuf(CA4.filter(x=>x!==ans))),e,
+      `A course of action must be practical, reduce the problem, and not be extreme ("ban all", "close all")`)});
+
+  // Cause & Effect
+  const CE4=['Statement I is the cause and Statement II is its effect','Statement II is the cause and Statement I is its effect','Both statements are effects of a common cause','Both statements are effects of independent causes'];
+  const CE=[
+    ['Heavy rain lashed the district continuously for three days.','All schools in the district remained closed for three days.',0,'The rain (I) led to the closure of schools (II).'],
+    ['The price of diesel has gone up sharply.','Bus fares have been increased.',0,'Costlier diesel (I) made buses raise fares (II).'],
+    ['A large number of students failed in the examination this year.','The question paper this year was very lengthy and difficult.',1,'The tough paper (II) caused more failures (I).'],
+    ['Prices of vegetables have gone up in the town.','Lorry owners have been on strike for a week.',1,'The strike (II) cut supply and raised prices (I).'],
+    ['Many trains were running late this morning.','Many flights were delayed this morning.',2,'Both are likely effects of a common cause such as dense fog.'],
+    ['All schools and colleges in the town were closed today.','All shops and markets in the town were closed today.',2,'Both point to a common cause, such as a bandh or a holiday.'],
+    ['The government has raised the minimum support price of paddy.','The government has opened new skill-training centres for youth.',3,'The two decisions are unrelated; each has its own reason.'],
+    ['The city recorded its highest temperature of the summer this week.','Sales of air coolers in the city have risen sharply this week.',0,'The heat (I) increased the demand for coolers (II).'],
+    ['The local hospital reported many cases of dengue.','Water was found stagnating in many parts of the town.',1,'Stagnant water (II) breeds mosquitoes that spread dengue (I).'],
+    ['Students of the school won the district science fair.','The school has started a new library.',3,'The two events are not caused by each other or by one common event.']
+  ];
+  addS(R,'st_cause','Cause & Effect',['CSAT','Groups','SSC'],r=>{
+    const [s1,s2,k,e]=r.pick(CE);const O={o:CE4.slice(),a:k};
+    return Q(`Read the two statements and choose the correct relation.\nI. ${s1}\nII. ${s2}`,O,e,
+      `Ask "which happened first and made the other happen?" If neither, look for one event that could cause both`)});
+
+  // Data sufficiency (reasoning)
+  const DR=[
+    ['Who is the tallest among P, Q, R and S?','P is taller than Q and R.','S is shorter than R.',2,'I: P > Q and P > R. II: S < R, so P > R > S. Together P is the tallest; alone, either leaves someone unchecked.'],
+    ['In which direction is village X from village Y?','X is 5 km to the east of village Z.','Y is 5 km to the west of village Z.',2,'Together: Y — Z — X along a line, so X is to the east of Y.'],
+    ['On which day of the week is Ravi\'s birthday?','His mother says it is after Tuesday but before Friday.','His father says it is on Thursday.',1,'II alone gives Thursday. I leaves Wednesday or Thursday.'],
+    ['What is Ravi\'s rank from the top in a class of 40 students?','Ravi is 15th from the bottom.','Sita is 5 ranks above Ravi.',0,'I alone: 40 − 15 + 1 = 26th from the top. II gives no fixed position.'],
+    ['Is A the grandfather of B?','A is the father of C.','C is the father of B.',2,'Together: A → C → B, so A is B\'s grandfather.'],
+    ['What is the code for "sky" in a code language?','"blue sky above" is written as "ka pa ta".','"sky is clear" is written as "ma ta ra".',2,'"sky" is common to both and "ta" is common to both codes. Both are needed.'],
+    ['How many brothers does Kavya have?','Kavya\'s mother has exactly three children.','Kavya has only one sister.',2,'Together: the three children are Kavya, her one sister and one more child, who must be a boy (she has only one sister). So Kavya has 1 brother. Neither statement alone is enough.']
+  ];
+  addS(R,'st_dsr','Data Sufficiency (Reasoning)',['CSAT','Groups','SSC'],r=>{
+    const [q,s1,s2,k,e]=r.pick(DR);const ans=DSO[k];
+    return Q(`${q}\nI. ${s1}\nII. ${s2}`,opts(r,ans,r.shuf(DSO.filter(x=>x!==ans))),e,`Test I alone, then II alone, then both together — stop as soon as one unique answer appears`)});
+
   // ---------------- PAPER BUILDER ----------------
   const ALL=A.map(g=>Object.assign({sec:'Arithmetic'},g)).concat(R.map(g=>Object.assign({sec:'Reasoning'},g)));
   function gen(g,r){for(let i=0;i<20;i++){try{const x=g.fn(r);if(x&&x.o.length===4&&x.a>=0&&!x.o.some(s=>/NaN|undefined|Infinity/.test(s)))return Object.assign(x,{t:g.t,sec:g.sec,ex:g.ex,id:g.id})}catch(e){}}return null}
   function buildPaper(date){
-    const r=RNG('AD25|'+date);const ar=r.shuf(ALL.filter(g=>g.sec==='Arithmetic')),re=r.shuf(ALL.filter(g=>g.sec==='Reasoning'));
-    const out=[];for(const g of ar){if(out.length>=17)break;const x=gen(g,r);if(x)out.push(x)}
-    for(const g of re){if(out.length>=25)break;const x=gen(g,r);if(x)out.push(x)}
-    return out;
+    const r=RNG('AD25s|'+date);
+    const take=(list,n)=>{const out=[];for(const g of r.shuf(list)){if(out.length>=n)break;const x=gen(g,r);if(x)out.push(x)}return out};
+    const AR_=ALL.filter(g=>g.sec==='Arithmetic'),RE_=ALL.filter(g=>g.sec==='Reasoning');
+    const a=r.shuf(take(AR_.filter(g=>!g.st),14).concat(take(AR_.filter(g=>g.st),3)));
+    const b=r.shuf(take(RE_.filter(g=>!g.st),5).concat(take(RE_.filter(g=>g.st),3)));
+    return a.concat(b);
   }
   function buildPractice(filter,n,seed){
     const r=RNG(seed);const pool=ALL.filter(filter);const out=[];let i=0;
