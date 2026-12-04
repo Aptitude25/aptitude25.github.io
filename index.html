@@ -157,7 +157,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div style="display:flex;gap:8px;align-items:center"><button class="pdfb" id="h-admin" style="display:none" onclick="location.href='admin.html'">🛡️ Admin</button><div class="avatar" id="h-av">A</div></div></div>
+  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="avatar" id="h-av">A</div></div>
   <div class="card today">
     <span class="badge">Today's paper</span>
     <h2 class="brand" id="t-date">—</h2>
@@ -215,8 +215,16 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
     <div class="h3">About</div>
     <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 &amp; 2, SSC and Bank Clerk/PO papers. Everyone gets the same paper for a date. Every question has an explanation and a shortcut.</div>
   </div>
-  <button class="btn" id="adminbtn" style="display:none;margin-bottom:12px" onclick="location.href='admin.html'">🛡️ Admin panel — users, logins &amp; scores</button>
   <button class="btn ghost" id="logout">Log out</button>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">ADMIN</div><div class="mut xs">Who logged in, when, and how they scored</div></div><button class="pdfb" onclick="renderAdmin()">↻ Refresh</button></div>
+  <div class="stats"><div class="stat"><b id="ak1">–</b><span>Users</span></div><div class="stat"><b id="ak2">–</b><span>Active today</span></div><div class="stat"><b id="ak3">–</b><span>Took today's paper</span></div><div class="stat"><b id="ak4">–</b><span>Logins (7 days)</span></div></div>
+  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button></div>
+  <input class="inp" id="aq" placeholder="Search name or mobile" style="margin-bottom:12px">
+  <div id="alist"><div class="mut sm">Loading…</div></div>
 </section>
 
 <!-- EXAM -->
@@ -242,6 +250,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
   <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
   <button data-v="archive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Papers</button>
   <button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>Practice</button>
+  <button data-v="admin" id="nav-admin" class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin</button>
   <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Profile</button>
 </div></nav>
 
@@ -272,7 +281,7 @@ const paperCache={};const paper=d=>paperCache[d]||(paperCache[d]=AD25.buildPaper
 function go(v){document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
   const examish=v==='exam';$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();window.scrollTo(0,0)}
+  if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();if(v==='admin')renderAdmin();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 
 /* ---------- login ---------- */
@@ -299,8 +308,29 @@ $('#su-btn').onclick=async()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').
   if(p===DEF_PW)return e.textContent='Choose a password different from math@2027.';if(p!==p2)return e.textContent='Passwords do not match.';
   try{const r=await rpc('apt_set_profile',{p_mobile:user.m,p_token:user.t,p_name:n,p_pw:p});if(!r.ok)return e.textContent=ERR[r.err]||'Could not save.';
     user.name=n;user.must=false;LS.set('ad25_sess',user);afterLogin()}catch(x){e.textContent='No internet. Please connect and try again.'}};
-function afterLogin(){if(data.cur&&data.cur.end>Date.now()-5000&&!data.cur.done){resumeExam();return}go('home')}
-$('#logout').onclick=()=>{LS.set('ad25_sess',null);user=null;$('#lg-pw').value='';go('login')};
+function setAdminNav(){const a=user&&ADMINS.includes(user.m);$('#nav-admin').classList.toggle('hide',!a);$('#nav .in').style.gridTemplateColumns=`repeat(${a?5:4},1fr)`}
+let AD=null,atab='users';
+const aft=t=>{if(!t)return '—';return new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})};
+const aago=t=>{if(!t)return '—';const s=(Date.now()-new Date(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':Math.floor(s/86400)+' d ago'};
+async function renderAdmin(){if(!user||!ADMINS.includes(user.m))return go('home');
+  $('#alist').innerHTML='<div class="mut sm">Loading…</div>';
+  try{const r=await rpc('apt_adm_list',{p_mobile:user.m,p_token:user.t});if(!r.ok){$('#alist').innerHTML='<div class="err">Admin access denied. Please log out and log in again.</div>';return}AD=r;drawAdmin()}
+  catch(e){$('#alist').innerHTML='<div class="err">No internet connection.</div>'}}
+function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateString(),wk=Date.now()-7*864e5;
+  $('#ak1').textContent=U.length;$('#ak2').textContent=U.filter(u=>u.last_seen&&new Date(u.last_seen).toDateString()===td).length;$('#ak3').textContent=(AD.today||[]).length;$('#ak4').textContent=(AD.logins||[]).filter(l=>new Date(l.at)>wk).length;
+  const q=$('#aq').value.trim().toLowerCase(),f=x=>!q||String(x.name||'').toLowerCase().includes(q)||String(x.mobile).includes(q);let h='';
+  if(atab==='users')h=U.filter(f).map(u=>`<div class="day" style="align-items:flex-start"><div class="avatar" style="flex:none">${esc((u.name||'?')[0].toUpperCase())}</div><div class="info"><div style="font-weight:600">${esc(u.name||'(name not set)')} <span class="mut xs">+91 ${u.mobile}</span></div>
+     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
+     <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
+  if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
+  if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
+  $('#alist').innerHTML=h;
+  $('#alist').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=b.dataset.r;sheet(`<div class="h3">Reset password?</div><p class="mut sm">+91 ${m} will log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="ar-ok">Reset</button></div>`);
+    $('#ar-ok').onclick=async()=>{closeSheet();try{const r=await rpc('apt_adm_reset',{p_mobile:user.m,p_token:user.t,p_target:m});toast(r.ok?'Password reset to math@2027':'Could not reset')}catch(e){toast('No internet')}renderAdmin()}})}
+$('#atabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{atab=b.dataset.t;$('#atabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawAdmin()});
+$('#aq').oninput=drawAdmin;
+function afterLogin(){setAdminNav();if(data.cur&&data.cur.end>Date.now()-5000&&!data.cur.done){resumeExam();return}go('home')}
+$('#logout').onclick=()=>{LS.set('ad25_sess',null);user=null;setAdminNav();$('#lg-pw').value='';go('login')};
 
 /* ---------- home ---------- */
 function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));const n=keys.length;
@@ -309,7 +339,7 @@ function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));
   while(true){const k='D:'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(data.att[k]){st++;d.setDate(d.getDate()-1)}else break}
   return {n,avg:n?(sum/n).toFixed(1):'–',acc:t?Math.round(c/t*100)+'%':'–',st}}
 function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
-  $('#h-name').textContent=user.name||'Aspirant';$('#h-admin').style.display=ADMINS.includes(user.m)?'inline-block':'none';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
+  $('#h-name').textContent=user.name||'Aspirant';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
   const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
@@ -479,7 +509,7 @@ function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — con
   doc.save(cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':'-paper'}.pdf`);toast('PDF downloaded')}
 
 /* ---------- profile ---------- */
-function renderProfile(){$('#adminbtn').style.display=user&&ADMINS.includes(user.m)?'block':'none';$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
+function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
 $('#cp-btn').onclick=async()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');
   if(n.length<6)return e.textContent='New password must be at least 6 characters.';
   try{const r=await rpc('apt_change_pw',{p_mobile:user.m,p_token:user.t,p_old:o,p_new:n});if(!r.ok)return e.textContent=r.err==='wrong'?'Current password is wrong.':(ERR[r.err]||'Could not update.');
