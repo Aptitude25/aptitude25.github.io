@@ -118,6 +118,9 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
 .modal .sheet{width:100%;max-width:560px;background:#0f1638;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 .hide{display:none!important}
+.pwbox{position:relative}.pwbox .inp{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:1.25rem;display:grid;place-items:center;cursor:pointer}
+.eye svg{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -526,6 +529,13 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalo
 $('#install-btn').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('#install-card').style.display='none'}else{$('#install-txt').innerHTML=/iphone|ipad/i.test(navigator.userAgent)?'On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'In Chrome: tap the <b>⋮ menu</b>, then <b>Add to Home screen</b> / <b>Install app</b>.'}};
 if(!standalone)setTimeout(()=>{$('#install-card').style.display='block'},1500);
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+
+/* ---------- show / hide password ---------- */
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+      EYEX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7c2.2 0 4.1.7 5.7 1.7M23 12s-4 7-11 7c-2.2 0-4.1-.7-5.7-1.7"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('div');w.className='pwbox';if(i.style.marginBottom){w.style.marginBottom=i.style.marginBottom;i.style.marginBottom='0'}
+  i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Show password');b.innerHTML=EYE;
+  b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYEX:EYE;b.setAttribute('aria-label',show?'Hide password':'Show password');i.focus()};w.appendChild(b)});
 
 /* ---------- boot ---------- */
 (function(){const S=LS.get('ad25_sess',null);if(S&&S.t&&!S.must){user=S;data=LS.get('ad25_d_'+S.m,{att:{},ts:{},cur:null});afterLogin();
