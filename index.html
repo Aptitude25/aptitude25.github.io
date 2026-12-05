@@ -239,7 +239,8 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
     <div class="pal" id="pal"></div>
     <div class="legend"><span><i style="background:rgba(52,224,193,.5)"></i>Answered</span><span><i style="background:#a078ff"></i>Marked</span><span><i style="border:1px solid var(--line)"></i>Not answered</span></div>
   </div>
-  <button class="btn teal" id="submit2" style="margin-bottom:20px">Submit paper</button>
+  <button class="btn teal" id="submit2" style="margin-bottom:12px">Submit paper</button>
+  <button class="btn ghost" id="exampdf" style="margin-bottom:20px">⬇ Download PDF with my answers so far</button>
 </section>
 
 <!-- RESULT -->
@@ -346,7 +347,7 @@ function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<
   const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
-    :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button>`;
+    :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
   const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
   const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
   $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
@@ -437,6 +438,7 @@ $('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();windo
 $('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
 $('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
 $('#submit2').onclick=askSubmit;
+$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans}})};
 $('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
 function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
   sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
@@ -473,14 +475,15 @@ function pdfMenu(dt){sheet(`<div class="h3">Download · ${fdate(dt)}</div>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',false)">📄 Question paper only (answer key at end)</button>
   <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
 const pdfTxt=s=>String(s).replace(/₹/g,'Rs.').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/→/g,'->').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/✓/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/⅓/g,'1/3').replace(/[^\x00-\xFF]/g,'');
-function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — connect to the internet once and try again.');return}
+function makePDF(dt,sol,cx,opt){opt=opt||{};const live=opt.live||null;if(!window.jspdf){toast('PDF tool not loaded — connect to the internet once and try again.');return}
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=14,CW=W-2*M;let y=0;
-  const a=cx?null:(user&&data.att['D:'+dt]);const qs=cx?cx.qs:((a&&a.qs)||paper(dt));
+  const a=(cx||live)?null:(user&&data.att['D:'+dt]);const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
   const head=()=>{doc.setFillColor(12,17,48);doc.rect(0,0,W,40,'F');doc.setFillColor(246,196,83);doc.rect(0,40,W,1.4,'F');
     doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text('APTITUDE DAILY 30',M,16);
     doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text('Arithmetic & Reasoning  |  UPSC CSAT  -  Groups  -  SSC  -  Bank Clerk/PO',M,23);
     doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text(cx?pdfTxt(cx.title):`Daily Paper - ${fdate(dt)}`,M,32);
-    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2)} Minutes  |  ${sol?'With answers, explanations & shortcuts':'Question paper'}`,M,37);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2)} Minutes  |  ${sol?'With answers, explanations & shortcuts':live?'Question paper with your answers (not yet submitted)':'Question paper'}`,M,37);
+    if(live){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your answers so far: ${live.ans.filter(x=>x>=0).length}/${qs.length}`,W-M,32,{align:'right'})}
     if(a&&sol){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your score: ${a.c}/${a.n||qs.length}   Marks: ${a.mk.toFixed(2)}`,W-M,32,{align:'right'})}
     y=50};
   const need=h=>{if(y+h>282){doc.addPage();y=16}};
@@ -491,7 +494,7 @@ function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — con
     if(!cx&&q.sec!==sec){sec=q.sec;need(14);doc.setFillColor(246,196,83);doc.roundedRect(M,y,CW,8,2,2,'F');doc.setTextColor(30,20,0);doc.setFont('helvetica','bold');doc.setFontSize(11);
       doc.text(sec==='Arithmetic'?`SECTION A - ARITHMETIC (Q1-${qs.filter(x=>x.sec==='Arithmetic').length})`:`SECTION B - REASONING (Q${qs.filter(x=>x.sec==='Arithmetic').length+1}-${qs.length})`,M+3,y+5.6);y+=12}
     doc.setFont('helvetica','normal');const ql=lines(`Q${i+1}. ${q.q}`,10.5,CW);
-    const ol=q.o.map((o,j)=>lines(`(${'ABCD'[j]}) ${o}`,10,CW-6));
+    const ol=q.o.map((o,j)=>lines(`(${'ABCD'[j]}) ${o}`+(live&&live.ans[i]===j?'   <- your answer':''),10,CW-6));
     let h=ql.length*5+ol.reduce((s,l)=>s+l.length*4.6,0)+6+(q.tbl?q.tbl.length*6+3:0);
     let el=[],kl=[];if(sol){el=lines(q.e,9.5,CW-6);kl=q.k?lines('Shortcut: '+q.k,9.5,CW-6):[];h+=10+el.length*4.4+kl.length*4.4+6}
     need(Math.min(h,260));
@@ -500,16 +503,17 @@ function makePDF(dt,sol,cx){if(!window.jspdf){toast('PDF tool not loaded — con
     if(q.tbl){const cw=CW/q.tbl[0].length;const first=Math.min(46,cw*2);const rest=(CW-first)/(q.tbl[0].length-1);
       q.tbl.forEach((r,ri)=>{need(6);let x=M;r.forEach((c,ci)=>{const w=ci===0?first:rest;if(ri===0){doc.setFillColor(250,238,205);doc.rect(x,y,w,6,'F')}doc.setDrawColor(200,180,120);doc.rect(x,y,w,6);doc.setFont('helvetica',ri===0?'bold':'normal');doc.setFontSize(ci===0?7.5:8.5);doc.text(pdfTxt(c),x+w/2,y+4.1,{align:'center',maxWidth:w-1});x+=w});y+=6});y+=3}
     doc.setFont('helvetica','normal');doc.setFontSize(10);
-    ol.forEach((l,j)=>{const right=sol&&j===q.a;doc.setTextColor(right?0:50,right?140:55,right?100:80);doc.setFont('helvetica',right?'bold':'normal');l.forEach(t=>{need(5);doc.text(t,M+5,y+3.6);y+=4.6})});
+    ol.forEach((l,j)=>{const right=sol&&j===q.a,mine=live&&live.ans[i]===j;if(mine)doc.setTextColor(180,95,0);else doc.setTextColor(right?0:50,right?140:55,right?100:80);doc.setFont('helvetica',right||mine?'bold':'normal');l.forEach(t=>{need(5);doc.text(t,M+5,y+3.6);y+=4.6})});
     doc.setFont('helvetica','normal');
     if(sol){y+=2;const bh=8+el.length*4.4+kl.length*4.4+2;need(Math.min(bh,200));doc.setFillColor(235,250,246);doc.setDrawColor(52,190,160);doc.roundedRect(M,y,CW,bh,2,2,'FD');
       doc.setTextColor(0,110,85);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Answer: (${'ABCD'[q.a]}) ${pdfTxt(q.o[q.a])}`+(a?`     Your answer: ${a.ans[i]<0?'Skipped':'('+'ABCD'[a.ans[i]]+')'}`:''),M+3,y+5);
       let yy=y+9.5;doc.setTextColor(40,45,70);doc.setFont('helvetica','normal');el.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');kl.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});y+=bh}
     y+=6;doc.setDrawColor(230,225,210);doc.line(M,y-3,W-M,y-3)});
-  if(!sol){need(16+Math.ceil(qs.length/5)*6);doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('ANSWER KEY',M,y+4);y+=9;doc.setFont('helvetica','normal');doc.setFontSize(10);
+  if(live){need(14);doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text('Answer key and explanations: submit the paper, then download the PDF from the result page.',M,y+4);y+=10}
+  if(!sol&&!live&&!opt.noKey){need(16+Math.ceil(qs.length/5)*6);doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('ANSWER KEY',M,y+4);y+=9;doc.setFont('helvetica','normal');doc.setFontSize(10);
     qs.forEach((q,i)=>{const c=i%5,r=Math.floor(i/5);doc.text(`${i+1}. (${'ABCD'[q.a]})`,M+c*36,y+r*6)});y+=Math.ceil(qs.length/5)*6+2}
   const pc=doc.getNumberOfPages();for(let p=1;p<=pc;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(140,140,160);doc.text(`Aptitude Daily 30  |  ${cx?pdfTxt(cx.title):fdate(dt)}  |  Page ${p} of ${pc}`,W/2,292,{align:'center'})}
-  doc.save(cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':'-paper'}.pdf`);toast('PDF downloaded')}
+  doc.save(live?`Aptitude-Daily-${dt}-my-answers.pdf`:cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':opt.noKey?'-question-paper':'-paper'}.pdf`);toast('PDF downloaded')}
 
 /* ---------- profile ---------- */
 function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
