@@ -233,7 +233,7 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 <section class="view" id="v-admin">
   <div class="top"><div><div class="brand" style="font-size:1.4rem">ADMIN</div><div class="mut xs">Who logged in, when, and how they scored</div></div><button class="pdfb" onclick="renderAdmin()">↻ Refresh</button></div>
   <div class="stats"><div class="stat"><b id="ak1">–</b><span>Users</span></div><div class="stat"><b id="ak2">–</b><span>Active today</span></div><div class="stat"><b id="ak3">–</b><span>Took today's paper</span></div><div class="stat"><b id="ak4">–</b><span>Logins (7 days)</span></div></div>
-  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button></div>
+  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button><button data-t="hist">History scores</button></div>
   <input class="inp" id="aq" placeholder="Search name or mobile" style="margin-bottom:12px">
   <div id="alist"><div class="mut sm">Loading…</div></div>
 </section>
@@ -300,16 +300,17 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v
 const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkdG5pa21zeHllamltdnVkenZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MzU5NzUsImV4cCI6MjEwOTUxMTk3NX0.3vmEUx7f6XsXROfyIFcLr6zqO4jhd7dapenBy17BZXk';
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
 const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
+function mergeHist(list){(list||[]).forEach(x=>{const k='H:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'History Prelims · '+fdate(x.date),date:x.date,kind:'hist'}});saveData()}
 function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
 async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
-  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const r=await rpc('apt_save_attempt',{p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans});if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const r=await rpc(k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',{p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans});if(!r.ok)left.push(k)}catch(e){left.push(k)}}
   data.pending=left;saveData()}
 $('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
   if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
   if(!p)return e.textContent='Enter your password.';
   const b=$('#lg-btn');b.disabled=true;b.textContent='Logging in…';e.textContent='';
   try{const r=await rpc('apt_login',{p_mobile:m,p_pw:p});if(!r.ok){e.textContent=ERR[r.err]||'Login failed.';return}
-    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});mergeAtt(r.attempts);
+    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});mergeAtt(r.attempts);rpc('apt_touch',{p_mobile:m,p_token:r.token}).then(x=>{if(x&&x.ok){mergeHist(x.hist);if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{});
     if(r.must){$('#su-name').value=r.name||'';go('setup')}else{flush();afterLogin()}}
   catch(x){e.textContent='No internet. Connect to the internet to log in (needed once).'}
   finally{b.disabled=false;b.textContent='Login'}};
@@ -332,10 +333,11 @@ function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateStri
   $('#ak1').textContent=U.length;$('#ak2').textContent=U.filter(u=>u.last_seen&&new Date(u.last_seen).toDateString()===td).length;$('#ak3').textContent=(AD.today||[]).length;$('#ak4').textContent=(AD.logins||[]).filter(l=>new Date(l.at)>wk).length;
   const q=$('#aq').value.trim().toLowerCase(),f=x=>!q||String(x.name||'').toLowerCase().includes(q)||String(x.mobile).includes(q);let h='';
   if(atab==='users')h=U.filter(f).map(u=>`<div class="day" style="align-items:flex-start"><div class="avatar" style="flex:none">${esc((u.name||'?')[0].toUpperCase())}</div><div class="info"><div style="font-weight:600">${esc(u.name||'(name not set)')} <span class="mut xs">+91 ${u.mobile}</span></div>
-     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
+     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${+u.hist_papers?' · History: '+u.hist_papers+' (avg '+u.hist_avg+')':''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
      <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
   if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
   if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
+  if(atab==='hist')h=(AD.hist_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🏛 History · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s history paper yet.</div>';
   $('#alist').innerHTML=h;
   $('#alist').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=b.dataset.r;sheet(`<div class="h3">Reset password?</div><p class="mut sm">+91 ${m} will log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="ar-ok">Reset</button></div>`);
     $('#ar-ok').onclick=async()=>{closeSheet();try{const r=await rpc('apt_adm_reset',{p_mobile:user.m,p_token:user.t,p_target:m});toast(r.ok?'Password reset to math@2027':'Could not reset')}catch(e){toast('No internet')}renderAdmin()}})}
@@ -454,12 +456,12 @@ function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).len
 function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;const qs=ex.qs;let cr=0,w=0;
   qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;if(q.hist)return;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
   const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':undefined};
-  res.qs=qs;updateRev(qs,c.ans,c.mode);if(c.mode==='daily'){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
+  res.qs=qs;updateRev(qs,c.ans,c.mode);if(c.mode==='daily'||c.mode==='hist'){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
   c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'||c.mode==='revision'?'LASTP':c.key)}
 
 /* ---------- result ---------- */
 function showResult(key){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
-  const qs=r.qs||paper(r.date);const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const qs=r.qs||(r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
   const mm=Math.floor(r.time/60),ss=r.time%60;
   const v=$('#v-result');
   v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
@@ -584,7 +586,7 @@ document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.c
 
 /* ---------- boot ---------- */
 (function(){const S=LS.get('ad25_sess',null);if(S&&S.t&&!S.must){user=S;data=LS.get('ad25_d_'+S.m,{att:{},ts:{},cur:null});afterLogin();
-  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);flush();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
+  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);mergeHist(r.hist);flush();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
   else go('login')})();
 addEventListener('online',()=>flush());
 </script>
