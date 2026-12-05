@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="engine.js"></script>
+<script src="hist.js"></script>
 <script src="pyq2026.js"></script>
 <script src="pyq2025.js"></script>
 <script src="pyq2024.js"></script>
@@ -57,6 +58,7 @@ button{font-family:inherit;cursor:pointer}
 .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold))}
 .today{position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1d66 0%,#162a6b 45%,#0b3d4d 100%);border:1px solid rgba(246,196,83,.35)}
 .today:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.35),transparent 70%)}
+.today.hist{background:linear-gradient(140deg,#4a1d2e 0%,#2b2160 55%,#173f3a 100%)}.day.h{margin-top:-4px;margin-left:22px;padding:9px 12px}.day.h .dbox{background:rgba(255,140,120,.12)}
 .today h2{margin:2px 0 4px;font-size:1.5rem}
 .badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(246,196,83,.15);color:var(--gold2)}
 .meta{display:flex;gap:14px;margin:12px 0 16px;font-size:.85rem;color:#cfd6ff}
@@ -166,6 +168,12 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
     <h2 class="brand" id="t-date">—</h2>
     <div class="meta"><span>📝 30 Questions</span><span>⏱ 36 Min</span><span>➖ ⅓ negative</span></div>
     <div id="t-act"></div>
+  </div>
+  <div class="card today hist">
+    <span class="badge">Today's history paper</span>
+    <h2 class="brand">History &amp; Culture</h2>
+    <div class="meta"><span>📝 30 Qs</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>🏛 APPSC</span></div>
+    <div id="h-act"></div>
   </div>
   <div class="stats">
     <div class="stat"><b id="s-streak">0</b><span>Day streak</span></div>
@@ -348,6 +356,7 @@ function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
     :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
+  renderHistCard(t);
   const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
   const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
   $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
@@ -371,7 +380,7 @@ function mixDue(base){const due=revDue().sort((a,b)=>a.due<b.due?-1:1);if(!due.l
   return n?qs:null}
 function startRevision(){const due=revDue().sort((a,b)=>a.due<b.due?-1:1).slice(0,30);if(!due.length)return;
   const qs=due.map(r=>Object.assign({},r.q,{rk:r.k}));startExam({key:'R:'+Date.now(),title:'Revision · '+fdate(today()),qs,secs:Math.max(5,Math.round(qs.length*1.2))*60,mode:'revision'})}
-function updateRev(qs,ans,mode){data.rev=data.rev||[];const t=today();
+function updateRev(qs,ans,mode){if(mode==='hist')return;data.rev=data.rev||[];const t=today();
   qs.forEach((q,i)=>{const k=q.rk||qkey(q),ix=data.rev.findIndex(r=>r.k===k),ok=ans[i]===q.a;
     if(mode==='revision'||q.rk){if(ix<0)return;if(ok)data.rev.splice(ix,1);else if(ans[i]>=0){data.rev[ix].due=addDays(t,REV_DAYS);data.rev[ix].tries=(data.rev[ix].tries||1)+1}else data.rev[ix].due=t;return}
     if(ans[i]>=0&&!ok){const base=Object.assign({},q);delete base.rk;if(ix<0)data.rev.push({k,q:base,due:addDays(t,REV_DAYS),tries:1,from:q.src||mode});else data.rev[ix].due=addDays(t,REV_DAYS)}})}
@@ -381,7 +390,7 @@ function dayRow(dt){const d=pd(dt),a=data.att['D:'+dt],isT=dt===today();
   return `<div class="day"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}<br>${WD[d.getDay()]}</span></div>
   <div class="info"><div style="font-weight:600">Daily Paper</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('D:${dt}')">Review</button>`:`<button class="pdfb" onclick="startDaily('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="pdfMenu('${dt}')">⬇ PDF</button></div></div>`}
-function renderArchive(){$('#arch').innerHTML=dates().map(dayRow).join('')}
+function renderArchive(){$('#arch').innerHTML=dates().map(dt=>dayRow(dt)+histRow(dt)).join('')}
 
 /* ---------- practice ---------- */
 let exf='All';
@@ -423,8 +432,8 @@ function tickF(){const c=data.cur;if(!c)return;const s=Math.max(0,Math.round((c.
 function renderQ(){const c=data.cur,q=ex.qs[c.i],n=ex.qs.length;
   $('#e-sub').textContent=`Q ${c.i+1} of ${n} · ${q.sec}`;$('#progbar').style.width=((c.ans.filter(x=>x>=0).length)/n*100)+'%';
   $('#qcard').innerHTML=`<div class="qno"><span class="badge">${esc(q.t)}</span><span class="xs mut">${q.src?esc(q.src)+' · Q'+q.n:q.ex.join(' · ')}</span></div>
-    <div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${esc(q.q)}</div>${q.tbl?tblHTML(q.tbl):''}
-    ${q.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${'ABCD'[j]}</span><span>${esc(o)}</span></button>`).join('')}
+    <div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(q.tbl):''}
+    ${q.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${LT(q,j)}</span><span>${esc(o)}</span></button>`).join('')}
     ${c.ans[c.i]>=0?'<button class="pdfb" id="clr" style="margin-top:4px">Clear response</button>':''}`;
   $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{c.ans[c.i]=+b.dataset.j;saveData();renderQ()});
   const cl=$('#clr');if(cl)cl.onclick=()=>{c.ans[c.i]=-1;saveData();renderQ()};
@@ -438,13 +447,13 @@ $('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();windo
 $('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
 $('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
 $('#submit2').onclick=askSubmit;
-$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans}})};
+$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans}}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans}})};
 $('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
 function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
   sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
 function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;const qs=ex.qs;let cr=0,w=0;
-  qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
-  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date};
+  qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;if(q.hist)return;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
+  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':undefined};
   res.qs=qs;updateRev(qs,c.ans,c.mode);if(c.mode==='daily'){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
   c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'||c.mode==='revision'?'LASTP':c.key)}
 
@@ -459,12 +468,12 @@ function showResult(key){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)re
    <div style="font-weight:600;font-size:1.1rem">${p>=.8?'Outstanding! 🏆':p>=.6?'Great work! 🌟':p>=.4?'Good effort 👍':'Keep practising 💪'}</div>
    <div class="trio"><div class="stat"><b style="color:var(--teal)">${r.c}</b><span>Correct</span></div><div class="stat"><b style="color:var(--red)">${r.w}</b><span>Wrong</span></div><div class="stat"><b style="color:var(--mut)">${r.s}</b><span>Skipped</span></div></div>
    <div class="mut sm">Marks with ⅓ negative: <b style="color:var(--gold2)">${r.mk.toFixed(2)}</b> · Time: ${mm}m ${ss}s</div>
-   ${r.date?`<button class="btn" style="margin-top:14px" onclick="pdfMenu('${r.date}')">⬇ Download PDF with explanations</button>`:''}
+   ${r.date?`<button class="btn" style="margin-top:14px" onclick="${r.kind==='hist'?'histPdfMenu':'pdfMenu'}('${r.date}')">⬇ Download PDF with explanations</button>`:''}
   </div>
   <div class="card"><div class="h3">Answers &amp; explanations</div>
    ${qs.map((q,i)=>{const ua=r.ans[i];return `<div class="${i?'rq':''}"><div class="qno"><span class="badge">${esc(q.t)}</span><span class="xs" style="color:${ua<0?'var(--mut)':ua===q.a?'var(--teal)':'var(--red)'}">${ua<0?'Skipped':ua===q.a?'✓ Correct':'✗ Wrong'}</span></div>
-   <div class="qt" style="font-size:.95rem"><b style="color:var(--gold2)">Q${i+1}.</b> ${esc(q.q)}</div>${q.tbl?tblHTML(q.tbl):''}
-   ${q.o.map((o,j)=>`<div class="opt ${j===q.a?'right':j===ua?'wrong':''}" style="padding:10px"><span class="l" style="width:26px;height:26px">${'ABCD'[j]}</span><span>${esc(o)}</span></div>`).join('')}
+   <div class="qt" style="font-size:.95rem"><b style="color:var(--gold2)">Q${i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(q.tbl):''}
+   ${q.o.map((o,j)=>`<div class="opt ${j===q.a?'right':j===ua?'wrong':''}" style="padding:10px"><span class="l" style="width:26px;height:26px">${LT(q,j)}</span><span>${esc(o)}</span></div>`).join('')}
    <div class="exp"><b>Explanation</b>\n${esc(q.e)}</div>${q.k?`<div class="sc">⚡ <b>Shortcut:</b> ${esc(q.k)}</div>`:''}</div>`}).join('')}
   </div>`;
   go('result')}
@@ -474,15 +483,15 @@ function pdfMenu(dt){sheet(`<div class="h3">Download · ${fdate(dt)}</div>
   <button class="btn" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',true)">📘 Paper with answers, explanations &amp; shortcuts</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',false)">📄 Question paper only (answer key at end)</button>
   <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
-const pdfTxt=s=>String(s).replace(/₹/g,'Rs.').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/→/g,'->').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/✓/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/⅓/g,'1/3').replace(/[^\x00-\xFF]/g,'');
+const pdfTxt=s=>String(s).replace(/₹/g,'Rs.').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/→/g,'->').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/✓/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/⅓/g,'1/3').replace(/[–—]/g,'-').replace(/◀/g,'<').replace(/[^\x00-\xFF]/g,'');
 function makePDF(dt,sol,cx,opt){opt=opt||{};const live=opt.live||null;if(!window.jspdf){toast('PDF tool not loaded — connect to the internet once and try again.');return}
   const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=14,CW=W-2*M;let y=0;
-  const a=(cx||live)?null:(user&&data.att['D:'+dt]);const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
+  const a=opt.att||((cx||live)?null:(user&&data.att['D:'+dt]));const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
   const head=()=>{doc.setFillColor(12,17,48);doc.rect(0,0,W,40,'F');doc.setFillColor(246,196,83);doc.rect(0,40,W,1.4,'F');
-    doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text('APTITUDE DAILY 30',M,16);
-    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text('Arithmetic & Reasoning  |  UPSC CSAT  -  Groups  -  SSC  -  Bank Clerk/PO',M,23);
+    doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text(opt.brand||'APTITUDE DAILY 30',M,16);
+    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(opt.sub||'Arithmetic & Reasoning  |  UPSC CSAT  -  Groups  -  SSC  -  Bank Clerk/PO',M,23);
     doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text(cx?pdfTxt(cx.title):`Daily Paper - ${fdate(dt)}`,M,32);
-    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2)} Minutes  |  ${sol?'With answers, explanations & shortcuts':live?'Question paper with your answers (not yet submitted)':'Question paper'}`,M,37);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${opt.mins||(cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2))} Minutes  |  ${sol?'With answers, explanations & shortcuts':live?'Question paper with your answers (not yet submitted)':'Question paper'}`,M,37);
     if(live){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your answers so far: ${live.ans.filter(x=>x>=0).length}/${qs.length}`,W-M,32,{align:'right'})}
     if(a&&sol){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your score: ${a.c}/${a.n||qs.length}   Marks: ${a.mk.toFixed(2)}`,W-M,32,{align:'right'})}
     y=50};
@@ -494,7 +503,7 @@ function makePDF(dt,sol,cx,opt){opt=opt||{};const live=opt.live||null;if(!window
     if(!cx&&q.sec!==sec){sec=q.sec;need(14);doc.setFillColor(246,196,83);doc.roundedRect(M,y,CW,8,2,2,'F');doc.setTextColor(30,20,0);doc.setFont('helvetica','bold');doc.setFontSize(11);
       doc.text(sec==='Arithmetic'?`SECTION A - ARITHMETIC (Q1-${qs.filter(x=>x.sec==='Arithmetic').length})`:`SECTION B - REASONING (Q${qs.filter(x=>x.sec==='Arithmetic').length+1}-${qs.length})`,M+3,y+5.6);y+=12}
     doc.setFont('helvetica','normal');const ql=lines(`Q${i+1}. ${q.q}`,10.5,CW);
-    const ol=q.o.map((o,j)=>lines(`(${'ABCD'[j]}) ${o}`+(live&&live.ans[i]===j?'   <- your answer':''),10,CW-6));
+    const ol=q.o.map((o,j)=>lines(`(${LT(q,j)}) ${o}`+(live&&live.ans[i]===j?'   <- your answer':''),10,CW-6));
     let h=ql.length*5+ol.reduce((s,l)=>s+l.length*4.6,0)+6+(q.tbl?q.tbl.length*6+3:0);
     let el=[],kl=[];if(sol){el=lines(q.e,9.5,CW-6);kl=q.k?lines('Shortcut: '+q.k,9.5,CW-6):[];h+=10+el.length*4.4+kl.length*4.4+6}
     need(Math.min(h,260));
@@ -506,14 +515,46 @@ function makePDF(dt,sol,cx,opt){opt=opt||{};const live=opt.live||null;if(!window
     ol.forEach((l,j)=>{const right=sol&&j===q.a,mine=live&&live.ans[i]===j;if(mine)doc.setTextColor(180,95,0);else doc.setTextColor(right?0:50,right?140:55,right?100:80);doc.setFont('helvetica',right||mine?'bold':'normal');l.forEach(t=>{need(5);doc.text(t,M+5,y+3.6);y+=4.6})});
     doc.setFont('helvetica','normal');
     if(sol){y+=2;const bh=8+el.length*4.4+kl.length*4.4+2;need(Math.min(bh,200));doc.setFillColor(235,250,246);doc.setDrawColor(52,190,160);doc.roundedRect(M,y,CW,bh,2,2,'FD');
-      doc.setTextColor(0,110,85);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Answer: (${'ABCD'[q.a]}) ${pdfTxt(q.o[q.a])}`+(a?`     Your answer: ${a.ans[i]<0?'Skipped':'('+'ABCD'[a.ans[i]]+')'}`:''),M+3,y+5);
+      doc.setTextColor(0,110,85);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Answer: (${LT(q,q.a)}) ${pdfTxt(q.o[q.a])}`+(a?`     Your answer: ${a.ans[i]<0?'Skipped':'('+LT(q,a.ans[i])+')'}`:''),M+3,y+5);
       let yy=y+9.5;doc.setTextColor(40,45,70);doc.setFont('helvetica','normal');el.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');kl.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});y+=bh}
     y+=6;doc.setDrawColor(230,225,210);doc.line(M,y-3,W-M,y-3)});
   if(live){need(14);doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text('Answer key and explanations: submit the paper, then download the PDF from the result page.',M,y+4);y+=10}
   if(!sol&&!live&&!opt.noKey){need(16+Math.ceil(qs.length/5)*6);doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('ANSWER KEY',M,y+4);y+=9;doc.setFont('helvetica','normal');doc.setFontSize(10);
-    qs.forEach((q,i)=>{const c=i%5,r=Math.floor(i/5);doc.text(`${i+1}. (${'ABCD'[q.a]})`,M+c*36,y+r*6)});y+=Math.ceil(qs.length/5)*6+2}
-  const pc=doc.getNumberOfPages();for(let p=1;p<=pc;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(140,140,160);doc.text(`Aptitude Daily 30  |  ${cx?pdfTxt(cx.title):fdate(dt)}  |  Page ${p} of ${pc}`,W/2,292,{align:'center'})}
-  doc.save(live?`Aptitude-Daily-${dt}-my-answers.pdf`:cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':opt.noKey?'-question-paper':'-paper'}.pdf`);toast('PDF downloaded')}
+    qs.forEach((q,i)=>{const c=i%5,r=Math.floor(i/5);doc.text(`${i+1}. (${LT(q,q.a)})`,M+c*36,y+r*6)});y+=Math.ceil(qs.length/5)*6+2}
+  const pc=doc.getNumberOfPages();for(let p=1;p<=pc;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(140,140,160);doc.text(`${opt.brand?'History Daily 30':'Aptitude Daily 30'}  |  ${cx?pdfTxt(cx.title):fdate(dt)}  |  Page ${p} of ${pc}`,W/2,292,{align:'center'})}
+  doc.save(live&&opt.brand?`History-Prelims-${dt}-my-answers.pdf`:live?`Aptitude-Daily-${dt}-my-answers.pdf`:cx?`${cx.name}${sol?'-solutions':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':opt.noKey?'-question-paper':'-paper'}.pdf`);toast('PDF downloaded')}
+
+/* ---------- HISTORY daily Prelims (same paper as the Itihasam app on the same date) ---------- */
+const HIST_N=30,HIST_SECS=30*60,HRN=['I','II','III','IV','V'];
+const LT=(q,j)=>q&&q.hist?String(j+1):'ABCD'[j];
+const qtx=q=>esc(q.q).replace(/\n/g,'<br>');
+function hHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function hRng(seed){let t=seed>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r=(r+Math.imul(r^(r>>>7),61|r))^r;return((r^(r>>>14))>>>0)/4294967296}}
+function hSeeded(arr,key){const r=hRng(hHash(String(key))),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function histPaper(dt){const order=HIST.ch.map(c=>c[0]),name=Object.fromEntries(HIST.ch);
+  const chs=hSeeded(order,'paper'+dt).slice(0,HIST_N).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  return chs.map(ch=>{const pool=HIST.q.filter(x=>x.c===ch).map(x=>x.b),b=hSeeded(pool,'pick'+dt)[0],x=HIST.q.find(y=>y.b===b),ord=x.f||hSeeded([0,1,2,3],'po'+dt+b);
+    const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(0),e:x.e,t:x.t,sec:'History & Culture',ex:[name[ch]],hist:1};
+    if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
+    return q})}
+function HOPT(){return {brand:'HISTORY DAILY 30',sub:'Indian & AP History and Culture  |  APPSC Group 1 / Group 2 pattern',mins:30}}
+function startHist(dt){const k='H:'+dt;if(data.att[k])return showResult(k);
+  if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the history paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
+  startExam({key:k,title:'History Prelims · '+fdate(dt),date:dt,secs:HIST_SECS,mode:'hist',qs:histPaper(dt)})}
+function histPDF(dt,sol,noKey){const a=data.att['H:'+dt],qs=a&&a.qs?a.qs:histPaper(dt);
+  makePDF(dt,sol,{qs,title:'History & Culture Daily Prelims - '+fdate(dt),name:'History-Prelims-'+dt},Object.assign(HOPT(),{att:a||null,noKey:!!noKey}))}
+function histPdfMenu(dt){sheet(`<div class="h3">History paper · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',true)">📘 Paper with answers &amp; explanations${data.att['H:'+dt]?' (with my answers)':''}</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false,1)">📄 Question paper only (no key)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+function renderHistCard(t){const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
+  $('#h-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('H:${t}')">Review answers</button><button class="btn" onclick="histPdfMenu('${t}')">⬇ PDF</button></div>`
+    :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`}
+function histRow(dt){const a=data.att['H:'+dt],isT=dt===today();
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
+  return `<div class="day h"><div class="dbox"><b>🏛</b><span>History</span></div><div class="info"><div style="font-weight:600">History Prelims</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('H:${dt}')">Review</button>`:`<button class="pdfb" onclick="startHist('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="histPdfMenu('${dt}')">⬇ PDF</button></div></div>`}
 
 /* ---------- profile ---------- */
 function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
