@@ -114,6 +114,35 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 .hide{display:none!important}
 body.stu .so,body.nopdf .pdfo{display:none!important}
 body.noexp #v-result .exp,body.noexp #v-result .sc,body.noexp #v-result .learn{display:none!important}
+/* exam screen: real online-exam (CBT) look */
+body.cbt{background:#eef2f7!important;color:#1f2937}
+body.cbt .ebar{background:#1f4e9c;border-bottom:3px solid #f5a623;color:#fff}
+body.cbt .ebar .mut,body.cbt #e-sub{color:#dbe6ff}
+body.cbt .ebar .pdfb{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4);color:#fff}
+body.cbt .ebar .langbtn{background:#fff;border-color:#fff;color:#1f4e9c}
+body.cbt .timer{background:#fff;color:#1f4e9c;border:1px solid #c8d6f0}
+body.cbt .timer.low{background:#d32f2f;color:#fff}
+body.cbt .prog{background:rgba(255,255,255,.25)}body.cbt .prog i{background:#f5a623}
+body.cbt #v-exam .card{background:#fff;border:1px solid #d5dde8;box-shadow:0 2px 6px rgba(15,35,80,.08);backdrop-filter:none;color:#1f2937;border-radius:10px}
+body.cbt #v-exam .mut,body.cbt #v-exam .xs{color:#5b6476}
+body.cbt #v-exam .h3{color:#1f4e9c}
+body.cbt #v-exam .badge{background:#e6eefc;color:#1f4e9c}
+body.cbt #v-exam .qt{color:#111827}body.cbt #v-exam .qt b{color:#1f4e9c!important}
+body.cbt #v-exam .opt{background:#fff;border:1px solid #cfd8e3;color:#1f2937;border-radius:8px}
+body.cbt #v-exam .opt .l{background:#eef2f7;color:#1f4e9c;border:1px solid #cfd8e3;border-radius:50%}
+body.cbt #v-exam .opt.sel{background:#e3f0ff;border-color:#1f4e9c}
+body.cbt #v-exam .opt.sel .l{background:#1f4e9c;color:#fff;border-color:#1f4e9c}
+body.cbt #v-exam .dt td{border-color:#cfd8e3;color:#1f2937}body.cbt #v-exam .dt tr:first-child td{background:#e6eefc;color:#1f4e9c}
+body.cbt #v-exam .btn{background:#1f4e9c;color:#fff;box-shadow:none;border-radius:8px}
+body.cbt #v-exam .btn.ghost{background:#fff;color:#1f4e9c;border:1px solid #1f4e9c}
+body.cbt #v-exam .btn.teal{background:#2e7d32;color:#fff}
+body.cbt #v-exam .pdfb{background:#fff;border-color:#cfd8e3;color:#1f4e9c}
+body.cbt .pal button{background:#e5e7eb;border:1px solid #c4c9d2;color:#374151;border-radius:6px}
+body.cbt .pal .a{background:#2e7d32;border-color:#2e7d32;color:#fff}
+body.cbt .pal .m{background:#6a1b9a;border-color:#6a1b9a;color:#fff;border-radius:50%}
+body.cbt .pal .a.m{box-shadow:inset 0 -6px 0 #43a047}
+body.cbt .pal .c{outline:3px solid #f5a623;outline-offset:1px}
+body.cbt .legend{color:#5b6476}
 .langbtn{border:1px solid var(--gold);background:rgba(246,196,83,.12);color:var(--gold2);border-radius:999px;padding:6px 12px;font:600 .8rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer;flex:none}
 .lnote{font-size:.75rem;color:var(--mut);margin-top:8px}
 .pwbox{position:relative}.pwbox .inp{padding-right:52px}
@@ -248,7 +277,7 @@ body.noexp #v-result .exp,body.noexp #v-result .sc,body.noexp #v-result .learn{d
   <div class="card">
     <div class="h3">Question palette <span class="xs mut" id="ansd"></span></div>
     <div class="pal" id="pal"></div>
-    <div class="legend"><span><i style="background:rgba(52,224,193,.5)"></i>Answered</span><span><i style="background:#a078ff"></i>Marked</span><span><i style="border:1px solid var(--line)"></i>Not answered</span></div>
+    <div class="legend"><span><i style="background:#2e7d32"></i>Answered</span><span><i style="background:#6a1b9a;border-radius:50%"></i>Marked for review</span><span><i style="background:#e5e7eb;border:1px solid #c4c9d2"></i>Not answered</span><span><i style="outline:2px solid #f5a623"></i>Current</span></div>
   </div>
   <button class="btn teal" id="submit2" style="margin-bottom:12px">Submit paper</button>
   <button class="btn ghost pdfo so" id="exampdf" style="margin-bottom:20px">⬇ Download PDF with my answers so far</button>
@@ -308,7 +337,7 @@ async function srvSubmit(c){if(subBusy)return;subBusy=1;toast(L('Submitting…',
 
 /* ---------- navigation ---------- */
 function go(v){if(user&&!isAdm()&&['archive','practice','admin'].includes(v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
-  const examish=v==='exam';$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
+  const examish=v==='exam';document.body.classList.toggle('cbt',examish);$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();if(v==='admin')renderAdmin();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
