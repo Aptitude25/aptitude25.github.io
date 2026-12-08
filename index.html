@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Great+Vibes&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--bg:#070b1f;--card:#10173a;--card2:#172050;--gold:#f6c453;--gold2:#ffe39a;--teal:#34e0c1;--red:#ff6b81;--blue:#7aa2ff;--txt:#eef1ff;--mut:#9aa3c7;--line:rgba(246,196,83,.18);--r:20px}
@@ -42,6 +42,10 @@ button{font-family:inherit;cursor:pointer}
 /* login */
 .hero-login{text-align:center;padding:34px 8px 10px}
 .logo{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;background:conic-gradient(from 200deg,#f6c453,#ffe39a,#c98b1a,#f6c453);box-shadow:0 0 0 6px rgba(246,196,83,.12),0 20px 50px -10px rgba(246,196,83,.5);font-family:Cinzel,serif;font-weight:800;font-size:1.9rem;color:#20160a}
+.logo{width:112px;height:112px;grid-template-rows:auto auto;align-content:center;gap:0}
+.logo b{font-size:2.3rem;line-height:1}
+.logo .sig{font-family:'Great Vibes',cursive;font-style:normal;font-weight:400;font-size:1.75rem;line-height:.9;color:#3a2606;white-space:nowrap;position:relative;padding:0 6px 4px;margin-top:2px}
+.logo .sig:after{content:"";position:absolute;left:8%;right:4%;bottom:0;height:5px;border-bottom:1.3px solid #3a2606;border-radius:0 0 60% 40%/0 0 100% 100%;transform:rotate(-3deg)}
 .hero-login h1{font-size:2rem;margin:4px 0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 2px}
 .chip{font-size:.72rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(246,196,83,.07)}
@@ -190,7 +194,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 <section class="view" id="v-login">
   <div class="hero-login">
     <div style="text-align:right;margin:-18px 0 6px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button></div>
-    <div class="logo">30</div>
+    <div class="logo"><b>30</b><i class="sig nt">PS</i></div>
     <h1 class="brand">APTITUDE DAILY</h1>
     <div class="mut sm ticker"><div class="tk"><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span></div></div>
     <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC Groups</span></div>
@@ -208,7 +212,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 
 <!-- SETUP -->
 <section class="view" id="v-setup">
-  <div class="hero-login"><div class="logo">30</div><h1 class="brand" style="font-size:1.6rem">WELCOME</h1><div class="mut sm">Set up your profile</div></div>
+  <div class="hero-login"><div class="logo"><b>30</b><i class="sig nt">PS</i></div><h1 class="brand" style="font-size:1.6rem">WELCOME</h1><div class="mut sm">Set up your profile</div></div>
   <div class="card">
     <div class="field"><label>Your name</label><input id="su-name" class="inp" placeholder="Name"></div>
     <div class="field"><label>New password (min 6 characters)</label><input id="su-pw" class="inp" type="password" placeholder="New password"></div>
