@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aptitude Daily 30</title>
+<meta name="description" content="Daily 30-question Arithmetic & Reasoning paper for Civils (CSAT), Groups, SSC and Bank Clerk/PO with explanations, shortcuts and PDF downloads.">
+<meta name="theme-color" content="#070b1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aptitude 30">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#070b1f;--card:#10173a;--card2:#172050;--gold:#f6c453;--gold2:#ffe39a;--teal:#34e0c1;--red:#ff6b81;--blue:#7aa2ff;--txt:#eef1ff;--mut:#9aa3c7;--line:rgba(246,196,83,.18);--r:20px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Poppins,'Noto Sans Telugu',system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 520px at 0% -10%,#2b1d63 0,transparent 60%),radial-gradient(800px 480px at 110% 5%,#0c4d5c 0,transparent 55%),radial-gradient(700px 600px at 50% 120%,#3a2a08 0,transparent 60%),var(--bg);background-attachment:fixed;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 0}
+.view{display:none;animation:fade .35s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.brand{font-family:Cinzel,serif;font-weight:800;letter-spacing:.06em;background:linear-gradient(100deg,#fff6d8,var(--gold) 40%,#c98b1a 70%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(8px);margin-bottom:14px}
+.mut{color:var(--mut)}.sm{font-size:.82rem}.xs{font-size:.72rem}
+.btn{border:0;border-radius:14px;padding:14px 18px;font-weight:600;font-size:1rem;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold) 45%,#d99a22);box-shadow:0 10px 24px -10px rgba(246,196,83,.7);width:100%;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.teal{background:linear-gradient(135deg,#8ff5e2,var(--teal));color:#002a22;box-shadow:0 10px 24px -12px rgba(52,224,193,.7)}
+.btn.sm{padding:9px 12px;font-size:.82rem;border-radius:11px;width:auto}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.field{margin:12px 0}.field label{display:block;font-size:.8rem;color:var(--mut);margin:0 0 6px 4px}
+.inp{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,26,.6);color:var(--txt);font:inherit;font-size:1.05rem;outline:none}
+.inp:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(246,196,83,.18)}
+.prefix{display:flex;align-items:center;border-radius:14px;border:1px solid var(--line);background:rgba(4,8,26,.6)}
+.prefix span{padding:0 4px 0 16px;color:var(--gold);font-weight:600}.prefix .inp{border:0;background:transparent;box-shadow:none}
+.err{color:var(--red);font-size:.85rem;min-height:1.2em;margin:6px 4px}
+/* login */
+.hero-login{text-align:center;padding:34px 8px 10px}
+.logo{width:92px;height:92px;margin:0 auto 14px;border-radius:28px;display:grid;place-items:center;background:conic-gradient(from 200deg,#f6c453,#ffe39a,#c98b1a,#f6c453);box-shadow:0 0 0 6px rgba(246,196,83,.12),0 20px 50px -10px rgba(246,196,83,.5);font-family:Cinzel,serif;font-weight:800;font-size:1.9rem;color:#20160a}
+.hero-login h1{font-size:2rem;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 2px}
+.chip{font-size:.72rem;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--gold2);background:rgba(246,196,83,.07)}
+/* home */
+.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 14px}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.today{position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1d66 0%,#162a6b 45%,#0b3d4d 100%);border:1px solid rgba(246,196,83,.35)}
+.today:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.35),transparent 70%)}
+.today.hist{background:linear-gradient(140deg,#4a1d2e 0%,#2b2160 55%,#173f3a 100%)}.learn{margin-top:10px;padding:12px;border-radius:14px;background:rgba(120,220,150,.08);border:1px solid rgba(120,220,150,.25);font-size:.88rem}.learn b{display:block;margin-bottom:6px;color:#9be7b4}.learn .ln{display:flex;gap:8px;padding:4px 0;line-height:1.45}.learn .ln .l{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:.75rem;font-weight:700}.learn .ln.ok .l{background:var(--teal);color:#032}.learn .ln.ok{color:var(--txt);font-weight:600}.today.geo{background:linear-gradient(140deg,#123d2a 0%,#1d3566 55%,#3b2a12 100%)}.gp{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}.gp:first-child{border-top:0;padding-top:4px}.gp .gt{font-weight:700;margin-bottom:8px}.day.g .dbox{background:rgba(120,220,150,.12)}.day.h{margin-top:-4px;margin-left:22px;padding:9px 12px}.day.h .dbox{background:rgba(255,140,120,.12)}
+.today h2{margin:2px 0 4px;font-size:1.5rem}
+.badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(246,196,83,.15);color:var(--gold2)}
+.meta{display:flex;gap:14px;margin:12px 0 16px;font-size:.85rem;color:#cfd6ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:12px 6px;text-align:center}
+.stat b{display:block;font-size:1.25rem;color:var(--gold2)}.stat span{font-size:.68rem;color:var(--mut)}
+.h3{font-size:1rem;font-weight:600;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.bar{margin:9px 0}.bar .lbl{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:4px}
+.bar .tr{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar .fl{height:100%;border-radius:9px}
+/* archive */
+.day{display:flex;align-items:center;gap:12px;padding:13px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-bottom:10px}
+.dbox{width:54px;text-align:center;border-radius:12px;padding:6px 0;background:rgba(246,196,83,.1)}
+.dbox b{display:block;font-size:1.3rem;color:var(--gold2);line-height:1.1}.dbox span{font-size:.65rem;color:var(--mut);text-transform:uppercase}
+.day .info{flex:1;min-width:0}.day .acts{display:flex;flex-direction:column;gap:6px}
+.st{font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;display:inline-block;margin-top:4px}
+.st.ok{background:rgba(52,224,193,.15);color:var(--teal)}.st.miss{background:rgba(255,107,129,.13);color:var(--red)}.st.new{background:rgba(122,162,255,.15);color:var(--blue)}
+.pdfb{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--gold2);border-radius:10px;padding:7px 10px;font-size:.74rem;font-weight:600;white-space:nowrap}
+/* practice */
+.seg{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.seg button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);padding:8px 14px;border-radius:999px;font-size:.82rem}
+.seg button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1b1300;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tp{text-align:left;border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));color:var(--txt);border-radius:16px;padding:14px 12px;min-height:86px}
+.tp b{display:block;font-size:.9rem;margin-bottom:4px}.tp span{font-size:.7rem;color:var(--mut)}
+/* exam */
+.ebar{position:sticky;top:0;z-index:5;background:rgba(7,11,31,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px calc(10px)}
+.ebar .in{max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1.05rem;color:var(--gold2);padding:6px 12px;border-radius:12px;background:rgba(246,196,83,.12)}
+.timer.low{color:#fff;background:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.6}}
+.prog{height:4px;background:rgba(255,255,255,.08);border-radius:4px;margin-top:8px;overflow:hidden;max-width:560px;margin-left:auto;margin-right:auto}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.qno{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.qt{font-size:1.06rem;line-height:1.6;white-space:pre-wrap;margin:0 0 16px}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px;margin:0 0 10px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-size:.98rem;transition:all .15s}
+.opt .l{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.08);color:var(--gold2)}
+.opt.sel{border-color:var(--gold);background:rgba(246,196,83,.13)}.opt.sel .l{background:var(--gold);color:#1b1300}
+.opt.right{border-color:var(--teal);background:rgba(52,224,193,.12)}.opt.right .l{background:var(--teal);color:#002a22}
+.opt.wrong{border-color:var(--red);background:rgba(255,107,129,.12)}.opt.wrong .l{background:var(--red);color:#fff}
+table.dt{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:.82rem}
+table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table.dt tr:first-child td{background:rgba(246,196,83,.12);color:var(--gold2);font-weight:600}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pal button{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--txt);font-weight:600}
+.pal .a{background:rgba(52,224,193,.18);border-color:var(--teal)}.pal .m{background:rgba(160,120,255,.25);border-color:#a078ff}.pal .c{outline:2px solid var(--gold)}
+.legend{display:flex;gap:12px;font-size:.72rem;color:var(--mut);margin-top:10px;flex-wrap:wrap}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+/* result */
+.ring{width:150px;height:150px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring div{width:118px;height:118px;border-radius:50%;background:#0d1433;display:grid;place-items:center;text-align:center}
+.ring b{font-size:2rem;color:var(--gold2);line-height:1}.ring span{font-size:.75rem;color:var(--mut)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.exp{margin-top:6px;padding:12px;border-radius:14px;background:rgba(52,224,193,.07);border:1px solid rgba(52,224,193,.25);font-size:.88rem;line-height:1.55;white-space:pre-wrap}
+.sc{margin-top:8px;padding:10px 12px;border-radius:14px;background:rgba(246,196,83,.08);border:1px dashed rgba(246,196,83,.45);font-size:.85rem}
+.rq{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:rgba(9,13,36,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav button{background:none;border:0;color:var(--mut);font-size:.7rem;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px}
+.nav button svg{width:23px;height:23px}.nav button.on{color:var(--gold)}
+.foot{text-align:center;font-size:.75rem;color:var(--mut);margin:18px 0 6px}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#1d2656;border:1px solid var(--gold);color:var(--txt);padding:10px 18px;border-radius:14px;font-size:.88rem;z-index:30;display:none;max-width:90%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.modal .sheet{width:100%;max-width:560px;background:#0f1638;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.hide{display:none!important}
+body.stu .so,body.nopdf .pdfo{display:none!important}
+body.noexp #v-result .exp,body.noexp #v-result .sc,body.noexp #v-result .learn{display:none!important}
+.langbtn{border:1px solid var(--gold);background:rgba(246,196,83,.12);color:var(--gold2);border-radius:999px;padding:6px 12px;font:600 .8rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer;flex:none}
+.lnote{font-size:.75rem;color:var(--mut);margin-top:8px}
+.pwbox{position:relative}.pwbox .inp{padding-right:52px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:1.25rem;display:grid;place-items:center;cursor:pointer}
+.eye svg{width:22px;height:22px}
+</style>
+</head>
+<body>
+<div class="ebar hide" id="ebar"><div class="in"><button class="pdfb" id="quit">✕</button><div style="flex:1"><div style="font-weight:600;font-size:.9rem" id="e-title">Paper</div><div class="xs mut" id="e-sub">Q 1 of 25</div></div><button class="langbtn nt" onclick="toggleLang()" style="padding:5px 9px">తెలుగు</button><div class="timer" id="timer">30:00</div></div><div class="prog"><i id="progbar" style="width:0"></i></div></div>
+<div class="wrap">
+
+<!-- LOGIN -->
+<section class="view" id="v-login">
+  <div class="hero-login">
+    <div style="text-align:right;margin:-18px 0 6px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button></div>
+    <div class="logo">30</div>
+    <h1 class="brand">APTITUDE DAILY</h1>
+    <div class="mut sm">Arithmetic &amp; Reasoning · a fresh 30-question paper every day</div>
+    <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC / TSPSC Groups</span><span class="chip">SSC</span><span class="chip">Bank Clerk &amp; PO</span></div>
+  </div>
+  <div class="card">
+    <div class="field"><label>Mobile number</label><div class="prefix"><span>+91</span><input id="lg-mob" class="inp" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"></div></div>
+    <div class="field"><label>Password</label><input id="lg-pw" class="inp" type="password" placeholder="Password" autocomplete="current-password"></div>
+    <div class="err" id="lg-err"></div>
+    <button class="btn" id="lg-btn">Login</button>
+    <p class="mut sm" style="text-align:center;margin:14px 0 4px">First time? Log in with your mobile number and the password <b style="color:var(--gold2)">math@2027</b>. You'll then set your own password.</p>
+    <p class="xs mut" style="text-align:center;margin:8px 0 0">Your name and mobile number are shared with the app admin.</p>
+    <p class="xs" style="text-align:center;margin:8px 0 0"><a href="#" id="lg-forgot" style="color:var(--mut)">Forgot password?</a></p>
+  </div>
+</section>
+
+<!-- SETUP -->
+<section class="view" id="v-setup">
+  <div class="hero-login"><div class="logo">30</div><h1 class="brand" style="font-size:1.6rem">WELCOME</h1><div class="mut sm">Set up your profile</div></div>
+  <div class="card">
+    <div class="field"><label>Your name</label><input id="su-name" class="inp" placeholder="Name"></div>
+    <div class="field"><label>New password (min 6 characters)</label><input id="su-pw" class="inp" type="password" placeholder="New password"></div>
+    <div class="field"><label>Confirm password</label><input id="su-pw2" class="inp" type="password" placeholder="Confirm password"></div>
+    <div class="err" id="su-err"></div>
+    <button class="btn" id="su-btn">Save &amp; continue</button>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="row" style="flex:none;gap:8px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button><div class="avatar" id="h-av">A</div></div></div>
+  <div class="card today">
+    <span class="badge">Today's paper</span>
+    <h2 class="brand" id="t-date">—</h2>
+    <div class="meta"><span>📝 30 Questions</span><span>⏱ 36 Min</span><span>➖ ⅓ negative</span></div>
+    <div id="t-act"></div>
+  </div>
+  <div class="card today hist">
+    <span class="badge">Today's history paper</span>
+    <h2 class="brand">History &amp; Culture</h2>
+    <div class="meta"><span>📝 30 Qs</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>🏛 APPSC</span></div>
+    <div id="h-act"></div>
+  </div>
+  <div class="card today geo so">
+    <span class="badge">Today's geography papers</span>
+    <h2 class="brand">Geography</h2>
+    <div class="meta"><span>📝 30 Qs each</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>🌏 Group-I &amp; Group-II</span></div>
+    <div id="g-act"></div>
+  </div>
+  <div class="stats so">
+    <div class="stat"><b id="s-streak">0</b><span>Day streak</span></div>
+    <div class="stat"><b id="s-done">0</b><span>Papers</span></div>
+    <div class="stat"><b id="s-avg">–</b><span>Avg score</span></div>
+    <div class="stat"><b id="s-acc">–</b><span>Accuracy</span></div>
+  </div>
+  <div class="card" id="install-card" style="display:none">
+    <div class="h3">📲 Install app</div>
+    <div class="mut sm" id="install-txt">Add Aptitude Daily to your home screen for one-tap access and offline use.</div>
+    <button class="btn teal" id="install-btn" style="margin-top:12px">Install</button>
+  </div>
+  <div class="card so">
+    <div class="h3">Topic strength <span class="xs mut">weakest first</span></div>
+    <div id="bars"><div class="mut sm">Attempt a paper to see your strong and weak topics.</div></div>
+  </div>
+  <div class="card so" id="recent-card">
+    <div class="h3">Recent papers <button class="pdfb" onclick="go('archive')">See all</button></div>
+    <div id="recent"></div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section class="view" id="v-archive">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">ALL PAPERS</div><div class="mut xs" id="arch-sub">Missed a day? Take it now or download the PDF with explanations.</div></div></div>
+  <div id="arch"></div>
+</section>
+
+<!-- PRACTICE -->
+<section class="view" id="v-practice">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">PRACTICE</div><div class="mut xs">10 new questions per topic, every time</div></div></div>
+  <div class="seg" id="exseg"></div>
+  <div class="card" id="pyqcard"><div class="h3">🏛️ UPSC CSAT previous papers <span class="xs mut">maths &amp; reasoning</span></div><div class="mut xs" style="margin-bottom:10px">Real questions from past UPSC Prelims Paper II with answers (UPSC official key) and step-by-step solutions.</div><div class="grid2" id="pyqyears"></div></div>
+  <button class="btn" id="mix-btn" style="margin-bottom:14px">⚡ Mixed practice (10 questions)</button>
+  <div class="grid2" id="topics"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="view" id="v-profile">
+  <div class="top"><div class="brand" style="font-size:1.4rem">PROFILE</div><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button></div>
+  <div class="card" style="text-align:center"><div class="avatar" id="p-av" style="width:70px;height:70px;font-size:1.6rem;margin:0 auto 10px">A</div><div style="font-weight:700;font-size:1.15rem" id="p-name">—</div><div class="mut sm" id="p-mob">—</div></div>
+  <div class="card">
+    <div class="h3">Change password</div>
+    <input id="cp-old" class="inp" type="password" placeholder="Current password" style="margin-bottom:10px">
+    <input id="cp-new" class="inp" type="password" placeholder="New password (min 6)" style="margin-bottom:10px">
+    <div class="err" id="cp-err"></div>
+    <button class="btn ghost" id="cp-btn">Update password</button>
+  </div>
+  <div class="card">
+    <div class="h3">About</div>
+    <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 &amp; 2, SSC and Bank Clerk/PO papers. Everyone gets the same paper for a date. Every question has an explanation and a shortcut.</div>
+  </div>
+  <button class="btn ghost" id="logout">Log out</button>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="v-admin">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem">ADMIN</div><div class="mut xs">Who logged in, when, and how they scored</div></div><button class="pdfb" onclick="renderAdmin()">↻ Refresh</button></div>
+  <div class="stats"><div class="stat"><b id="ak1">–</b><span>Users</span></div><div class="stat"><b id="ak2">–</b><span>Active today</span></div><div class="stat"><b id="ak3">–</b><span>Took today's paper</span></div><div class="stat"><b id="ak4">–</b><span>Logins (7 days)</span></div></div>
+  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button><button data-t="hist">History scores</button><button data-t="geo">Geography scores</button><button data-t="dls">PDF downloads</button></div>
+  <input class="inp" id="aq" placeholder="Search name or mobile" style="margin-bottom:12px">
+  <div id="alist"><div class="mut sm">Loading…</div></div>
+</section>
+
+<!-- EXAM -->
+<section class="view" id="v-exam">
+  <div class="card" id="qcard"></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="prev">‹ Prev</button><button class="btn ghost" id="mark">☆ Mark</button><button class="btn" id="next">Next ›</button></div>
+  <div class="card">
+    <div class="h3">Question palette <span class="xs mut" id="ansd"></span></div>
+    <div class="pal" id="pal"></div>
+    <div class="legend"><span><i style="background:rgba(52,224,193,.5)"></i>Answered</span><span><i style="background:#a078ff"></i>Marked</span><span><i style="border:1px solid var(--line)"></i>Not answered</span></div>
+  </div>
+  <button class="btn teal" id="submit2" style="margin-bottom:12px">Submit paper</button>
+  <button class="btn ghost pdfo so" id="exampdf" style="margin-bottom:20px">⬇ Download PDF with my answers so far</button>
+</section>
+
+<!-- RESULT -->
+<section class="view" id="v-result"></section>
+
+<div class="foot">Designed by Sivananda Pujari</div>
+</div>
+
+
+<nav class="nav" id="nav"><div class="in">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-v="archive" class="so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Papers</button>
+  <button data-v="practice" class="so"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>Practice</button>
+  <button data-v="admin" id="nav-admin" class="hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin</button>
+  <button data-v="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Profile</button>
+</div></nav>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMINS=['9347946239'],START='2026-11-01',DEF_PW='math@2027',DAILY_SECS=36*60,REV_DAYS=10;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fdate=s=>{const d=pd(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+const pwh=(m,p)=>hash('ad25|'+m+'|'+p+'|salt2027');
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',2600)}
+
+let user=null,data=null,ex=null,tick=null;
+const users=()=>LS.get('ad25_users',{});
+const saveData=()=>LS.set('ad25_d_'+user.m,data);
+if(!window.AD25)window.AD25={TOP:{},teO:x=>x,ALL:[],TOPICS:[],buildPaper:()=>[],buildPractice:()=>[]};
+let SRVP={D:{},H:{}};
+const paperCache={};const paper=d=>AD25.real?(paperCache[d]||(paperCache[d]=AD25.buildPaper(d))):((SRVP.D||{})[d]||[]);
+/* question banks live on the server: students get only today's paper, answers after submitting */
+async function srv(op,x){const r=await fetch(SB+'/functions/v1/apt-paper',{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(Object.assign({m:user.m,t:user.t,op},x||{}))});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.err)throw new Error(j.err||'net');return j}
+function saveSrvp(){if(user)LS.set('ad25_srvp_'+user.m,SRVP)}
+function evalSrc(s){try{const el=document.createElement('script');el.textContent=s;document.head.appendChild(el);if(AD25.buildPaper&&AD25.ALL&&AD25.ALL.length){AD25.real=1;for(const k in paperCache)delete paperCache[k]}}catch(e){}}
+async function loadBank(){if(!user||!navigator.onLine)return;
+  if(isAdm()){let s=null;try{s=localStorage.getItem('ad25_src')}catch(e){}const j=await srv('src');if(j.src&&j.src!==s){try{localStorage.setItem('ad25_src',j.src)}catch(e){}if(!AD25.real)evalSrc(j.src)}return}
+  const j=await srv('today');Object.assign(AD25.TOP,j.TOP||{});SRVP={D:{[j.date]:j.D.qs},H:{[j.date]:j.H.qs},TOP:j.TOP,full:j.full};saveSrvp()}
+let subBusy=0;
+async function srvSubmit(c){if(subBusy)return;subBusy=1;toast(L('Submitting…','సమర్పిస్తోంది…'));
+  try{const j=await srv('submit',{key:c.key,ans:c.ans,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000))});
+    ex.qs.forEach((q,i)=>Object.assign(q,j.qs[i]||{}));const P=c.mode==='hist'?SRVP.H:SRVP.D;if(P)P[c.date]=ex.qs;saveSrvp();c.srv=1;subBusy=0;finish()}
+  catch(e){subBusy=0;toast(e.message==='expired'?L('This paper\'s day is over, so it can\'t be submitted now.','ఈ పేపర్ రోజు ముగిసింది, ఇప్పుడు సమర్పించలేరు.'):L('No internet. Connect and tap Submit again.','ఇంటర్నెట్ లేదు. కనెక్ట్ చేసి మళ్ళీ సమర్పించండి.'))}}
+
+/* ---------- navigation ---------- */
+function go(v){if(user&&!isAdm()&&['archive','practice','admin'].includes(v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+  const examish=v==='exam';$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();if(v==='admin')renderAdmin();window.scrollTo(0,0)}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+
+/* ---------- login ---------- */
+const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkdG5pa21zeHllamltdnVkenZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MzU5NzUsImV4cCI6MjEwOTUxMTk3NX0.3vmEUx7f6XsXROfyIFcLr6zqO4jhd7dapenBy17BZXk';
+async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
+const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
+function mergeGeo(list){(list||[]).forEach(x=>{const k=x.paper+':'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Geography '+GPAPER[x.paper].name+' · '+fdate(x.date),date:x.date,kind:'geo',g:x.paper}});saveData()}
+function mergeHist(list){(list||[]).forEach(x=>{const k='H:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'History Prelims · '+fdate(x.date),date:x.date,kind:'hist'}});saveData()}
+// Papers from 6 Dec 2026 changed to the Group-I/II pattern. An attempt of 6 Dec written on the old paper
+// (before 05:45 IST) is moved aside so the new paper can be written.
+function dropStale(){const k='D:2026-12-06',a=data&&data.att&&data.att[k];if(a&&a.at&&a.at<Date.UTC(2026,11,6,0,15)){data.oldAtt=data.oldAtt||{};data.oldAtt[k]=a;delete data.att[k];data.pending=(data.pending||[]).filter(x=>x!==k);LS.set('ad25_d_'+user.m,data)}}
+function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(x.date==='2026-12-06'&&(Date.parse(x.at)||0)<Date.UTC(2026,11,6,0,15))return;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
+async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  data.pending=left;saveData()}
+$('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
+  if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
+  if(!p)return e.textContent='Enter your password.';
+  const b=$('#lg-btn');b.disabled=true;b.textContent='Logging in…';e.textContent='';
+  try{const r=await rpc('apt_login',{p_mobile:m,p_pw:p});if(!r.ok){e.textContent=ERR[r.err]||'Login failed.';return}
+    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});dropStale();mergeAtt(r.attempts);rpc('apt_touch',{p_mobile:m,p_token:r.token}).then(x=>{if(x&&x.ok){syncDl();syncMe();mergeHist(x.hist);mergeGeo(x.geo);if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{});
+    if(r.must){$('#su-name').value=r.name||'';go('setup')}else{flush();afterLogin()}}
+  catch(x){e.textContent='No internet. Connect to the internet to log in (needed once).'}
+  finally{b.disabled=false;b.textContent=L('Login','లాగిన్')}};
+$('#lg-pw').onkeydown=e=>{if(e.key==='Enter')$('#lg-btn').click()};
+$('#lg-forgot').onclick=e=>{e.preventDefault();sheet(`<div class="h3">Forgot password?</div><p class="mut sm">Please ask the app admin to reset your password. After the reset, log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Your scores are kept.</p><button class="btn" onclick="closeSheet()">OK</button>`)};
+$('#su-btn').onclick=async()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').value,p2=$('#su-pw2').value,e=$('#su-err');
+  if(n.length<2)return e.textContent='Please enter your name.';if(p.length<6)return e.textContent='Password must be at least 6 characters.';
+  if(p===DEF_PW)return e.textContent='Choose a password different from math@2027.';if(p!==p2)return e.textContent='Passwords do not match.';
+  try{const r=await rpc('apt_set_profile',{p_mobile:user.m,p_token:user.t,p_name:n,p_pw:p});if(!r.ok)return e.textContent=ERR[r.err]||'Could not save.';
+    user.name=n;user.must=false;LS.set('ad25_sess',user);afterLogin()}catch(x){e.textContent='No internet. Please connect and try again.'}};
+function setAdminNav(){const a=user&&ADMINS.includes(user.m);document.body.classList.toggle('stu',!!user&&!a);document.body.classList.toggle('nopdf',false);document.body.classList.toggle('noexp',!!user&&!a&&!user.pdf);$('#nav-admin').classList.toggle('hide',!a);$('#nav .in').style.gridTemplateColumns=`repeat(${a?5:2},1fr)`}
+let AD=null,atab='users';
+const aft=t=>{if(!t)return '—';return new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})};
+const aago=t=>{if(!t)return '—';const s=(Date.now()-new Date(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':Math.floor(s/86400)+' d ago'};
+async function renderAdmin(){if(!user||!ADMINS.includes(user.m))return go('home');
+  $('#alist').innerHTML='<div class="mut sm">Loading…</div>';
+  try{const r=await rpc('apt_adm_list',{p_mobile:user.m,p_token:user.t});try{const pl=await rpc('apt_adm_premium_list',{p_mobile:user.m,p_token:user.t});r.pdfSet=new Set(pl.ok?pl.premium:[]);r.dls=pl.ok?pl.downloads:[]}catch(e){r.pdfSet=new Set();r.dls=[]}if(!r.ok){$('#alist').innerHTML='<div class="err">Admin access denied. Please log out and log in again.</div>';return}AD=r;drawAdmin()}
+  catch(e){$('#alist').innerHTML='<div class="err">No internet connection.</div>'}}
+function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateString(),wk=Date.now()-7*864e5;
+  $('#ak1').textContent=U.length;$('#ak2').textContent=U.filter(u=>u.last_seen&&new Date(u.last_seen).toDateString()===td).length;$('#ak3').textContent=(AD.today||[]).length;$('#ak4').textContent=(AD.logins||[]).filter(l=>new Date(l.at)>wk).length;
+  const q=$('#aq').value.trim().toLowerCase(),f=x=>!q||String(x.name||'').toLowerCase().includes(q)||String(x.mobile).includes(q);let h='';
+  if(atab==='users')h=U.filter(f).map(u=>`<div class="day" style="align-items:flex-start"><div class="avatar" style="flex:none">${esc((u.name||'?')[0].toUpperCase())}</div><div class="info"><div style="font-weight:600">${esc(u.name||'(name not set)')} <span class="mut xs">+91 ${u.mobile}</span></div>
+     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${+u.hist_papers?' · History: '+u.hist_papers+' (avg '+u.hist_avg+')':''}${+u.geo_papers?' · Geography: '+u.geo_papers+' (avg '+u.geo_avg+')':''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
+     <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button> <button class="pdfb" style="margin-top:6px;${AD.pdfSet.has(u.mobile)?'color:var(--teal);border-color:var(--teal)':''}" data-p="${u.mobile}">${AD.pdfSet.has(u.mobile)?'✓ Full access (explanations) — tap to remove':'Give full access (explanations)'}</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
+  if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
+  if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
+  if(atab==='hist')h=(AD.hist_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🏛 History · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s history paper yet.</div>';
+  if(atab==='geo')h=(AD.geo_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${t.paper==='G1'?'I':'II'}</b><span>Group</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🌏 Geography ${t.paper==='G1'?'Group-I':'Group-II'} · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s geography papers yet.</div>';
+  if(atab==='dls'){const nm={};U.forEach(u=>nm[u.mobile]=u.name);h=(AD.dls||[]).filter(d=>f({name:nm[d.mobile],mobile:d.mobile})).map(d=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(nm[d.mobile]||'—')} <span class="mut xs">+91 ${d.mobile}</span></div><div class="xs mut">${esc(d.key)} · ${aft(d.at)}</div></div></div>`).join('')||'<div class="mut sm">No PDF downloads yet.</div>'}
+  $('#alist').innerHTML=h;
+  $('#alist').querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const m=b.dataset.p,on=!AD.pdfSet.has(m);b.disabled=true;try{const r=await rpc('apt_adm_premium',{p_mobile:user.m,p_token:user.t,p_target:m,p_on:on});if(r.ok){on?AD.pdfSet.add(m):AD.pdfSet.delete(m);toast(on?'Full access given to +91 '+m:'Full access removed for +91 '+m)}else toast('Could not change')}catch(e){toast('No internet')}drawAdmin()});
+  $('#alist').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=b.dataset.r;sheet(`<div class="h3">Reset password?</div><p class="mut sm">+91 ${m} will log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="ar-ok">Reset</button></div>`);
+    $('#ar-ok').onclick=async()=>{closeSheet();try{const r=await rpc('apt_adm_reset',{p_mobile:user.m,p_token:user.t,p_target:m});toast(r.ok?'Password reset to math@2027':'Could not reset')}catch(e){toast('No internet')}renderAdmin()}})}
+$('#atabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{atab=b.dataset.t;$('#atabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawAdmin()});
+$('#aq').oninput=drawAdmin;
+function afterLogin(){setAdminNav();SRVP=LS.get('ad25_srvp_'+user.m,{D:{},H:{}});Object.assign(AD25.TOP,SRVP.TOP||{});
+  if(isAdm()&&!AD25.real){try{const s=localStorage.getItem('ad25_src');if(s)evalSrc(s)}catch(e){}}
+  const res=()=>data.cur&&data.cur.end>Date.now()-5000&&!data.cur.done;const go2=()=>{if(res())resumeExam();else go('home')};
+  if(res()&&!(data.cur.qs||paper(data.cur.date).length)){go('home');loadBank().then(go2,()=>{})}
+  else{go2();loadBank().then(()=>{if($('#v-home').classList.contains('on'))renderHome()},()=>{})}}
+$('#logout').onclick=()=>{LS.set('ad25_sess',null);user=null;setAdminNav();$('#lg-pw').value='';go('login')};
+
+/* ---------- home ---------- */
+function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));const n=keys.length;
+  let sum=0,c=0,t=0;keys.forEach(k=>{const a=data.att[k];sum+=a.c;c+=a.c;t+=a.c+a.w});
+  let st=0;let d=pd(today());if(!data.att['D:'+today()])d.setDate(d.getDate()-1);
+  while(true){const k='D:'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(data.att[k]){st++;d.setDate(d.getDate()-1)}else break}
+  return {n,avg:n?(sum/n).toFixed(1):'–',acc:t?Math.round(c/t*100)+'%':'–',st}}
+function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+  $('#h-name').textContent=user.name||'Aspirant';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
+  const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
+  const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
+  $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn pdfo" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
+    :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost pdfo so" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
+  renderHistCard(t);renderGeoCard(t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>')}
+  const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
+  const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
+  $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
+    :'<div class="mut sm">Attempt a paper to see your strong and weak topics.</div>';
+  $('#recent-card').style.display=isAdm()?'':'none';const ds=dates().slice(1,4);$('#recent').innerHTML=isAdm()?ds.map(dayRow).join(''):'';
+  if(a){const upd=()=>{const n=new Date();const m=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);const s=Math.max(0,Math.floor((m-n)/1000));const e=$('#nextin');if(e)e.textContent=`Next paper opens in ${pad(Math.floor(s/3600))}:${pad(Math.floor(s%3600/60))}:${pad(s%60)}`};upd();clearInterval(window._ni);window._ni=setInterval(upd,1000)}
+}
+const addDays=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())};
+const qkey=q=>hash((q.src||'')+'|'+q.q+'|'+q.o.join('|'));
+function revDue(){return (data.rev||[]).filter(r=>r.due<=today())}
+function renderRev(){const R=data.rev||[],due=revDue(),soon=R.length-due.length,c=$('#revcard');
+  if(!R.length){c.style.display='none';return}c.style.display='block';
+  const next=R.filter(r=>r.due>today()).sort((a,b)=>a.due<b.due?-1:1)[0];
+  c.innerHTML=`<div class="h3">🔁 Revision <span class="xs mut">wrong answers come back after ${REV_DAYS} days</span></div>`+
+   (due.length?`<div class="mut sm" style="margin-bottom:12px"><b style="color:var(--gold2)">${due.length}</b> question${due.length>1?'s':''} you got wrong ${REV_DAYS} days ago ${due.length>1?'are':'is'} due today.</div><button class="btn teal" onclick="startRevision()">▶ Start revision (${Math.min(due.length,30)} questions)</button>`
+   :`<div class="mut sm">Nothing due today.</div>`)+(soon?`<div class="xs mut" style="margin-top:10px">${soon} more coming back${next?' · next on '+fdate(next.due):''}</div>`:'')}
+function mixDue(base){if(!AD25.real)return null;const due=revDue().sort((a,b)=>a.due<b.due?-1:1);if(!due.length)return null;
+  const qs=base.slice(),used=new Set();let n=0;
+  for(const r of due){if(n>=8)break;const idx=[];qs.forEach((q,i)=>{if(q.sec===(r.q.sec||'Arithmetic')&&!used.has(i))idx.push(i)});if(!idx.length)continue;
+    const pick=idx[Math.floor(idx.length*((n*7+3)%10)/10)];used.add(pick);qs[pick]=Object.assign({},r.q,{rk:r.k});n++}
+  return n?qs:null}
+function startRevision(){const due=revDue().sort((a,b)=>a.due<b.due?-1:1).slice(0,30);if(!due.length)return;
+  const qs=due.map(r=>Object.assign({},r.q,{rk:r.k}));startExam({key:'R:'+Date.now(),title:'Revision · '+fdate(today()),qs,secs:Math.max(5,Math.round(qs.length*1.2))*60,mode:'revision'})}
+function updateRev(qs,ans,mode){if(mode==='hist'||mode==='geo')return;data.rev=data.rev||[];const t=today();
+  qs.forEach((q,i)=>{const k=q.rk||qkey(q),ix=data.rev.findIndex(r=>r.k===k),ok=ans[i]===q.a;
+    if(mode==='revision'||q.rk){if(ix<0)return;if(ok)data.rev.splice(ix,1);else if(ans[i]>=0){data.rev[ix].due=addDays(t,REV_DAYS);data.rev[ix].tries=(data.rev[ix].tries||1)+1}else data.rev[ix].due=t;return}
+    if(ans[i]>=0&&!ok){const base=Object.assign({},q);delete base.rk;if(ix<0)data.rev.push({k,q:base,due:addDays(t,REV_DAYS),tries:1,from:q.src||mode});else data.rev[ix].due=addDays(t,REV_DAYS)}})}
+function dates(){const out=[];const d=pd(today()),s=pd(START);while(d>=s){out.push(d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()));d.setDate(d.getDate()-1)}return out}
+function dayRow(dt){const d=pd(dt),a=data.att['D:'+dt],isT=dt===today();
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Missed</span>`;
+  return `<div class="day"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}<br>${WD[d.getDay()]}</span></div>
+  <div class="info"><div style="font-weight:600">Daily Paper</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('D:${dt}')">Review</button>`:`<button class="pdfb" onclick="startDaily('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="pdfMenu('${dt}')">⬇ PDF</button></div></div>`}
+function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers of every date are open to you.','అడ్మిన్: అన్ని తేదీల పేపర్లు మీకు అందుబాటులో ఉన్నాయి.'):L('Only today\'s papers are open. Each paper closes at midnight.','ఈ రోజు పేపర్లు మాత్రమే తెరిచి ఉంటాయి. ప్రతి పేపర్ అర్ధరాత్రి మూసుకుంటుంది.');$('#arch').innerHTML=(isAdm()?dates():dates().slice(0,1)).map(dt=>dayRow(dt)+histRow(dt)+(dt>=GEO_START?geoRow(dt,'G1')+geoRow(dt,'G2'):'')).join('')}
+
+/* ---------- practice ---------- */
+let exf='All';
+function renderPractice(){const EX=['All','CSAT','Groups','SSC','Bank'];
+  $('#exseg').innerHTML=EX.map(x=>`<button class="${x===exf?'on':''}" data-x="${x}">${x==='Groups'?'APPSC/TSPSC Groups':x==='Bank'?'Bank Clerk/PO':x==='CSAT'?'UPSC CSAT':x}</button>`).join('');
+  $('#exseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{exf=b.dataset.x;renderPractice()});
+  const okEx=g=>exf==='All'||g.ex.includes(exf);
+  const tops=[...new Set(AD25.ALL.filter(okEx).map(g=>g.t))];
+  $('#topics').innerHTML=tops.map(t=>{const g=AD25.ALL.find(x=>x.t===t);const v=data.ts[t];return `<button class="tp" data-t="${esc(t)}"><b>${esc(t)}</b><span>${g.sec}${v&&v.t?` · ${Math.round(v.c/v.t*100)}% right`:''}</span></button>`}).join('');
+  $('#topics').querySelectorAll('.tp').forEach(b=>b.onclick=()=>startPractice(b.dataset.t));
+  $('#mix-btn').onclick=()=>startPractice(null);
+  const P=window.PYQ||[];const ys=[...new Set(P.map(q=>q.y))].sort((a,b)=>b-a);
+  $('#pyqyears').innerHTML=ys.map(y=>{const n=P.filter(q=>q.y===y).length;const r=data.pyq&&data.pyq[y];return `<button class="tp" data-y="${y}"><b>UPSC ${y}</b><span>${n} questions${r?` · best ${r}/${n}`:''}</span></button>`}).join('')||'<div class="mut sm">Coming soon</div>';
+  $('#pyqyears').querySelectorAll('.tp').forEach(b=>b.onclick=()=>pyqMenu(+b.dataset.y))}
+function pyqQs(y){return (window.PYQ||[]).filter(q=>q.y===y).sort((a,b)=>a.n-b.n).map(q=>Object.assign({ex:[q.src]},q))}
+function pyqMenu(y){const qs=pyqQs(y),m=Math.round(qs.length*1.5);
+  sheet(`<div class="h3">UPSC CSAT ${y} · maths &amp; reasoning</div><p class="mut sm">${qs.length} questions · ${m} minutes · ⅓ negative marking. Original question numbers are shown on each question.</p>
+  <button class="btn" style="margin-bottom:10px" id="py-go">▶ Start test</button>
+  <button class="btn ghost" style="margin-bottom:10px" id="py-sol">📘 PDF with answers &amp; solutions</button>
+  <button class="btn ghost" style="margin-bottom:10px" id="py-pap">📄 Question paper PDF</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+  $('#py-go').onclick=()=>{closeSheet();startExam({key:'P:pyq'+y+'|'+Date.now(),title:'UPSC CSAT '+y+' (maths & reasoning)',qs,secs:m*60,mode:'practice',pyq:y})};
+  const cx={title:'UPSC CSAT '+y+' - Maths & Reasoning (previous year questions)',qs,name:'UPSC-CSAT-'+y+'-maths-reasoning'};
+  $('#py-sol').onclick=()=>{closeSheet();makePDF(null,true,cx)};$('#py-pap').onclick=()=>{closeSheet();makePDF(null,false,cx)}}
+function startPractice(t){const seed='P|'+(t||exf)+'|'+Date.now();const okEx=g=>exf==='All'||g.ex.includes(exf);
+  const qs=AD25.buildPractice(g=>okEx(g)&&(!t||g.t===t),10,seed);
+  startExam({key:'P:'+seed,title:t||('Mixed practice'+(exf!=='All'?' · '+exf:'')),qs,secs:12*60,mode:'practice',filt:t,exf})}
+
+/* ---------- exam engine ---------- */
+function startDaily(dt){if(data.att['D:'+dt])return showResult('D:'+dt);
+  if(data.cur&&!data.cur.done&&data.cur.key==='D:'+dt)return resumeExam();
+  if(!openOK(dt))return expiredMsg();
+  const mixed=mixDue(paper(dt));startExam({key:'D:'+dt,title:'Daily Paper · '+fdate(dt),date:dt,secs:DAILY_SECS,mode:'daily',qs:mixed||undefined,mixed:!!mixed})}
+function startExam(o){const qs=o.qs||paper(o.date);if(!qs||!qs.length){if(navigator.onLine&&user)loadBank().catch(()=>{});return toast(L('Connect to the internet to get today\'s paper, then try again.','ఈరోజు పేపర్ కోసం ఇంటర్నెట్ కనెక్ట్ చేసి మళ్ళీ ప్రయత్నించండి.'))}
+  data.cur={pyq:o.pyq||null,key:o.key,title:o.title,date:o.date||null,mode:o.mode,ans:Array(qs.length).fill(-1),mark:Array(qs.length).fill(0),i:0,start:Date.now(),end:Date.now()+o.secs*1000,secs:o.secs,qs:(o.mode!=='daily'||o.mixed)?qs:null,done:0};
+  saveData();ex={qs};runExam()}
+function resumeExam(){const c=data.cur;const qs=c.qs||paper(c.date);if(!qs.length)return go('home');ex={qs};runExam()}
+function runExam(){go('exam');$('#e-title').textContent=data.cur.title;renderQ();clearInterval(tick);tick=setInterval(tickF,500);tickF()}
+function tickF(){const c=data.cur;if(!c)return;const s=Math.max(0,Math.round((c.end-Date.now())/1000));const t=$('#timer');t.textContent=pad(Math.floor(s/60))+':'+pad(s%60);t.classList.toggle('low',s<120);if(s<=0){clearInterval(tick);toast('Time up! Paper submitted.');finish()}}
+function renderQ(){const c=data.cur,q=ex.qs[c.i],n=ex.qs.length;
+  $('#e-sub').textContent=`Q ${c.i+1} of ${n} · ${q.sec}`;const X=QX(q);$('#progbar').style.width=((c.ans.filter(x=>x>=0).length)/n*100)+'%';
+  $('#qcard').innerHTML=`<div class="qno"><span class="badge">${esc(LANG==='te'?tTop(q.t):q.t)}</span><span class="xs mut">${q.src?esc(q.src)+' · Q'+q.n:q.ex.join(' · ')}</span></div>
+    <div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(tlang(q)&&q.ttbl?q.ttbl:q.tbl):''}
+    ${X.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${LT(q,j)}</span><span class="ot">${esc(o)}</span></button>`).join('')}
+    ${c.ans[c.i]>=0?'<button class="pdfb" id="clr" style="margin-top:4px">Clear response</button>':''}`;
+  $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{c.ans[c.i]=+b.dataset.j;saveData();renderQ()});
+  const cl=$('#clr');if(cl)cl.onclick=()=>{c.ans[c.i]=-1;saveData();renderQ()};
+  $('#prev').disabled=c.i===0;$('#prev').style.opacity=c.i===0?.4:1;$('#next').textContent=c.i===n-1?'Finish ✓':'Next ›';
+  $('#mark').textContent=c.mark[c.i]?'★ Marked':'☆ Mark';
+  $('#pal').innerHTML=ex.qs.map((_,j)=>`<button class="${c.ans[j]>=0?'a':''} ${c.mark[j]?'m':''} ${j===c.i?'c':''}" data-j="${j}">${j+1}</button>`).join('');
+  $('#pal').querySelectorAll('button').forEach(b=>b.onclick=()=>{c.i=+b.dataset.j;saveData();renderQ();window.scrollTo(0,0)});
+  $('#ansd').textContent=`${c.ans.filter(x=>x>=0).length}/${n} answered`}
+function tblHTML(t){if(LANG==='te')t=t.map(r=>r.map(AD25.teO));return `<table class="dt">${t.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`}
+$('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();window.scrollTo(0,0)}};
+$('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
+$('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
+$('#submit2').onclick=askSubmit;
+$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
+$('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
+function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
+  sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
+function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!AD25.real&&!c.srv&&(c.mode==='daily'||c.mode==='hist')&&ex.qs.some(q=>q.a===undefined))return srvSubmit(c);const qs=ex.qs;let cr=0,w=0;
+  qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;if(q.hist)return;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
+  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':c.mode==='geo'?'geo':undefined,g:c.mode==='geo'?c.key.slice(0,2):undefined};
+  res.qs=qs;updateRev(qs,c.ans,c.mode);if(!c.srv&&(c.mode==='daily'||c.mode==='hist'||c.mode==='geo')){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
+  c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'||c.mode==='revision'?'LASTP':c.key,true)}
+
+/* ---------- result ---------- */
+function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
+  if(!fresh&&key!=='LASTP'&&r.date&&!openOK(r.date)){expiredMsg();return go('home')}window._lastRes=[key,true];
+  const gk=/^G[12]:/.test(key)?key.slice(0,2):r.g;const qs=r.qs||(r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const mm=Math.floor(r.time/60),ss=r.time%60;
+  const v=$('#v-result');
+  v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
+  <div class="card" style="text-align:center">
+   <div class="ring" style="background:conic-gradient(var(--gold) ${deg}deg,rgba(255,255,255,.08) 0)"><div><div><b>${r.c}</b><br><span>out of ${n}</span></div></div></div>
+   <div style="font-weight:600;font-size:1.1rem">${p>=.8?'Outstanding! 🏆':p>=.6?'Great work! 🌟':p>=.4?'Good effort 👍':'Keep practising 💪'}</div>
+   <div class="trio"><div class="stat"><b style="color:var(--teal)">${r.c}</b><span>Correct</span></div><div class="stat"><b style="color:var(--red)">${r.w}</b><span>Wrong</span></div><div class="stat"><b style="color:var(--mut)">${r.s}</b><span>Skipped</span></div></div>
+   <div class="mut sm">Marks with ⅓ negative: <b style="color:var(--gold2)">${r.mk.toFixed(2)}</b> · Time: ${mm}m ${ss}s</div>
+   ${r.date?`<button class="btn pdfo" style="margin-top:14px" onclick="${r.kind==='geo'||gk?`geoPdfMenu('${r.date}','${gk}')`:(r.kind==='hist'?'histPdfMenu':'pdfMenu')+`('${r.date}')`}">${(isAdm()||!!(user&&user.pdf))?'⬇ Download PDF with explanations':'⬇ Download question paper with answer key'}</button>`:''}
+  </div>
+  <div class="card"><div class="h3">${(isAdm()||!!(user&&user.pdf))?'Answers &amp; explanations':'Answers'}</div>
+   ${qs.map((q,i)=>{const ua=r.ans[i],X=QX(q);return `<div class="${i?'rq':''}"><div class="qno"><span class="badge">${esc(LANG==='te'?tTop(q.t):q.t)}</span><span class="xs" style="color:${ua<0?'var(--mut)':ua===q.a?'var(--teal)':'var(--red)'}">${ua<0?'Skipped':ua===q.a?'✓ Correct':'✗ Wrong'}</span></div>
+   <div class="qt" style="font-size:.95rem"><b style="color:var(--gold2)">Q${i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(tlang(q)&&q.ttbl?q.ttbl:q.tbl):''}
+   ${X.o.map((o,j)=>`<div class="opt ${j===q.a?'right':j===ua?'wrong':''}" style="padding:10px"><span class="l" style="width:26px;height:26px">${LT(q,j)}</span><span class="ot">${esc(o)}</span></div>`).join('')}
+   <div class="exp"><b>${L('Explanation','వివరణ')}</b>\n${esc(X.e)}</div>${q.n?`<div class="learn"><b>${L('📚 Learn all 4 options','📚 నాలుగు ఆప్షన్లూ తెలుసుకోండి')}</b>${q.n.map((t,j)=>`<div class="ln ${j===q.a?'ok':''}"><span class="l">${LT(q,j)}</span><span>${esc(t)}</span></div>`).join('')}</div>`:''}${X.k?`<div class="sc">⚡ <b>${L('Shortcut:','షార్ట్‌కట్:')}</b> ${esc(X.k)}</div>`:''}</div>`}).join('')}
+  </div>`;
+  go('result')}
+
+/* ---------- PDF ---------- */
+function pdfMenu(dt){if(!(isAdm()||!!(user&&user.pdf)))return makePDF(dt,false);sheet(`<div class="h3">Download · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',true)">📘 Paper with answers, explanations &amp; shortcuts</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();makePDF('${dt}',false)">📄 Question paper only (answer key at end)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+const pdfTxt=s=>String(s).replace(/ⁿ/g,'^n').replace(/₹/g,'Rs.').replace(/−/g,'-').replace(/√/g,'sqrt').replace(/→/g,'->').replace(/≈/g,'~').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/✓/g,'').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,'...').replace(/⅓/g,'1/3').replace(/[–—]/g,'-').replace(/◀/g,'<').replace(/[^\x00-\xFF]/g,'');
+function makePDF(dt,sol,cx,opt){opt=opt||{};if(!isAdm()&&user){const k=opt.gk||((!cx&&!opt.live&&dt)?'D:'+dt:null);if(opt.live||!k||!data.att[k])return toast(L('Write and submit the paper first. Then you can download the question paper with the answer key.','ముందు పేపర్ రాసి సమర్పించండి. ఆ తర్వాత జవాబుల కీతో ప్రశ్నపత్రం డౌన్‌లోడ్ చేయవచ్చు.'));if(!(user.pdf&&sol)){sol=false;opt=Object.assign({},opt,{noKey:true,keyOnly:1,att:data.att[k]})}else opt=Object.assign({},opt,{att:data.att[k]})}const gk=opt.gk||((!cx&&!opt.live&&dt)?'D:'+dt:null);
+  if(gk&&!opt.ok&&!isAdm())return gatePDF(gk,opt.gd||dt,()=>makePDF(dt,sol,cx,Object.assign({},opt,{ok:1})));
+  if(LANG==='te')return makePDFte(dt,sol,cx,opt);const live=opt.live||null;if(!window.jspdf){toast('PDF tool not loaded — connect to the internet once and try again.');return}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const W=210,M=14,CW=W-2*M;let y=0;
+  const a=opt.att||((cx||live)?null:(user&&data.att['D:'+dt]));const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
+  const head=()=>{doc.setFillColor(12,17,48);doc.rect(0,0,W,40,'F');doc.setFillColor(246,196,83);doc.rect(0,40,W,1.4,'F');
+    doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text(opt.brand||'APTITUDE DAILY 30',M,16);
+    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(opt.sub||'Arithmetic & Reasoning  |  UPSC CSAT  -  Groups  -  SSC  -  Bank Clerk/PO',M,23);
+    doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text(cx?pdfTxt(cx.title):`Daily Paper - ${fdate(dt)}`,M,32);
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${opt.mins||(cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2))} Minutes  |  ${sol?'With answers, explanations & shortcuts':live?'Question paper with your answers (not yet submitted)':'Question paper'}`,M,37);
+    if(live){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your answers so far: ${live.ans.filter(x=>x>=0).length}/${qs.length}`,W-M,32,{align:'right'})}
+    if(a&&(sol||opt.keyOnly)){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your score: ${a.c}/${a.n||qs.length}   Marks: ${a.mk.toFixed(2)}`,W-M,32,{align:'right'})}
+    y=50};
+  const need=h=>{if(y+h>282){doc.addPage();y=16}};
+  const lines=(t,sz,w)=>{doc.setFontSize(sz);return doc.splitTextToSize(pdfTxt(t),w||CW)};
+  head();
+  let sec='';
+  qs.forEach((q,i)=>{
+    if(!cx&&q.sec!==sec){sec=q.sec;need(14);doc.setFillColor(246,196,83);doc.roundedRect(M,y,CW,8,2,2,'F');doc.setTextColor(30,20,0);doc.setFont('helvetica','bold');doc.setFontSize(11);
+      doc.text(sec==='Arithmetic'?`SECTION A - ARITHMETIC (Q1-${qs.filter(x=>x.sec==='Arithmetic').length})`:`SECTION B - REASONING (Q${qs.filter(x=>x.sec==='Arithmetic').length+1}-${qs.length})`,M+3,y+5.6);y+=12}
+    doc.setFont('helvetica','normal');const ql=lines(`Q${i+1}. ${q.q}`,10.5,CW);
+    const ko=opt.keyOnly&&a,ua=ko&&a.ans?a.ans[i]:-1;const ol=q.o.map((o,j)=>lines(`(${LT(q,j)}) ${o}`+((live&&live.ans[i]===j)||(ko&&ua===j)?'   <- your answer':''),10,CW-6));
+    let h=ql.length*5+ol.reduce((s,l)=>s+l.length*4.6,0)+6+(q.tbl?q.tbl.length*6+3:0);
+    let el=[],kl=[];if(sol){el=lines(q.e+(q.n?'\nLearn all 4 options:\n'+q.n.map((t,j)=>'('+LT(q,j)+') '+t).join('\n'):''),9.5,CW-6);kl=q.k?lines('Shortcut: '+q.k,9.5,CW-6):[];h+=10+el.length*4.4+kl.length*4.4+6}
+    need(Math.min(h,260));
+    doc.setTextColor(150,110,20);doc.setFontSize(8);doc.setFont('helvetica','bold');doc.text(pdfTxt((q.t+(q.src?'  |  '+q.src+' Q'+q.n:'')).toUpperCase()),W-M,y,{align:'right'});
+    doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(10.5);ql.forEach((l,k)=>{if(k>0)need(5);doc.text(l,M,y+4);y+=5});y+=1;
+    if(q.tbl){const cw=CW/q.tbl[0].length;const first=Math.min(46,cw*2);const rest=(CW-first)/(q.tbl[0].length-1);
+      q.tbl.forEach((r,ri)=>{need(6);let x=M;r.forEach((c,ci)=>{const w=ci===0?first:rest;if(ri===0){doc.setFillColor(250,238,205);doc.rect(x,y,w,6,'F')}doc.setDrawColor(200,180,120);doc.rect(x,y,w,6);doc.setFont('helvetica',ri===0?'bold':'normal');doc.setFontSize(ci===0?7.5:8.5);doc.text(pdfTxt(c),x+w/2,y+4.1,{align:'center',maxWidth:w-1});x+=w});y+=6});y+=3}
+    doc.setFont('helvetica','normal');doc.setFontSize(10);
+    ol.forEach((l,j)=>{const right=(sol||ko)&&j===q.a,mine=(live&&live.ans[i]===j)||(ko&&ua===j&&j!==q.a);if(mine)doc.setTextColor(180,95,0);else doc.setTextColor(right?0:50,right?140:55,right?100:80);doc.setFont('helvetica',right||mine?'bold':'normal');l.forEach(t=>{need(5);doc.text(t,M+5,y+3.6);y+=4.6})});
+    doc.setFont('helvetica','normal');
+    if(ko){need(7);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(0,110,85);doc.text(`Key: (${LT(q,q.a)})`,M+5,y+4);doc.setTextColor(ua===q.a?0:180,ua===q.a?110:60,ua===q.a?85:40);doc.text(`Your answer: ${ua<0?'Not answered':'('+LT(q,ua)+')'}  ${ua<0?'':ua===q.a?'- Correct':'- Wrong'}`,M+40,y+4);y+=6}
+    if(sol){y+=2;const bh=8+el.length*4.4+kl.length*4.4+2;need(Math.min(bh,200));doc.setFillColor(235,250,246);doc.setDrawColor(52,190,160);doc.roundedRect(M,y,CW,bh,2,2,'FD');
+      doc.setTextColor(0,110,85);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.text(`Answer: (${LT(q,q.a)}) ${pdfTxt(q.o[q.a])}`+(a?`     Your answer: ${a.ans[i]<0?'Skipped':'('+LT(q,a.ans[i])+')'}`:''),M+3,y+5);
+      let yy=y+9.5;doc.setTextColor(40,45,70);doc.setFont('helvetica','normal');el.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');kl.forEach(t=>{doc.text(t,M+3,yy);yy+=4.4});y+=bh}
+    y+=6;doc.setDrawColor(230,225,210);doc.line(M,y-3,W-M,y-3)});
+  if(live){need(14);doc.setTextColor(150,100,0);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.text('Answer key and explanations: submit the paper, then download the PDF from the result page.',M,y+4);y+=10}
+  if(!sol&&!live&&!opt.noKey){need(16+Math.ceil(qs.length/5)*6);doc.setTextColor(20,24,50);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('ANSWER KEY',M,y+4);y+=9;doc.setFont('helvetica','normal');doc.setFontSize(10);
+    qs.forEach((q,i)=>{const c=i%5,r=Math.floor(i/5);doc.text(`${i+1}. (${LT(q,q.a)})`,M+c*36,y+r*6)});y+=Math.ceil(qs.length/5)*6+2}
+  const pc=doc.getNumberOfPages();for(let p=1;p<=pc;p++){doc.setPage(p);doc.setFontSize(8);doc.setTextColor(140,140,160);doc.text(`${opt.foot||(opt.brand?'History Daily 30':'Aptitude Daily 30')}  |  ${cx?pdfTxt(cx.title):fdate(dt)}  |  Page ${p} of ${pc}`,W/2,292,{align:'center'})}
+  doc.save(live&&opt.file?`${opt.file}-${dt}-my-answers.pdf`:live&&opt.brand?`History-Prelims-${dt}-my-answers.pdf`:live?`Aptitude-Daily-${dt}-my-answers.pdf`:cx?`${cx.name}${sol?'-solutions':opt.keyOnly?'-with-key':'-paper'}.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':opt.keyOnly?'-with-key':opt.noKey?'-question-paper':'-paper'}.pdf`);toast('PDF downloaded')}
+
+/* ---------- HISTORY daily Prelims (same paper as the Itihasam app on the same date) ---------- */
+const HIST_N=30,HIST_SECS=30*60,HRN=['I','II','III','IV','V'];
+const LT=(q,j)=>q&&q.hist?String(j+1):'ABCD'[j];
+const qtx=q=>esc(QX(q).q).replace(/\n/g,'<br>');
+function hHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function hRng(seed){let t=seed>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r=(r+Math.imul(r^(r>>>7),61|r))^r;return((r^(r>>>14))>>>0)/4294967296}}
+function hSeeded(arr,key){const r=hRng(hHash(String(key))),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function histPaper(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];const order=HIST.ch.map(c=>c[0]),name=Object.fromEntries(HIST.ch);
+  const chs=hSeeded(order,'paper'+dt).slice(0,HIST_N).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
+  return chs.map(ch=>{const pool=HIST.q.filter(x=>x.c===ch).map(x=>x.b),b=hSeeded(pool,'pick'+dt)[0],x=HIST.q.find(y=>y.b===b),ord=x.f||hSeeded([0,1,2,3],'po'+dt+b);
+    const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(0),e:x.e,t:x.t,sec:'History & Culture',ex:[name[ch]],hist:1};
+    if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
+    const t=typeof HIST_TE!=='undefined'&&HIST_TE[x.b];if(t){q.tq=t[0];q.to=ord.map(i=>t[1][i]);q.te=t[2];if(t[3])q.ttbl=[['జాబితా-I ('+t[3].h1+')','జాబితా-II ('+t[3].h2+')']].concat(t[3].l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+t[3].l2[k]]))}
+    return q})}
+function HOPT(){return {brand:'HISTORY DAILY 30',sub:L('Indian & AP History and Culture  |  APPSC Group 1 / Group 2 pattern','భారత & ఏపీ చరిత్ర, సంస్కృతి  |  APPSC గ్రూప్ 1 / గ్రూప్ 2 పద్ధతి'),mins:30}}
+function startHist(dt){const k='H:'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
+  if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the history paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
+  startExam({key:k,title:'History Prelims · '+fdate(dt),date:dt,secs:HIST_SECS,mode:'hist',qs:histPaper(dt)})}
+function histPDF(dt,sol,noKey){const a=data.att['H:'+dt],qs=a&&a.qs?a.qs:histPaper(dt);
+  makePDF(dt,sol,{qs,title:L('History & Culture Daily Prelims - '+fdate(dt),'చరిత్ర & సంస్కృతి రోజువారీ ప్రిలిమ్స్ - '+(trText(fdate(dt))||fdate(dt))),name:'History-Prelims-'+dt},Object.assign(HOPT(),{att:a||null,noKey:!!noKey,gk:'H:'+dt}))}
+function histPdfMenu(dt){if(!(isAdm()||!!(user&&user.pdf)))return histPDF(dt,false);sheet(`<div class="h3">History paper · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',true)">📘 Paper with answers &amp; explanations${data.att['H:'+dt]?' (with my answers)':''}</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false,1)">📄 Question paper only (no key)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+function renderHistCard(t){const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
+  $('#h-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('H:${t}')">Review answers</button><button class="btn pdfo" onclick="histPdfMenu('${t}')">⬇ PDF</button></div>`
+    :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost pdfo so" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`}
+function histRow(dt){const a=data.att['H:'+dt],isT=dt===today();
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
+  return `<div class="day h"><div class="dbox"><b>🏛</b><span>History</span></div><div class="info"><div style="font-weight:600">History Prelims</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('H:${dt}')">Review</button>`:`<button class="pdfb" onclick="startHist('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="histPdfMenu('${dt}')">⬇ PDF</button></div></div>`}
+
+/* ---------- GEOGRAPHY daily Prelims: Group-I paper and Group-II paper (from 8 Dec 2026) ---------- */
+const GEO_START='2026-12-08',GEO_SECS=30*60;
+const GPAPER={G1:{name:'Group-I',cats:[['g1gen',8],['g1world',8],['g1ind',7],['g1indse',4],['g1ap',3]]},G2:{name:'Group-II',cats:[['g2phy',10],['g2ind',9],['g2eco',6],['g2ap',5]]}};
+// Each topic pool is walked in a shuffled order, a few questions per day, so no question comes back until its whole pool has been used.
+const GEO_B2='2026-12-09';
+function geoPick(dt,g){const d0=pd(dt)>=pd(GEO_B2),start=d0?GEO_B2:GEO_START,d=Math.max(0,Math.round((pd(dt)-pd(start))/864e5)),picks=[];
+  const first=d0?new Set(geoPick(GEO_START,g).map(p=>p[1])):null;
+  GPAPER[g].cats.forEach(([cat,k])=>{const pool=GEO.q.filter(x=>x.c===cat&&(d0||!x.v)).map(x=>x.b),n=pool.length,got=new Set();let pos=d*k;
+    while(got.size<Math.min(k,n)){const cyc=Math.floor(pos/n);let perm=hSeeded(pool,(d0?'geo2|':'geo|')+cat+'|'+cyc);
+      if(d0&&cyc===0)perm=perm.filter(b=>!first.has(b)).concat(perm.filter(b=>first.has(b)));
+      const b=perm[pos%n];pos++;if(got.has(b))continue;got.add(b);picks.push([cat,b])}});
+  return picks}
+// Each topic pool is walked in a shuffled order, a few questions per day, so no question comes back until its whole pool has been used.
+function geoPaper(dt,g){if(typeof GEO==='undefined')return [];const name=Object.fromEntries(GEO.ch);
+  return geoPick(dt,g).map(([cat,b])=>{const x=GEO.q[b-1],ord=x.s?hSeeded([0,1,2,3],'gpo'+dt+b):[0,1,2,3];
+      const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Geography',ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
+      if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,j)=>['ABCD'[j]+'. '+v,HRN[j]+'. '+x.m.l2[j]]));
+      return q})}
+function GOPT(g){return {brand:'GEOGRAPHY DAILY 30',sub:'APPSC '+GPAPER[g].name+' Prelims pattern  |  World, India and Andhra Pradesh',mins:30,foot:'Geography Daily 30 ('+GPAPER[g].name+')',file:'Geography-'+g}}
+function startGeo(dt,g){const k=g+':'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
+  if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the geography paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
+  startExam({key:k,title:'Geography '+GPAPER[g].name+' · '+fdate(dt),date:dt,secs:GEO_SECS,mode:'geo',qs:geoPaper(dt,g)})}
+function geoPDF(dt,g,sol,noKey){const a=data.att[g+':'+dt],qs=a&&a.qs?a.qs:geoPaper(dt,g);
+  makePDF(dt,sol,{qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(dt),name:'Geography-'+g+'-'+dt},Object.assign(GOPT(g),{att:a||null,noKey:!!noKey,gk:g+':'+dt}))}
+function geoPdfMenu(dt,g){const k=g+':'+dt;sheet(`<div class="h3">Geography ${GPAPER[g].name} · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',true)">📘 Paper with answers &amp; explanations${data.att[k]?' (with my answers)':''}</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',false)">📄 Question paper (answer key at end)</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',false,1)">📄 Question paper only (no key)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+function renderGeoCard(t){$('#g-act').innerHTML=['G1','G2'].map(g=>{const k=g+':'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k,nm=GPAPER[g].name;
+  return `<div class="gp"><div class="gt">${nm} paper</div>`+(a?`<div style="margin-bottom:10px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="geoPdfMenu('${t}','${g}')">⬇ PDF</button></div>`
+    :`<div class="row"><button class="btn" onclick="startGeo('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+nm}</button><button class="btn ghost" onclick="geoPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
+function geoRow(dt,g){const k=g+':'+dt,a=data.att[k],isT=dt===today(),nm=GPAPER[g].name;
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
+  return `<div class="day h g"><div class="dbox"><b>🌏</b><span>${g==='G1'?'Grp I':'Grp II'}</span></div><div class="info"><div style="font-weight:600">Geography ${nm}</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startGeo('${dt}','${g}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="geoPdfMenu('${dt}','${g}')">⬇ PDF</button></div></div>`}
+
+/* ---------- profile ---------- */
+function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
+$('#cp-btn').onclick=async()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');
+  if(n.length<6)return e.textContent='New password must be at least 6 characters.';
+  try{const r=await rpc('apt_change_pw',{p_mobile:user.m,p_token:user.t,p_old:o,p_new:n});if(!r.ok)return e.textContent=r.err==='wrong'?'Current password is wrong.':(ERR[r.err]||'Could not update.');
+    $('#cp-old').value=$('#cp-new').value='';e.textContent='';toast('Password updated')}catch(x){e.textContent='No internet. Please connect and try again.'}};
+
+/* ---------- sheet ---------- */
+function sheet(h){$('#sheet').innerHTML=h;$('#modal').style.display='flex'}
+function closeSheet(){$('#modal').style.display='none'}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+
+/* ---------- install / offline ---------- */
+let dip=null;const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!standalone)$('#install-card').style.display='block'});
+$('#install-btn').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;$('#install-card').style.display='none'}else{$('#install-txt').innerHTML=/iphone|ipad/i.test(navigator.userAgent)?'On iPhone: tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'In Chrome: tap the <b>⋮ menu</b>, then <b>Add to Home screen</b> / <b>Install app</b>.'}};
+if(!standalone)setTimeout(()=>{$('#install-card').style.display='block'},1500);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js');
+
+/* ---------- show / hide password ---------- */
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+      EYEX='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7c2.2 0 4.1.7 5.7 1.7M23 12s-4 7-11 7c-2.2 0-4.1-.7-5.7-1.7"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></svg>';
+document.querySelectorAll('input[type=password]').forEach(i=>{const w=document.createElement('div');w.className='pwbox';if(i.style.marginBottom){w.style.marginBottom=i.style.marginBottom;i.style.marginBottom='0'}
+  i.parentNode.insertBefore(w,i);w.appendChild(i);const b=document.createElement('button');b.type='button';b.className='eye';b.setAttribute('aria-label','Show password');b.innerHTML=EYE;
+  b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYEX:EYE;b.setAttribute('aria-label',show?'Hide password':'Show password');i.focus()};w.appendChild(b)});
+
+/* ---------- language: English / తెలుగు ---------- */
+const TEUI={'Arithmetic & Reasoning · a fresh 30-question paper every day':'అంకగణితం & రీజనింగ్ · ప్రతిరోజూ కొత్త 30 ప్రశ్నల పేపర్','Mobile number':'మొబైల్ నంబర్','Password':'పాస్‌వర్డ్','Login':'లాగిన్','Logging in…':'లాగిన్ అవుతోంది…',
+ 'First time? Log in with your mobile number and the password':'మొదటిసారా? మీ మొబైల్ నంబర్, పాస్‌వర్డ్','. You\'ll then set your own password.':' తో లాగిన్ అవ్వండి. తర్వాత మీ సొంత పాస్‌వర్డ్ పెట్టుకోవచ్చు.',
+ 'Your name and mobile number are shared with the app admin.':'మీ పేరు, మొబైల్ నంబర్ యాప్ అడ్మిన్‌కు కనిపిస్తాయి.','Forgot password?':'పాస్‌వర్డ్ మర్చిపోయారా?','Set up your profile':'మీ ప్రొఫైల్ సిద్ధం చేయండి','Your name':'మీ పేరు',
+ 'New password (min 6 characters)':'కొత్త పాస్‌వర్డ్ (కనీసం 6 అక్షరాలు)','Confirm password':'పాస్‌వర్డ్ నిర్ధారించండి','Save & continue':'సేవ్ చేసి కొనసాగండి',
+ 'Good morning':'శుభోదయం','Good afternoon':'శుభ మధ్యాహ్నం','Good evening':'శుభ సాయంత్రం','Aspirant':'అభ్యర్థి',"Today's paper":'నేటి పేపర్','📝 30 Questions':'📝 30 ప్రశ్నలు','⏱ 36 Min':'⏱ 36 నిమి.','➖ ⅓ negative':'➖ ⅓ నెగెటివ్',
+ "Today's history paper":'నేటి చరిత్ర పేపర్','History & Culture':'చరిత్ర & సంస్కృతి','📝 30 Qs':'📝 30 ప్రశ్నలు','⏱ 30 Min':'⏱ 30 నిమి.','➖ ⅓ neg.':'➖ ⅓ నెగెటివ్',"Today's geography papers":'నేటి భూగోళశాస్త్రం పేపర్లు','Geography':'భూగోళశాస్త్రం','📝 30 Qs each':'📝 ఒక్కోదానిలో 30','🌏 Group-I & Group-II':'🌏 గ్రూప్-I & గ్రూప్-II',
+ 'Day streak':'రోజుల వరుస','Papers':'పేపర్లు','Avg score':'సగటు స్కోరు','Accuracy':'ఖచ్చితత్వం','📲 Install app':'📲 యాప్ ఇన్‌స్టాల్','Add Aptitude Daily to your home screen for one-tap access and offline use.':'ఒక్క టచ్‌తో తెరవడానికి, ఆఫ్‌లైన్ వాడకానికి Aptitude Daily ని హోమ్ స్క్రీన్‌కు జోడించండి.','Install':'ఇన్‌స్టాల్',
+ 'Topic strength':'టాపిక్ బలం','weakest first':'బలహీనమైనవి ముందు','Attempt a paper to see your strong and weak topics.':'మీ బలమైన, బలహీనమైన టాపిక్‌లు చూడటానికి ఒక పేపర్ రాయండి.','Recent papers':'ఇటీవలి పేపర్లు','See all':'అన్నీ చూడండి',
+ '✅ Done — you scored':'✅ పూర్తయింది — మీ స్కోరు','Review answers':'జవాబులు చూడండి','⬇ PDF':'⬇ PDF',"▶ Start today's paper":'▶ నేటి పేపర్ ప్రారంభించండి','▶ Resume paper':'▶ పేపర్ కొనసాగించండి','⬇ Question paper PDF':'⬇ ప్రశ్నపత్రం PDF',
+ '▶ Resume history paper':'▶ చరిత్ర పేపర్ కొనసాగించండి','▶ Start history paper':'▶ చరిత్ర పేపర్ ప్రారంభించండి','▶ Resume':'▶ కొనసాగించండి','⬇ Paper PDF':'⬇ పేపర్ PDF',
+ 'ALL PAPERS':'పేపర్లు','Daily Paper':'రోజువారీ పేపర్','Today · open':'నేడు · తెరిచి ఉంది','Missed':'రాయలేదు','Review':'చూడండి','Start':'ప్రారంభం','Take now':'ఇప్పుడు రాయండి','History Prelims':'చరిత్ర ప్రిలిమ్స్','Not written':'రాయలేదు','History':'చరిత్ర',
+ 'PRACTICE':'ప్రాక్టీస్','10 new questions per topic, every time':'ప్రతిసారీ ఒక్కో టాపిక్‌కు 10 కొత్త ప్రశ్నలు','All':'అన్నీ','🏛️ UPSC CSAT previous papers':'🏛️ UPSC CSAT పాత పేపర్లు','maths & reasoning':'గణితం & రీజనింగ్',
+ 'Real questions from past UPSC Prelims Paper II with answers (UPSC official key) and step-by-step solutions.':'గత UPSC ప్రిలిమ్స్ పేపర్ II అసలు ప్రశ్నలు, జవాబులు (UPSC అధికారిక కీ), దశలవారీ పరిష్కారాలతో.','⚡ Mixed practice (10 questions)':'⚡ మిశ్రమ ప్రాక్టీస్ (10 ప్రశ్నలు)','Coming soon':'త్వరలో',
+ 'PROFILE':'ప్రొఫైల్','Change password':'పాస్‌వర్డ్ మార్చండి','Update password':'పాస్‌వర్డ్ మార్చండి','About':'యాప్ గురించి','Log out':'లాగ్ అవుట్',
+ 'Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 & 2, SSC and Bank Clerk/PO papers. Everyone gets the same paper for a date. Every question has an explanation and a shortcut.':'ప్రతిరోజూ అర్ధరాత్రి 30 ప్రశ్నల కొత్త పేపర్ తెరుచుకుంటుంది — 20 అంకగణితం, 10 రీజనింగ్ — గత UPSC CSAT, APPSC/TSPSC గ్రూప్ 1 & 2, SSC, బ్యాంక్ పేపర్ల పద్ధతిలో కొత్తగా తయారు చేసినవి. ఒక తేదీకి అందరికీ ఒకే పేపర్. ప్రతి ప్రశ్నకు వివరణ, షార్ట్‌కట్ ఉంటాయి. ఆ రోజు పేపర్ ఆ రోజు మాత్రమే అందుబాటులో ఉంటుంది.',
+ '‹ Prev':'‹ వెనుక','☆ Mark':'☆ గుర్తు','★ Marked':'★ గుర్తించారు','Next ›':'తర్వాత ›','Finish ✓':'ముగించు ✓','Question palette':'ప్రశ్నల పట్టిక','Answered':'జవాబిచ్చినవి','Marked':'గుర్తించినవి','Not answered':'జవాబు ఇవ్వనివి','Submit paper':'పేపర్ సమర్పించండి',
+ '⬇ Download PDF with my answers so far':'⬇ ఇప్పటివరకు నా జవాబులతో PDF','Clear response':'జవాబు తొలగించండి','‹ Home':'‹ హోమ్','Outstanding! 🏆':'అద్భుతం! 🏆','Great work! 🌟':'చాలా బాగుంది! 🌟','Good effort 👍':'మంచి ప్రయత్నం 👍','Keep practising 💪':'ప్రాక్టీస్ కొనసాగించండి 💪',
+ 'Correct':'సరైనవి','Wrong':'తప్పులు','Skipped':'వదిలినవి','Marks with ⅓ negative:':'⅓ నెగెటివ్‌తో మార్కులు:','⬇ Download PDF with explanations':'⬇ వివరణలతో PDF డౌన్‌లోడ్','⬇ Download question paper with answer key':'⬇ జవాబుల కీతో ప్రశ్నపత్రం డౌన్‌లోడ్','Answers & explanations':'జవాబులు & వివరణలు','Answers':'జవాబులు','✓ Correct':'✓ సరైనది','✗ Wrong':'✗ తప్పు',
+ 'Leave the paper?':'పేపర్ వదిలి వెళ్తారా?','Your answers are saved and the timer keeps running. You can resume from the home screen.':'మీ జవాబులు సేవ్ అయ్యాయి, టైమర్ నడుస్తూనే ఉంటుంది. హోమ్ స్క్రీన్ నుండి కొనసాగించవచ్చు.','Stay':'ఉండండి','Leave':'వెళ్లండి',
+ 'Submit paper?':'పేపర్ సమర్పిస్తారా?','Continue':'కొనసాగించండి','Submit':'సమర్పించండి','Cancel':'రద్దు','📘 Paper with answers, explanations & shortcuts':'📘 జవాబులు, వివరణలు, షార్ట్‌కట్‌లతో పేపర్','📄 Question paper only (answer key at end)':'📄 ప్రశ్నపత్రం మాత్రమే (చివర జవాబుల కీ)',
+ '📄 Question paper (answer key at end)':'📄 ప్రశ్నపత్రం (చివర జవాబుల కీ)','📄 Question paper only (no key)':'📄 ప్రశ్నపత్రం మాత్రమే (కీ లేకుండా)','📘 Paper with answers & explanations':'📘 జవాబులు & వివరణలతో పేపర్','📘 Paper with answers & explanations (with my answers)':'📘 జవాబులు & వివరణలతో పేపర్ (నా జవాబులతో)',
+ 'Finish your open paper first':'ముందు తెరిచి ఉన్న పేపర్ పూర్తి చేయండి','Close':'మూసివేయండి','Time up! Paper submitted.':'సమయం అయిపోయింది! పేపర్ సమర్పించబడింది.','PDF downloaded':'PDF డౌన్‌లోడ్ అయింది','Password updated':'పాస్‌వర్డ్ మార్చబడింది',
+ 'Home':'హోమ్','Practice':'ప్రాక్టీస్','Profile':'ప్రొఫైల్','OK':'సరే','Enter your password.':'మీ పాస్‌వర్డ్ ఇవ్వండి.','Wrong password.':'తప్పు పాస్‌వర్డ్.','Enter a valid 10-digit mobile number.':'సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.',
+ 'Arithmetic':'అంకగణితం','Reasoning':'రీజనింగ్','Mixed practice':'మిశ్రమ ప్రాక్టీస్'};
+Object.assign(TEUI,{"Statements": "ప్రవచనాలు", "Match the following": "జతపరచండి", "Chronology": "కాలక్రమం", "Concept": "భావన", "Incorrect statement": "తప్పు ప్రవచనం", "Wrongly matched": "తప్పు జత", "Which belong": "ఏవి చెందుతాయి", "Ancient Prehistory": "చరిత్రపూర్వ యుగం", "Chalcolithic and Megalithic Age": "తామ్ర శిలా, బృహత్ శిలా యుగాలు", "Indus Valley Civilisation": "సింధు లోయ నాగరికత", "The Vedic Age": "వేద యుగం", "Sixth Century BC: Buddhism and Jainism": "క్రీ.పూ. 6వ శతాబ్దం: బౌద్ధం, జైనం", "Mauryan Age": "మౌర్య యుగం", "Post-Mauryan Dynasties": "మౌర్యానంతర వంశాలు", "Gupta Age and Vakatakas": "గుప్త యుగం, వాకాటకులు", "Post-Gupta Dynasties": "గుప్తానంతర వంశాలు", "Early Medieval Dynasties": "తొలి మధ్యయుగ వంశాలు", "13th–14th Century: Delhi Sultanate": "13–14 శతాబ్దాలు: ఢిల్లీ సుల్తానులు", "14th–15th Century: Regional Kingdoms": "14–15 శతాబ్దాలు: ప్రాంతీయ రాజ్యాలు", "Mughal India": "మొఘల్ భారతం", "Marathas and Sikhs": "మరాఠాలు, సిక్కులు", "Bhakti and Sufism": "భక్తి, సూఫీ ఉద్యమాలు", "Eighteenth Century India": "18వ శతాబ్దపు భారతం", "Advent of Europeans": "యూరోపియన్ల రాక", "Establishment of British Raj": "బ్రిటిష్ పాలన స్థాపన", "Consolidation of British Raj": "బ్రిటిష్ పాలన సుస్థిరీకరణ", "Economic Policies of British Raj": "బ్రిటిష్ ఆర్థిక విధానాలు", "Socio-Religious Reform Movements": "సామాజిక-మత సంస్కరణ ఉద్యమాలు", "Peasant and Tribal Revolts": "రైతు, గిరిజన తిరుగుబాట్లు", "Revolt of 1857": "1857 తిరుగుబాటు", "National Movement (1857–1915)": "జాతీయోద్యమం (1857–1915)", "National Movement (1915–1947)": "జాతీయోద్యమం (1915–1947)", "Press, Congress Sessions, Governors-General": "పత్రికలు, కాంగ్రెస్ సమావేశాలు, గవర్నర్ జనరల్‌లు", "Post-Independence India": "స్వాతంత్ర్యానంతర భారతం", "Caves, Temples and Architecture": "గుహలు, ఆలయాలు, వాస్తు", "Indian Music": "భారతీయ సంగీతం", "Indian Dances": "భారతీయ నృత్యాలు", "Handicrafts": "హస్తకళలు", "Theatre Forms": "రంగస్థల రూపాలు", "Puppetry": "బొమ్మలాటలు", "Martial Arts": "యుద్ధ కళలు", "UNESCO Heritage and GI Tags": "యునెస్కో వారసత్వం, GI ట్యాగులు", "Languages, Scripts and Literature": "భాషలు, లిపులు, సాహిత్యం", "Schools of Philosophy": "తత్వ దర్శనాలు", "Science and Technology (Ancient, Medieval)": "విజ్ఞాన, సాంకేతికత (ప్రాచీన, మధ్యయుగం)", "Festivals of India": "భారత పండుగలు", "Numismatics (Coins)": "నాణేల శాస్త్రం", "Foreign Travellers": "విదేశీ యాత్రికులు", "Geography and Sources": "భౌగోళికం, ఆధారాలు", "Prehistoric Andhra": "చరిత్రపూర్వ ఆంధ్ర", "Satavahanas": "శాతవాహనులు", "Ikshvakus": "ఇక్ష్వాకులు", "Post-Ikshvaku Dynasties and Vishnukundins": "ఇక్ష్వాకుల తర్వాతి వంశాలు, విష్ణుకుండినులు", "Eastern Chalukyas of Vengi": "వేంగి తూర్పు చాళుక్యులు", "Kakatiyas": "కాకతీయులు", "Musunuri Nayakas, Reddis, Velamas": "ముసునూరి నాయకులు, రెడ్లు, వెలమలు", "Vijayanagara Empire": "విజయనగర సామ్రాజ్యం", "Qutb Shahis of Golconda": "గోల్కొండ కుతుబ్ షాహీలు", "Asaf Jahis (Nizams)": "అసఫ్ జాహీలు (నిజాంలు)", "British Rule in Andhra": "ఆంధ్రలో బ్రిటిష్ పాలన", "Social Reform and Telugu Renaissance": "సాంఘిక సంస్కరణ, తెలుగు పునరుజ్జీవనం", "National Movement in Andhra": "ఆంధ్రలో జాతీయోద్యమం", "Andhra Movement and Andhra State (1953)": "ఆంధ్రోద్యమం, ఆంధ్ర రాష్ట్రం (1953)", "Hyderabad State and Telangana Struggle": "హైదరాబాద్ రాష్ట్రం, తెలంగాణ పోరాటం", "Formation of Andhra Pradesh (1956)": "ఆంధ్రప్రదేశ్ ఏర్పాటు (1956)", "Movements after 1956": "1956 తర్వాతి ఉద్యమాలు", "Bifurcation (2014)": "విభజన (2014)", "Telugu Literature and Culture": "తెలుగు సాహిత్యం, సంస్కృతి"});
+const TEMON={Jan:'జన',Feb:'ఫిబ్ర',Mar:'మార్చి',Apr:'ఏప్రి',May:'మే',Jun:'జూన్',Jul:'జూలై',Aug:'ఆగ',Sep:'సెప్టెం',Oct:'అక్టో',Nov:'నవం',Dec:'డిసెం'};
+const tTop=t=>(window.AD25&&AD25.TOP[t])||t;
+const TERX=[[/^(\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/,m=>`${m[1]} ${TEMON[m[2]]} ${m[3]}`],
+ [/^· marks (.+)$/,m=>`· మార్కులు ${m[1]}`],[/^Next paper opens in (.+)$/,m=>`తర్వాతి పేపర్ తెరుచుకునే సమయం ${m[1]}`],[/^(Group-I|Group-II) paper$/,m=>`${m[1]==='Group-I'?'గ్రూప్-I':'గ్రూప్-II'} పేపర్`],
+ [/^▶ Start (Group-I|Group-II)$/,m=>`▶ ${m[1]==='Group-I'?'గ్రూప్-I':'గ్రూప్-II'} ప్రారంభం`],[/^Score (\d+\/\d+)$/,m=>`స్కోరు ${m[1]}`],[/^Geography (Group-I|Group-II)$/,m=>`భూగోళశాస్త్రం ${m[1]==='Group-I'?'గ్రూప్-I':'గ్రూప్-II'}`],
+ [/^Q (\d+) of (\d+) · (.+)$/,m=>`ప్రశ్న ${m[1]} / ${m[2]} · ${TEUI[m[3]]||tTop(m[3])}`],[/^(\d+)\/(\d+) answered$/,m=>`${m[1]}/${m[2]} జవాబిచ్చారు`],[/^out of (\d+)$/,m=>`${m[1]} లో`],[/^· Time: (\d+)m (\d+)s$/,m=>`· సమయం: ${m[1]} ని. ${m[2]} సె.`],
+ [/^Download · (.+)$/,m=>`డౌన్‌లోడ్ · ${trText(m[1])||m[1]}`],[/^(.+) · (\d+)% right$/,m=>`${TEUI[m[1]]||m[1]} · ${m[2]}% సరైనవి`],[/^(\d+) questions · best (.+)$/,m=>`${m[1]} ప్రశ్నలు · ఉత్తమం ${m[2]}`],[/^(\d+) questions$/,m=>`${m[1]} ప్రశ్నలు`],
+ [/^Daily Paper · (.+)$/,m=>`రోజువారీ పేపర్ · ${trText(m[1])||m[1]}`],[/^Revision · (.+)$/,m=>`పునశ్చరణ · ${trText(m[1])||m[1]}`]];
+function trText(s){const t=s.trim();if(!t)return null;let v=TEUI[t];if(v===undefined&&window.AD25&&AD25.TOP[t])v=AD25.TOP[t];if(v===undefined)for(const [re,f] of TERX){const m=t.match(re);if(m){v=f(m);break}}return v===undefined?null:s.replace(t,v)}
+let LANG=LS.get('ad25_lang','en');const L=(en,te)=>LANG==='te'?te:en;
+const ORIG=new WeakMap();const SKIP='.qt,.ot,.exp,.sc,.learn,.dt,.nt,#v-admin,script,style';
+function trNode(n){if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(SKIP))return;
+    if(LANG==='te'){const o=ORIG.has(n)?ORIG.get(n):n.nodeValue,t=trText(o);if(t!==null){ORIG.set(n,o);if(n.nodeValue!==t)n.nodeValue=t}}
+    else if(ORIG.has(n)){const o=ORIG.get(n);ORIG.delete(n);if(n.nodeValue!==o)n.nodeValue=o}}
+  else if(n.nodeType===1){if(n.matches&&n.matches(SKIP))return;if(n.placeholder){if(!n.dataset.ph)n.dataset.ph=n.placeholder;const t=LANG==='te'&&trText(n.dataset.ph);n.placeholder=t||n.dataset.ph}n.childNodes.forEach(trNode)}}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function setLang(l){LANG=l;LS.set('ad25_lang',l);document.documentElement.lang=l==='te'?'te':'en';document.querySelectorAll('.langbtn').forEach(b=>b.textContent=l==='te'?'English':'తెలుగు');trNode(document.body);
+  const v=document.querySelector('.view.on');if(v&&v.id==='v-exam'&&ex)renderQ();else if(v&&v.id==='v-result'&&window._lastRes)showResult(_lastRes[0],_lastRes[1]);else if(v&&user)go(v.id.slice(2))}
+const toggleLang=()=>setLang(LANG==='te'?'en':'te');
+const tlang=q=>LANG==='te'&&!!(q&&q.tq);
+const QX=q=>tlang(q)?{q:q.tq,o:q.to||q.o.map(AD25.teO),e:q.te||q.e,k:q.tk||q.k,tbl:q.ttbl||(q.tbl&&q.tbl.map(r=>r.map(AD25.teO))),t:tTop(q.t),sec:TEUI[q.sec]||q.sec}:{q:q.q,o:q.o,e:q.e,k:q.k,tbl:q.tbl,t:q.t,sec:q.sec};
+
+/* ---------- old papers close at midnight; one PDF per paper (students). The admin has no limits. ---------- */
+const isAdm=()=>!!(user&&ADMINS.includes(user.m));
+const openOK=dt=>isAdm()||!dt||dt===today();
+const expiredMsg=()=>toast(L('This paper has closed. Old papers are not available.','ఈ పేపర్ గడువు ముగిసింది. పాత పేపర్లు అందుబాటులో ఉండవు.'));
+function syncMe(){if(!user||!user.t||!navigator.onLine)return;rpc('apt_me',{p_mobile:user.m,p_token:user.t}).then(r=>{if(r&&r.ok){user.pdf=!!r.premium;LS.set('ad25_sess',user);setAdminNav();if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{})}
+function syncDl(){if(!user||!user.t||isAdm()||!navigator.onLine)return;rpc('apt_dl_list',{p_mobile:user.m,p_token:user.t}).then(r=>{if(r&&r.ok){data.dl=data.dl||{};(r.keys||[]).forEach(k=>{if(!data.dl[k])data.dl[k]=1});saveData()}}).catch(()=>{})}
+function gatePDF(key,dt,run){if(isAdm()||!key)return run();
+  if(dt!==today())return expiredMsg();
+  data.dl=data.dl||{};
+  if(data.dl[key])return sheet(`<div class="h3">${L('Already downloaded','ఇప్పటికే డౌన్‌లోడ్ చేశారు')}</div><p class="mut sm">${L('You have already downloaded the PDF of this paper. Each paper can be downloaded only once.','ఈ పేపర్ PDF ను మీరు ఇప్పటికే డౌన్‌లోడ్ చేశారు. ఒక్కో పేపర్‌ను ఒక్కసారి మాత్రమే డౌన్‌లోడ్ చేయవచ్చు.')}</p><button class="btn" onclick="closeSheet()">${L('OK','సరే')}</button>`);
+  sheet(`<div class="h3">${L('Download only once','ఒక్కసారి మాత్రమే డౌన్‌లోడ్')}</div><p class="mut sm">${L('You can download this paper (questions with the answer key) only <b>once</b>, and only today. After this, no more PDFs of this paper.','ఈ పేపర్‌ను (జవాబుల కీతో ప్రశ్నలు) <b>ఒక్కసారి</b> మాత్రమే, అదీ ఈ రోజే డౌన్‌లోడ్ చేయవచ్చు. ఆ తర్వాత ఈ పేపర్ PDF మళ్లీ రాదు.')}</p><div class="row"><button class="btn ghost" onclick="closeSheet()">${L('Cancel','రద్దు')}</button><button class="btn" id="dl-ok">${L('Download','డౌన్‌లోడ్')}</button></div>`);
+  $('#dl-ok').onclick=async()=>{closeSheet();
+    try{const r=await rpc('apt_dl',{p_mobile:user.m,p_token:user.t,p_key:key,p_date:dt});
+      if(!r.ok){if(r.err==='used'){data.dl[key]=1;saveData();return toast(L('Already downloaded once.','ఇప్పటికే ఒకసారి డౌన్‌లోడ్ చేశారు.'))}if(r.err==='expired')return expiredMsg();return toast(L('Please log in again.','మళ్లీ లాగిన్ అవ్వండి.'))}}
+    catch(e){return toast(L('Connect to the internet to download the PDF.','PDF డౌన్‌లోడ్ చేయడానికి ఇంటర్నెట్ కనెక్ట్ చేయండి.'))}
+    data.dl[key]=Date.now();saveData();run()}}
+
+/* ---------- Telugu PDF: pages are drawn on a canvas (so Telugu letters join correctly) and saved as a PDF ---------- */
+async function makePDFte(dt,sol,cx,opt){if(!window.jspdf){toast(L('PDF tool not loaded — connect to the internet once and try again.','PDF సాధనం లోడ్ కాలేదు — ఒకసారి ఇంటర్నెట్ కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.'));return}
+  toast('PDF తయారవుతోంది…');
+  try{await Promise.all([document.fonts.load('400 24px "Noto Sans Telugu"'),document.fonts.load('700 24px "Noto Sans Telugu"')])}catch(e){}
+  const live=opt.live||null;const a=opt.att||((cx||live)?null:(user&&data.att['D:'+dt]));const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
+  const W=1240,H=1754,M=82,CW=W-2*M,BOT=H-90,F='"Noto Sans Telugu","Poppins",sans-serif';const pages=[];let c,x,y;
+  const newPage=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';pages.push(c);y=90};
+  const font=(sz,b)=>{x.font=`${b?700:400} ${sz}px ${F}`};
+  const wrap=(t,sz,b,w)=>{font(sz,b);const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tt=line?line+' '+wd:wd;if(line&&x.measureText(tt).width>w){out.push(line);line=wd}else line=tt});out.push(line)});return out};
+  const need=h=>{if(y+h>BOT)newPage()};
+  const text=(t,px,sz,b,col,al)=>{font(sz,b);x.fillStyle=col;x.textAlign=al||'left';x.fillText(t,px,y)};
+  newPage();
+  // header
+  x.fillStyle='#0c1130';x.fillRect(0,0,W,236);x.fillStyle='#f6c453';x.fillRect(0,236,W,8);
+  y=88;text(opt.brand||'APTITUDE DAILY 30',M,50,true,'#f6c453');
+  y=130;text(opt.sub||'అంకగణితం & రీజనింగ్  |  UPSC CSAT - గ్రూప్స్ - SSC - బ్యాంక్',M,24,false,'#e6eaff');
+  y=180;text(cx?cx.title:`రోజువారీ పేపర్ - ${trText(fdate(dt))||fdate(dt)}`,M,30,true,'#ffffff');
+  y=218;text(`${qs.length} ప్రశ్నలు  |  ${opt.mins||(cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2))} నిమిషాలు  |  ${sol?'జవాబులు, వివరణలు, షార్ట్‌కట్‌లతో':live?'మీ జవాబులతో ప్రశ్నపత్రం (ఇంకా సమర్పించలేదు)':'ప్రశ్నపత్రం'}`,M,22,false,'#e6eaff');
+  if(live){y=180;text(`మీ జవాబులు: ${live.ans.filter(v=>v>=0).length}/${qs.length}`,W-M,24,true,'#f6c453','right')}
+  if(a&&(sol||opt.keyOnly)){y=180;text(`మీ స్కోరు: ${a.c}/${a.n||qs.length}   మార్కులు: ${a.mk.toFixed(2)}`,W-M,24,true,'#f6c453','right')}
+  y=300;let sec='';
+  qs.forEach((q0,i)=>{const q=QX(q0);
+    if(!cx&&q0.sec!==sec){sec=q0.sec;need(70);const na=qs.filter(z=>z.sec==='Arithmetic').length;x.fillStyle='#f6c453';x.fillRect(M,y-36,CW,48);
+      y+=-4;text(sec==='Arithmetic'?`విభాగం A - అంకగణితం (ప్ర1-${na})`:`విభాగం B - రీజనింగ్ (ప్ర${na+1}-${qs.length})`,M+16,24,true,'#1e1400');y+=56}
+    need(90);text(q.t+(q0.src?'  |  '+q0.src+' Q'+q0.n:''),W-M,17,true,'#966e14','right');y+=30;
+    wrap(`ప్ర${i+1}. ${q.q}`,25,true,CW).forEach(l=>{need(38);text(l,M,25,true,'#141832');y+=38});y+=4;
+    if(q.tbl){const cols=q.tbl[0].length,first=Math.min(270,CW/cols*2),rest=(CW-first)/(cols-1);
+      q.tbl.forEach((r,ri)=>{need(40);let px=M;r.forEach((cl,ci)=>{const w=ci===0?first:rest;if(ri===0){x.fillStyle='#faeecd';x.fillRect(px,y-26,w,38)}x.strokeStyle='#c8b478';x.lineWidth=1.5;x.strokeRect(px,y-26,w,38);
+        font(ci===0?16:19,ri===0);x.fillStyle='#141832';x.textAlign='center';let s=String(cl);while(s.length>3&&x.measureText(s).width>w-8)s=s.slice(0,-2)+'…';x.fillText(s,px+w/2,y);px+=w});y+=38});y+=12}
+    const ko=opt.keyOnly&&a,ua=ko&&a.ans?a.ans[i]:-1;q.o.forEach((o,j)=>{const right=(sol||ko)&&j===q0.a,mine=(live&&live.ans[i]===j)||(ko&&ua===j);const col=mine?'#b45f00':right?'#008c64':'#323750';
+      wrap(`(${LT(q0,j)}) ${o}`+(mine?'   ← మీ జవాబు':''),23,right||mine,CW-30).forEach(l=>{need(34);text(l,M+30,23,right||mine,col);y+=34})});
+    if(ko){need(36);text(`కీ: (${LT(q0,q0.a)})`,M+30,22,true,'#006e55');text(`మీ జవాబు: ${ua<0?'రాయలేదు':'('+LT(q0,ua)+')'}  ${ua<0?'':ua===q0.a?'- సరైనది':'- తప్పు'}`,M+200,22,true,ua===q0.a?'#006e55':'#b43c28');y+=34}
+    if(sol){y+=8;const ua=a&&a.ans?a.ans[i]:undefined;
+      const head=`జవాబు: (${LT(q0,q0.a)}) ${q.o[q0.a]}`+(a?`     మీ జవాబు: ${ua<0?'వదిలేశారు':'('+LT(q0,ua)+')'}`:'');
+      const el=wrap(q.e+(q0.n?'\nనాలుగు ఆప్షన్లూ తెలుసుకోండి:\n'+q0.n.map((t,j)=>'('+LT(q0,j)+') '+t).join('\n'):''),21,false,CW-36);const kl=q.k?wrap('షార్ట్‌కట్: '+q.k,21,true,CW-36):[];
+      const strip=(h)=>{x.fillStyle='#ebfaf6';x.fillRect(M,y-26,CW,h);x.fillStyle='#34bea0';x.fillRect(M,y-26,5,h)};
+      wrap(head,22,true,CW-36).forEach(l=>{need(34);strip(34);text(l,M+18,22,true,'#006e55');y+=34});
+      el.forEach(l=>{need(31);strip(31);text(l,M+18,21,false,'#282d46');y+=31});kl.forEach(l=>{need(31);strip(31);text(l,M+18,21,true,'#966400');y+=31})}
+    y+=14;x.strokeStyle='#e6e1d2';x.lineWidth=2;x.beginPath();x.moveTo(M,y-16);x.lineTo(W-M,y-16);x.stroke();y+=14});
+  if(live){need(50);text('జవాబుల కీ, వివరణలు: పేపర్ సమర్పించిన తర్వాత ఫలితం పేజీ నుండి PDF డౌన్‌లోడ్ చేయండి.',M,22,true,'#966400');y+=40}
+  if(!sol&&!live&&!opt.noKey){need(80+Math.ceil(qs.length/5)*36);text('జవాబుల కీ',M,28,true,'#141832');y+=44;
+    qs.forEach((q,i)=>{const cI=i%5,rI=Math.floor(i/5);font(22,false);x.fillStyle='#141832';x.textAlign='left';x.fillText(`${i+1}. (${LT(q,q.a)})`,M+cI*215,y+rI*36)});y+=Math.ceil(qs.length/5)*36}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const pc=pages.length;
+  pages.forEach((pg,p)=>{const g=pg.getContext('2d');g.font=`400 17px ${F}`;g.fillStyle='#8c8ca0';g.textAlign='center';g.fillText(`${opt.foot||(opt.brand?'History Daily 30':'Aptitude Daily 30')}  |  ${cx?cx.title:trText(fdate(dt))||fdate(dt)}  |  పేజీ ${p+1} / ${pc}`,W/2,H-34);
+    if(p)doc.addPage();doc.addImage(pg.toDataURL('image/jpeg',0.82),'JPEG',0,0,210,297)});
+  doc.save(live&&opt.file?`${opt.file}-${dt}-my-answers-te.pdf`:live&&opt.brand?`History-Prelims-${dt}-my-answers-te.pdf`:live?`Aptitude-Daily-${dt}-my-answers-te.pdf`:cx?`${cx.name}${sol?'-solutions':opt.keyOnly?'-with-key':'-paper'}-te.pdf`:`Aptitude-Daily-${dt}${sol?'-solutions':opt.keyOnly?'-with-key':opt.noKey?'-question-paper':'-paper'}-te.pdf`);toast('PDF డౌన్‌లోడ్ అయింది')}
+
+/* ---------- boot ---------- */
+(function(){const S=LS.get('ad25_sess',null);if(S&&S.t&&!S.must){user=S;data=LS.get('ad25_d_'+S.m,{att:{},ts:{},cur:null});dropStale();afterLogin();
+  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);mergeHist(r.hist);mergeGeo(r.geo);flush();syncDl();syncMe();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
+  else go('login');if(LANG==='te')setLang('te')})();
+addEventListener('online',()=>{flush();const c=data&&data.cur;if(c&&!c.done&&ex&&c.end<Date.now())finish()});
+</script>
+</body>
+</html>
