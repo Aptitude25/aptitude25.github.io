@@ -143,6 +143,34 @@ body.cbt .pal .m{background:#6a1b9a;border-color:#6a1b9a;color:#fff;border-radiu
 body.cbt .pal .a.m{box-shadow:inset 0 -6px 0 #43a047}
 body.cbt .pal .c{outline:3px solid #f5a623;outline-offset:1px}
 body.cbt .legend{color:#5b6476}
+/* light theme for all screens (matches the exam screen) */
+body.lite{--bg:#eef2f7;--card:#fff;--card2:#f4f7fb;--gold2:#1f4e9c;--teal:#2e7d32;--red:#d32f2f;--blue:#1f4e9c;--txt:#1f2937;--mut:#5b6476;--line:#d5dde8;background:#eef2f7!important;color:#1f2937}
+body.lite .card{background:#fff;border:1px solid #d5dde8;box-shadow:0 2px 6px rgba(15,35,80,.08);backdrop-filter:none;border-radius:12px}
+body.lite .today,body.lite .today.hist,body.lite .today.geo{background:#fff;border:1px solid #d5dde8;border-top:5px solid #1f4e9c}
+body.lite .today.hist{border-top-color:#b4462b}body.lite .today.geo{border-top-color:#2e7d32}
+body.lite .today:before{display:none}
+body.lite .brand{background:none;-webkit-text-fill-color:#1f4e9c;color:#1f4e9c;font-family:Poppins,'Noto Sans Telugu',sans-serif;letter-spacing:0}
+body.lite .today.hist .brand{-webkit-text-fill-color:#b4462b;color:#b4462b}body.lite .today.geo .brand{-webkit-text-fill-color:#2e7d32;color:#2e7d32}
+body.lite .meta{color:#5b6476}
+body.lite .badge{background:#e6eefc;color:#1f4e9c}
+body.lite .btn{background:#1f4e9c;color:#fff;box-shadow:none;border-radius:10px}
+body.lite .today.hist .btn:not(.ghost){background:#b4462b}body.lite .today.geo .btn:not(.ghost){background:#2e7d32}
+body.lite .btn.ghost{background:#fff;color:#1f4e9c;border:1px solid #1f4e9c}
+body.lite .btn.teal{background:#2e7d32;color:#fff}
+body.lite .pdfb{background:#fff;border-color:#cfd8e3;color:#1f4e9c}
+body.lite .langbtn{background:#fff;border-color:#1f4e9c;color:#1f4e9c}
+body.lite .stat{background:#fff;border-color:#d5dde8}
+body.lite .opt{background:#fff;border-color:#cfd8e3;color:#1f2937}body.lite .opt .l{background:#eef2f7;color:#1f4e9c}
+body.lite .opt.right{background:#e8f5e9;border-color:#2e7d32}body.lite .opt.right .l{background:#2e7d32;color:#fff}
+body.lite .opt.wrong{background:#fdecea;border-color:#d32f2f}body.lite .opt.wrong .l{background:#d32f2f;color:#fff}
+body.lite .dt tr:first-child td{background:#e6eefc;color:#1f4e9c}
+body.lite .nav{background:#fff;border-top:1px solid #d5dde8;box-shadow:0 -2px 8px rgba(15,35,80,.06)}
+body.lite .nav button{color:#6b7280}body.lite .nav button.on{color:#1f4e9c;font-weight:600}
+body.cbt .modal .sheet .stat{background:#f4f7fb;border-color:#d5dde8}body.cbt .modal .sheet .btn{background:#1f4e9c;color:#fff;box-shadow:none}body.cbt .modal .sheet .btn.ghost{background:#fff;color:#1f4e9c;border:1px solid #1f4e9c}body.cbt .modal .sheet .stat b{color:#1f4e9c}
+body.lite{--gold:#1f4e9c}body.lite .ring{background-color:#dfe4ec!important}body.lite .ring div{background:#fff}body.lite .avatar{background:#1f4e9c;color:#fff}
+body.lite .inp{background:#fff;color:#1f2937;border-color:#cfd8e3}body.lite .prefix{background:#fff!important;border-color:#cfd8e3!important}body.lite .prefix .inp,body.lite .prefix input{background:transparent!important;border:0}
+body.lite input,body.lite select,body.lite textarea{background:#fff;color:#1f2937;border-color:#cfd8e3}
+body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 .langbtn{border:1px solid var(--gold);background:rgba(246,196,83,.12);color:var(--gold2);border-radius:999px;padding:6px 12px;font:600 .8rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer;flex:none}
 .lnote{font-size:.75rem;color:var(--mut);margin-top:8px}
 .pwbox{position:relative}.pwbox .inp{padding-right:52px}
@@ -190,15 +218,13 @@ body.cbt .legend{color:#5b6476}
 <section class="view" id="v-home">
   <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="row" style="flex:none;gap:8px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button><div class="avatar" id="h-av">A</div></div></div>
   <div class="card today">
-    <span class="badge">Today's paper</span>
-    <h2 class="brand" id="t-date">—</h2>
-    <div class="meta"><span>📝 30 Questions</span><span>⏱ 36 Min</span><span>➖ ⅓ negative</span></div>
+    <h2 class="brand">Arithmetic</h2>
+    <div class="meta"><span id="t-date">—</span><span>30 Qs · 36 Min</span></div>
     <div id="t-act"></div>
   </div>
   <div class="card today hist">
-    <span class="badge">Today's history paper</span>
-    <h2 class="brand">History &amp; Culture</h2>
-    <div class="meta"><span>📝 30 Qs</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>🏛 APPSC</span></div>
+    <h2 class="brand">History</h2>
+    <div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span></div>
     <div id="h-act"></div>
   </div>
   <div class="card today geo so">
@@ -337,7 +363,7 @@ async function srvSubmit(c){if(subBusy)return;subBusy=1;toast(L('Submitting…',
 
 /* ---------- navigation ---------- */
 function go(v){if(user&&!isAdm()&&['archive','practice','admin'].includes(v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
-  const examish=v==='exam';document.body.classList.toggle('cbt',examish);$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
+  const examish=v==='exam';document.body.classList.toggle('cbt',examish);document.body.classList.toggle('lite',!examish);$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();if(v==='admin')renderAdmin();window.scrollTo(0,0)}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
@@ -411,7 +437,7 @@ function stats(){const keys=Object.keys(data.att).filter(k=>k.startsWith('D:'));
   return {n,avg:n?(sum/n).toFixed(1):'–',acc:t?Math.round(c/t*100)+'%':'–',st}}
 function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   $('#h-name').textContent=user.name||'Aspirant';$('#h-av').textContent=(user.name||'A')[0].toUpperCase();
-  const t=today();$('#t-date').textContent=fdate(t);const a=data.att['D:'+t];
+  const t=today();$('#t-date').textContent=fdate(t);document.querySelectorAll('.hdate').forEach(e=>e.textContent=fdate(t));const a=data.att['D:'+t];
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn pdfo" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
     :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost pdfo so" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
@@ -690,7 +716,7 @@ const TEUI={'Arithmetic & Reasoning · a fresh 30-question paper every day':'అ
  'Your name and mobile number are shared with the app admin.':'మీ పేరు, మొబైల్ నంబర్ యాప్ అడ్మిన్‌కు కనిపిస్తాయి.','Forgot password?':'పాస్‌వర్డ్ మర్చిపోయారా?','Set up your profile':'మీ ప్రొఫైల్ సిద్ధం చేయండి','Your name':'మీ పేరు',
  'New password (min 6 characters)':'కొత్త పాస్‌వర్డ్ (కనీసం 6 అక్షరాలు)','Confirm password':'పాస్‌వర్డ్ నిర్ధారించండి','Save & continue':'సేవ్ చేసి కొనసాగండి',
  'Good morning':'శుభోదయం','Good afternoon':'శుభ మధ్యాహ్నం','Good evening':'శుభ సాయంత్రం','Aspirant':'అభ్యర్థి',"Today's paper":'నేటి పేపర్','📝 30 Questions':'📝 30 ప్రశ్నలు','⏱ 36 Min':'⏱ 36 నిమి.','➖ ⅓ negative':'➖ ⅓ నెగెటివ్',
- "Today's history paper":'నేటి చరిత్ర పేపర్','History & Culture':'చరిత్ర & సంస్కృతి','📝 30 Qs':'📝 30 ప్రశ్నలు','⏱ 30 Min':'⏱ 30 నిమి.','➖ ⅓ neg.':'➖ ⅓ నెగెటివ్',"Today's geography papers":'నేటి భూగోళశాస్త్రం పేపర్లు','Geography':'భూగోళశాస్త్రం','📝 30 Qs each':'📝 ఒక్కోదానిలో 30','🌏 Group-I & Group-II':'🌏 గ్రూప్-I & గ్రూప్-II',
+ 'Arithmetic':'అంకగణితం','History':'చరిత్ర','30 Qs · 36 Min':'30 ప్రశ్నలు · 36 ని.','30 Qs · 30 Min':'30 ప్రశ్నలు · 30 ని.',"Today's history paper":'నేటి చరిత్ర పేపర్','History & Culture':'చరిత్ర & సంస్కృతి','📝 30 Qs':'📝 30 ప్రశ్నలు','⏱ 30 Min':'⏱ 30 నిమి.','➖ ⅓ neg.':'➖ ⅓ నెగెటివ్',"Today's geography papers":'నేటి భూగోళశాస్త్రం పేపర్లు','Geography':'భూగోళశాస్త్రం','📝 30 Qs each':'📝 ఒక్కోదానిలో 30','🌏 Group-I & Group-II':'🌏 గ్రూప్-I & గ్రూప్-II',
  'Day streak':'రోజుల వరుస','Papers':'పేపర్లు','Avg score':'సగటు స్కోరు','Accuracy':'ఖచ్చితత్వం','📲 Install app':'📲 యాప్ ఇన్‌స్టాల్','Add Aptitude Daily to your home screen for one-tap access and offline use.':'ఒక్క టచ్‌తో తెరవడానికి, ఆఫ్‌లైన్ వాడకానికి Aptitude Daily ని హోమ్ స్క్రీన్‌కు జోడించండి.','Install':'ఇన్‌స్టాల్',
  'Topic strength':'టాపిక్ బలం','weakest first':'బలహీనమైనవి ముందు','Attempt a paper to see your strong and weak topics.':'మీ బలమైన, బలహీనమైన టాపిక్‌లు చూడటానికి ఒక పేపర్ రాయండి.','Recent papers':'ఇటీవలి పేపర్లు','See all':'అన్నీ చూడండి',
  '✅ Done — you scored':'✅ పూర్తయింది — మీ స్కోరు','Review answers':'జవాబులు చూడండి','⬇ PDF':'⬇ PDF',"▶ Start today's paper":'▶ నేటి పేపర్ ప్రారంభించండి','▶ Resume paper':'▶ పేపర్ కొనసాగించండి','⬇ Question paper PDF':'⬇ ప్రశ్నపత్రం PDF',
