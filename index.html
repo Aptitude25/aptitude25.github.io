@@ -54,7 +54,7 @@ button{font-family:inherit;cursor:pointer}
 .avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1300;background:linear-gradient(135deg,var(--gold2),var(--gold))}
 .today{position:relative;overflow:hidden;background:linear-gradient(140deg,#2a1d66 0%,#162a6b 45%,#0b3d4d 100%);border:1px solid rgba(246,196,83,.35)}
 .today:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(246,196,83,.35),transparent 70%)}
-.today.hist{background:linear-gradient(140deg,#4a1d2e 0%,#2b2160 55%,#173f3a 100%)}.learn{margin-top:10px;padding:12px;border-radius:14px;background:rgba(120,220,150,.08);border:1px solid rgba(120,220,150,.25);font-size:.88rem}.learn b{display:block;margin-bottom:6px;color:#9be7b4}.learn .ln{display:flex;gap:8px;padding:4px 0;line-height:1.45}.learn .ln .l{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:.75rem;font-weight:700}.learn .ln.ok .l{background:var(--teal);color:#032}.learn .ln.ok{color:var(--txt);font-weight:600}.today.geo{background:linear-gradient(140deg,#123d2a 0%,#1d3566 55%,#3b2a12 100%)}.gp{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}.gp:first-child{border-top:0;padding-top:4px}.gp .gt{font-weight:700;margin-bottom:8px}.day.g .dbox{background:rgba(120,220,150,.12)}.day.h{margin-top:-4px;margin-left:22px;padding:9px 12px}.day.h .dbox{background:rgba(255,140,120,.12)}
+.today.hist{background:linear-gradient(140deg,#4a1d2e 0%,#2b2160 55%,#173f3a 100%)}.learn{margin-top:10px;padding:12px;border-radius:14px;background:rgba(120,220,150,.08);border:1px solid rgba(120,220,150,.25);font-size:.88rem}.learn b{display:block;margin-bottom:6px;color:#9be7b4}.learn .ln{display:flex;gap:8px;padding:4px 0;line-height:1.45}.learn .ln .l{flex:none;width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:.75rem;font-weight:700}.learn .ln.ok .l{background:var(--teal);color:#032}.learn .ln.ok{color:var(--txt);font-weight:600}.today.geo{background:linear-gradient(140deg,#123d2a 0%,#1d3566 55%,#3b2a12 100%)}.today.pol{background:linear-gradient(140deg,#2a1d4a 0%,#1d3566 55%,#123d3a 100%)}.gp{padding:12px 0;border-top:1px solid rgba(255,255,255,.1)}.gp:first-child{border-top:0;padding-top:4px}.gp .gt{font-weight:700;margin-bottom:8px}.day.g .dbox{background:rgba(120,220,150,.12)}.day.h{margin-top:-4px;margin-left:22px;padding:9px 12px}.day.h .dbox{background:rgba(255,140,120,.12)}
 .today h2{margin:2px 0 4px;font-size:1.5rem}
 .badge{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(246,196,83,.15);color:var(--gold2)}
 .meta{display:flex;gap:14px;margin:12px 0 16px;font-size:.85rem;color:#cfd6ff}
@@ -150,15 +150,15 @@ body.cbt .legend{color:#5b6476}
 /* light theme for all screens (matches the exam screen) */
 body.lite{--bg:#eef2f7;--card:#fff;--card2:#f4f7fb;--gold2:#1f4e9c;--teal:#2e7d32;--red:#d32f2f;--blue:#1f4e9c;--txt:#1f2937;--mut:#5b6476;--line:#d5dde8;background:#eef2f7!important;color:#1f2937}
 body.lite .card{background:#fff;border:1px solid #d5dde8;box-shadow:0 2px 6px rgba(15,35,80,.08);backdrop-filter:none;border-radius:12px}
-body.lite .today,body.lite .today.hist,body.lite .today.geo{background:#fff;border:1px solid #d5dde8;border-top:5px solid #1f4e9c}
-body.lite .today.hist{border-top-color:#b4462b}body.lite .today.geo{border-top-color:#2e7d32}
+body.lite .today,body.lite .today.hist,body.lite .today.geo,body.lite .today.pol{background:#fff;border:1px solid #d5dde8;border-top:5px solid #1f4e9c}
+body.lite .today.hist{border-top-color:#b4462b}body.lite .today.geo{border-top-color:#2e7d32}body.lite .today.pol{border-top-color:#5b3fa8}
 body.lite .today:before{display:none}
 body.lite .brand{background:none;-webkit-text-fill-color:#1f4e9c;color:#1f4e9c;font-family:Poppins,'Noto Sans Telugu',sans-serif;letter-spacing:0}
-body.lite .today.hist .brand{-webkit-text-fill-color:#b4462b;color:#b4462b}body.lite .today.geo .brand{-webkit-text-fill-color:#2e7d32;color:#2e7d32}
+body.lite .today.hist .brand{-webkit-text-fill-color:#b4462b;color:#b4462b}body.lite .today.geo .brand{-webkit-text-fill-color:#2e7d32;color:#2e7d32}body.lite .today.pol .brand{-webkit-text-fill-color:#5b3fa8;color:#5b3fa8}
 body.lite .meta{color:#5b6476}
 body.lite .badge{background:#e6eefc;color:#1f4e9c}
 body.lite .btn{background:#1f4e9c;color:#fff;box-shadow:none;border-radius:10px}
-body.lite .today.hist .btn:not(.ghost){background:#b4462b}body.lite .today.geo .btn:not(.ghost){background:#2e7d32}
+body.lite .today.hist .btn:not(.ghost){background:#b4462b}body.lite .today.geo .btn:not(.ghost){background:#2e7d32}body.lite .today.pol .btn:not(.ghost){background:#5b3fa8}
 body.lite .btn.ghost{background:#fff;color:#1f4e9c;border:1px solid #1f4e9c}
 body.lite .btn.teal{background:#2e7d32;color:#fff}
 body.lite .pdfb{background:#fff;border-color:#cfd8e3;color:#1f4e9c}
@@ -241,6 +241,12 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
     <div class="meta"><span>📝 30 Qs each</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>🌏 Group-I &amp; Group-II</span></div>
     <div id="g-act"></div>
   </div>
+  <div class="card today pol so">
+    <span class="badge">Today's polity paper</span>
+    <h2 class="brand">Indian Polity</h2>
+    <div class="meta"><span>📝 30 Qs</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>⚖️ + current polity</span></div>
+    <div id="p-act"></div>
+  </div>
   <div class="stats so">
     <div class="stat"><b id="s-streak">0</b><span>Day streak</span></div>
     <div class="stat"><b id="s-done">0</b><span>Papers</span></div>
@@ -299,7 +305,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 <section class="view" id="v-admin">
   <div class="top"><div><div class="brand" style="font-size:1.4rem">ADMIN</div><div class="mut xs">Who logged in, when, and how they scored</div></div><button class="pdfb" onclick="renderAdmin()">↻ Refresh</button></div>
   <div class="stats"><div class="stat"><b id="ak1">–</b><span>Users</span></div><div class="stat"><b id="ak2">–</b><span>Active today</span></div><div class="stat"><b id="ak3">–</b><span>Took today's paper</span></div><div class="stat"><b id="ak4">–</b><span>Logins (7 days)</span></div></div>
-  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button><button data-t="hist">History scores</button><button data-t="geo">Geography scores</button><button data-t="dls">PDF downloads</button></div>
+  <div class="seg" id="atabs"><button class="on" data-t="users">Users</button><button data-t="logins">Login history</button><button data-t="today">Today's scores</button><button data-t="hist">History scores</button><button data-t="geo">Geography scores</button><button data-t="pol">Polity scores</button><button data-t="dls">PDF downloads</button></div>
   <input class="inp" id="aq" placeholder="Search name or mobile" style="margin-bottom:12px">
   <div id="alist"><div class="mut sm">Loading…</div></div>
 </section>
@@ -381,20 +387,21 @@ const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
 const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
 function mergeGeo(list){(list||[]).forEach(x=>{const k=x.paper+':'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Geography '+GPAPER[x.paper].name+' · '+fdate(x.date),date:x.date,kind:'geo',g:x.paper}});saveData()}
+function mergePol(list){(list||[]).forEach(x=>{const k='PL:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Polity Prelims · '+fdate(x.date),date:x.date,kind:'pol'}});saveData()}
 function mergeHist(list){(list||[]).forEach(x=>{const k='H:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'History Prelims · '+fdate(x.date),date:x.date,kind:'hist'}});saveData()}
 // Papers from 6 Dec 2026 changed to the Group-I/II pattern. An attempt of 6 Dec written on the old paper
 // (before 05:45 IST) is moved aside so the new paper can be written.
 function dropStale(){const k='D:2026-12-06',a=data&&data.att&&data.att[k];if(a&&a.at&&a.at<Date.UTC(2026,11,6,0,15)){data.oldAtt=data.oldAtt||{};data.oldAtt[k]=a;delete data.att[k];data.pending=(data.pending||[]).filter(x=>x!==k);LS.set('ad25_d_'+user.m,data)}}
 function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(x.date==='2026-12-06'&&(Date.parse(x.at)||0)<Date.UTC(2026,11,6,0,15))return;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
 async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
-  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':k.startsWith('PL:')?'apt_save_pol':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
   data.pending=left;saveData()}
 $('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
   if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
   if(!p)return e.textContent='Enter your password.';
   const b=$('#lg-btn');b.disabled=true;b.textContent='Logging in…';e.textContent='';
   try{const r=await rpc('apt_login',{p_mobile:m,p_pw:p});if(!r.ok){e.textContent=ERR[r.err]||'Login failed.';return}
-    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});dropStale();mergeAtt(r.attempts);rpc('apt_touch',{p_mobile:m,p_token:r.token}).then(x=>{if(x&&x.ok){syncDl();syncMe();mergeHist(x.hist);mergeGeo(x.geo);if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{});
+    user={m,t:r.token,name:r.name,must:r.must};LS.set('ad25_sess',user);data=LS.get('ad25_d_'+m,{att:{},ts:{},cur:null});dropStale();mergeAtt(r.attempts);rpc('apt_touch',{p_mobile:m,p_token:r.token}).then(x=>{if(x&&x.ok){syncDl();syncMe();mergeHist(x.hist);mergeGeo(x.geo);mergePol(x.pol);if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{});
     if(r.must){$('#su-name').value=r.name||'';go('setup')}else{flush();afterLogin()}}
   catch(x){e.textContent='No internet. Connect to the internet to log in (needed once).'}
   finally{b.disabled=false;b.textContent=L('Login','లాగిన్')}};
@@ -417,11 +424,12 @@ function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateStri
   $('#ak1').textContent=U.length;$('#ak2').textContent=U.filter(u=>u.last_seen&&new Date(u.last_seen).toDateString()===td).length;$('#ak3').textContent=(AD.today||[]).length;$('#ak4').textContent=(AD.logins||[]).filter(l=>new Date(l.at)>wk).length;
   const q=$('#aq').value.trim().toLowerCase(),f=x=>!q||String(x.name||'').toLowerCase().includes(q)||String(x.mobile).includes(q);let h='';
   if(atab==='users')h=U.filter(f).map(u=>`<div class="day" style="align-items:flex-start"><div class="avatar" style="flex:none">${esc((u.name||'?')[0].toUpperCase())}</div><div class="info"><div style="font-weight:600">${esc(u.name||'(name not set)')} <span class="mut xs">+91 ${u.mobile}</span></div>
-     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${+u.hist_papers?' · History: '+u.hist_papers+' (avg '+u.hist_avg+')':''}${+u.geo_papers?' · Geography: '+u.geo_papers+' (avg '+u.geo_avg+')':''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
+     <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${+u.hist_papers?' · History: '+u.hist_papers+' (avg '+u.hist_avg+')':''}${+u.geo_papers?' · Geography: '+u.geo_papers+' (avg '+u.geo_avg+')':''}${+u.pol_papers?' · Polity: '+u.pol_papers+' (avg '+u.pol_avg+')':''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
      <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button> <button class="pdfb" style="margin-top:6px;${AD.pdfSet.has(u.mobile)?'color:var(--teal);border-color:var(--teal)':''}" data-p="${u.mobile}">${AD.pdfSet.has(u.mobile)?'✓ Full access (explanations) — tap to remove':'Give full access (explanations)'}</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
   if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
   if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
   if(atab==='hist')h=(AD.hist_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🏛 History · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s history paper yet.</div>';
+  if(atab==='pol')h=(AD.pol_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">⚖️ Polity · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s polity paper yet.</div>';
   if(atab==='geo')h=(AD.geo_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${t.paper==='G1'?'I':'II'}</b><span>Group</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🌏 Geography ${t.paper==='G1'?'Group-I':'Group-II'} · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s geography papers yet.</div>';
   if(atab==='dls'){const nm={};U.forEach(u=>nm[u.mobile]=u.name);h=(AD.dls||[]).filter(d=>f({name:nm[d.mobile],mobile:d.mobile})).map(d=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(nm[d.mobile]||'—')} <span class="mut xs">+91 ${d.mobile}</span></div><div class="xs mut">${esc(d.key)} · ${aft(d.at)}</div></div></div>`).join('')||'<div class="mut sm">No PDF downloads yet.</div>'}
   $('#alist').innerHTML=h;
@@ -449,7 +457,7 @@ function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn pdfo" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
     :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost pdfo so" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
-  renderHistCard(t);renderGeoCard(t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>')}
+  renderHistCard(t);renderGeoCard(t);renderPolCard(t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>');if(isAdm())$('#p-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్ ప్రస్తుతం ఇంగ్లీషులో ఉంది; తెలుగు త్వరలో వస్తుంది.</div>')}
   const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
   const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
   $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
@@ -473,7 +481,7 @@ function mixDue(base){if(!AD25.real)return null;const due=revDue().sort((a,b)=>a
   return n?qs:null}
 function startRevision(){const due=revDue().sort((a,b)=>a.due<b.due?-1:1).slice(0,30);if(!due.length)return;
   const qs=due.map(r=>Object.assign({},r.q,{rk:r.k}));startExam({key:'R:'+Date.now(),title:'Revision · '+fdate(today()),qs,secs:Math.max(5,Math.round(qs.length*1.2))*60,mode:'revision'})}
-function updateRev(qs,ans,mode){if(mode==='hist'||mode==='geo')return;data.rev=data.rev||[];const t=today();
+function updateRev(qs,ans,mode){if(mode==='hist'||mode==='geo'||mode==='pol')return;data.rev=data.rev||[];const t=today();
   qs.forEach((q,i)=>{const k=q.rk||qkey(q),ix=data.rev.findIndex(r=>r.k===k),ok=ans[i]===q.a;
     if(mode==='revision'||q.rk){if(ix<0)return;if(ok)data.rev.splice(ix,1);else if(ans[i]>=0){data.rev[ix].due=addDays(t,REV_DAYS);data.rev[ix].tries=(data.rev[ix].tries||1)+1}else data.rev[ix].due=t;return}
     if(ans[i]>=0&&!ok){const base=Object.assign({},q);delete base.rk;if(ix<0)data.rev.push({k,q:base,due:addDays(t,REV_DAYS),tries:1,from:q.src||mode});else data.rev[ix].due=addDays(t,REV_DAYS)}})}
@@ -483,7 +491,7 @@ function dayRow(dt){const d=pd(dt),a=data.att['D:'+dt],isT=dt===today();
   return `<div class="day"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}<br>${WD[d.getDay()]}</span></div>
   <div class="info"><div style="font-weight:600">Daily Paper</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('D:${dt}')">Review</button>`:`<button class="pdfb" onclick="startDaily('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="pdfMenu('${dt}')">⬇ PDF</button></div></div>`}
-function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers of every date are open to you.','అడ్మిన్: అన్ని తేదీల పేపర్లు మీకు అందుబాటులో ఉన్నాయి.'):L('Only today\'s papers are open. Each paper closes at midnight.','ఈ రోజు పేపర్లు మాత్రమే తెరిచి ఉంటాయి. ప్రతి పేపర్ అర్ధరాత్రి మూసుకుంటుంది.');$('#arch').innerHTML=(isAdm()?dates():dates().slice(0,1)).map(dt=>dayRow(dt)+histRow(dt)+(dt>=GEO_START?geoRow(dt,'G1')+geoRow(dt,'G2'):'')).join('')}
+function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers of every date are open to you.','అడ్మిన్: అన్ని తేదీల పేపర్లు మీకు అందుబాటులో ఉన్నాయి.'):L('Only today\'s papers are open. Each paper closes at midnight.','ఈ రోజు పేపర్లు మాత్రమే తెరిచి ఉంటాయి. ప్రతి పేపర్ అర్ధరాత్రి మూసుకుంటుంది.');$('#arch').innerHTML=(isAdm()?dates():dates().slice(0,1)).map(dt=>dayRow(dt)+histRow(dt)+(dt>=GEO_START?geoRow(dt,'G1')+geoRow(dt,'G2'):'')+(isAdm()&&dt>=POL_START?polRow(dt):'')).join('')}
 
 /* ---------- practice ---------- */
 let exf='All';
@@ -541,20 +549,20 @@ $('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();windo
 $('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
 $('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
 $('#submit2').onclick=askSubmit;
-$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
+$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='pol')return makePDF(c.date,false,{qs:ex.qs,title:'Indian Polity Daily Prelims - '+fdate(c.date),name:'Polity-Prelims-'+c.date},Object.assign(POPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
 $('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
 function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
   sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
 function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!AD25.real&&!c.srv&&(c.mode==='daily'||c.mode==='hist')&&ex.qs.some(q=>q.a===undefined))return srvSubmit(c);const qs=ex.qs;let cr=0,w=0;
   qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;if(q.hist)return;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
-  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':c.mode==='geo'?'geo':undefined,g:c.mode==='geo'?c.key.slice(0,2):undefined};
-  res.qs=qs;updateRev(qs,c.ans,c.mode);if(!c.srv&&(c.mode==='daily'||c.mode==='hist'||c.mode==='geo')){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
+  const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':c.mode==='geo'?'geo':c.mode==='pol'?'pol':undefined,g:c.mode==='geo'?c.key.slice(0,2):undefined};
+  res.qs=qs;updateRev(qs,c.ans,c.mode);if(!c.srv&&(c.mode==='daily'||c.mode==='hist'||c.mode==='geo'||c.mode==='pol')){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
   c.done=1;data.cur=null;saveData();showResult(c.mode==='practice'||c.mode==='revision'?'LASTP':c.key,true)}
 
 /* ---------- result ---------- */
 function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
   if(!fresh&&key!=='LASTP'&&r.date&&!openOK(r.date)){expiredMsg();return go('home')}window._lastRes=[key,true];
-  const gk=/^G[12]:/.test(key)?key.slice(0,2):r.g;const qs=r.qs||(r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const gk=/^G[12]:/.test(key)?key.slice(0,2):r.g;const qs=r.qs||(r.kind==='pol'||/^PL:/.test(key)?polPaper(r.date):r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
   const mm=Math.floor(r.time/60),ss=r.time%60;
   const v=$('#v-result');
   v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
@@ -563,7 +571,7 @@ function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if
    <div style="font-weight:600;font-size:1.1rem">${p>=.8?'Outstanding! 🏆':p>=.6?'Great work! 🌟':p>=.4?'Good effort 👍':'Keep practising 💪'}</div>
    <div class="trio"><div class="stat"><b style="color:var(--teal)">${r.c}</b><span>Correct</span></div><div class="stat"><b style="color:var(--red)">${r.w}</b><span>Wrong</span></div><div class="stat"><b style="color:var(--mut)">${r.s}</b><span>Skipped</span></div></div>
    <div class="mut sm">Marks with ⅓ negative: <b style="color:var(--gold2)">${r.mk.toFixed(2)}</b> · Time: ${mm}m ${ss}s</div>
-   ${r.date?`<button class="btn pdfo" style="margin-top:14px" onclick="${r.kind==='geo'||gk?`geoPdfMenu('${r.date}','${gk}')`:(r.kind==='hist'?'histPdfMenu':'pdfMenu')+`('${r.date}')`}">${(isAdm()||!!(user&&user.pdf))?'⬇ Download PDF with explanations':'⬇ Download question paper with answer key'}</button>`:''}
+   ${r.date?`<button class="btn pdfo" style="margin-top:14px" onclick="${r.kind==='pol'?`polPdfMenu('${r.date}')`:r.kind==='geo'||gk?`geoPdfMenu('${r.date}','${gk}')`:(r.kind==='hist'?'histPdfMenu':'pdfMenu')+`('${r.date}')`}">${(isAdm()||!!(user&&user.pdf))?'⬇ Download PDF with explanations':'⬇ Download question paper with answer key'}</button>`:''}
   </div>
   <div class="card"><div class="h3">${(isAdm()||!!(user&&user.pdf))?'Answers &amp; explanations':'Answers'}</div>
    ${qs.map((q,i)=>{const ua=r.ans[i],X=QX(q);return `<div class="${i?'rq':''}"><div class="qno"><span class="badge">${esc(LANG==='te'?tTop(q.t):q.t)}</span><span class="xs" style="color:${ua<0?'var(--mut)':ua===q.a?'var(--teal)':'var(--red)'}">${ua<0?'Skipped':ua===q.a?'✓ Correct':'✗ Wrong'}</span></div>
@@ -692,6 +700,41 @@ function geoRow(dt,g){const k=g+':'+dt,a=data.att[k],isT=dt===today(),nm=GPAPER[
   return `<div class="day h g"><div class="dbox"><b>🌏</b><span>${g==='G1'?'Grp I':'Grp II'}</span></div><div class="info"><div style="font-weight:600">Geography ${nm}</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startGeo('${dt}','${g}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="geoPdfMenu('${dt}','${g}')">⬇ PDF</button></div></div>`}
 
+/* ---------- POLITY daily Prelims (from 9 Dec 2026; question bank lives on the server, admin only) ---------- */
+const POL_START='2026-12-09',POL_SECS=30*60;
+// 30 a day: 3 current polity, 3 Fundamental Rights, 3 Parliament, 2 Judiciary, 1 from each other chapter.
+const POL_K={curr:3,fr:3,parl:3,jud:2};
+function polPick(dt){const d=Math.max(0,Math.round((pd(dt)-pd(POL_START))/864e5)),picks=[];
+  POL.ch.forEach(([cat])=>{const k=POL_K[cat]||1,pool=POL.q.filter(x=>x.c===cat).map(x=>x.b),n=pool.length,got=new Set();let pos=d*k;
+    while(got.size<Math.min(k,n)){const cyc=Math.floor(pos/n),perm=hSeeded(pool,'pol|'+cat+'|'+cyc),b=perm[pos%n];pos++;if(got.has(b))continue;got.add(b);picks.push([cat,b])}});
+  return picks}
+// Each chapter pool is walked in a shuffled order, so no question comes back until its whole chapter pool has been used.
+function polPaper(dt){if(typeof POL==='undefined')return [];const name=Object.fromEntries(POL.ch);
+  return polPick(dt).map(([cat,b])=>{const x=POL.q[b-1],ord=x.s?hSeeded([0,1,2,3],'ppo'+dt+b):[0,1,2,3];
+      const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Indian Polity',ex:[name[cat]],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
+      if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,j)=>['ABCD'[j]+'. '+v,HRN[j]+'. '+x.m.l2[j]]));
+      return q})}
+function POPT(){return {brand:'POLITY DAILY 30',sub:'APPSC Group-I / Group-II Prelims pattern  |  Indian Constitution, Polity and current polity',mins:30,foot:'Polity Daily 30',file:'Polity-Prelims'}}
+function startPol(dt){const k='PL:'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
+  if(typeof POL==='undefined')return toast('Polity questions are still loading. Check your internet and try again.');
+  if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the polity paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
+  startExam({key:k,title:'Polity Prelims · '+fdate(dt),date:dt,secs:POL_SECS,mode:'pol',qs:polPaper(dt)})}
+function polPDF(dt,sol,noKey){const a=data.att['PL:'+dt],qs=a&&a.qs?a.qs:polPaper(dt);
+  makePDF(dt,sol,{qs,title:'Indian Polity Daily Prelims - '+fdate(dt),name:'Polity-Prelims-'+dt},Object.assign(POPT(),{att:a||null,noKey:!!noKey,gk:'PL:'+dt}))}
+function polPdfMenu(dt){sheet(`<div class="h3">Polity paper · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',true)">📘 Paper with answers &amp; explanations${data.att['PL:'+dt]?' (with my answers)':''}</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',false,1)">📄 Question paper only (no key)</button>
+  <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+function renderPolCard(t){const el=$('#p-act');if(!el)return;if(t<POL_START){el.innerHTML='<div class="mut sm">The first polity paper opens on 9 Dec 2026.</div>';return}
+  const k='PL:'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k;
+  el.innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="polPdfMenu('${t}')">⬇ PDF</button></div>`
+    :`<div class="row"><button class="btn" onclick="startPol('${t}')">${cur?'▶ Resume polity paper':'▶ Start polity paper'}</button><button class="btn ghost" onclick="polPDF('${t}',false,1)">⬇ Paper PDF</button></div>`}
+function polRow(dt){const k='PL:'+dt,a=data.att[k],isT=dt===today();
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
+  return `<div class="day h g"><div class="dbox"><b>⚖️</b><span>Polity</span></div><div class="info"><div style="font-weight:600">Polity Prelims</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startPol('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="polPdfMenu('${dt}')">⬇ PDF</button></div></div>`}
+
 /* ---------- profile ---------- */
 function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
 $('#cp-btn').onclick=async()=>{const o=$('#cp-old').value,n=$('#cp-new').value,e=$('#cp-err');
@@ -743,6 +786,7 @@ const TEUI={'Arithmetic & Reasoning + History · fresh 30-question papers every 
  'Finish your open paper first':'ముందు తెరిచి ఉన్న పేపర్ పూర్తి చేయండి','Close':'మూసివేయండి','Time up! Paper submitted.':'సమయం అయిపోయింది! పేపర్ సమర్పించబడింది.','PDF downloaded':'PDF డౌన్‌లోడ్ అయింది','Password updated':'పాస్‌వర్డ్ మార్చబడింది',
  'Home':'హోమ్','Practice':'ప్రాక్టీస్','Profile':'ప్రొఫైల్','OK':'సరే','Enter your password.':'మీ పాస్‌వర్డ్ ఇవ్వండి.','Wrong password.':'తప్పు పాస్‌వర్డ్.','Enter a valid 10-digit mobile number.':'సరైన 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి.',
  'Reasoning':'రీజనింగ్','Mixed practice':'మిశ్రమ ప్రాక్టీస్'};
+Object.assign(TEUI,{"Today's polity paper":'నేటి రాజనీతి పేపర్','Indian Polity':'భారత రాజనీతి శాస్త్రం','▶ Start polity paper':'▶ రాజనీతి పేపర్ ప్రారంభించండి','▶ Resume polity paper':'▶ రాజనీతి పేపర్ కొనసాగించండి','Polity Prelims':'రాజనీతి ప్రిలిమ్స్','Polity':'రాజనీతి','⚖️ + current polity':'⚖️ + సమకాలీన రాజనీతి','📝 30 Qs':'📝 30 ప్రశ్నలు'});
 Object.assign(TEUI,{"Statements": "ప్రవచనాలు", "Match the following": "జతపరచండి", "Chronology": "కాలక్రమం", "Concept": "భావన", "Incorrect statement": "తప్పు ప్రవచనం", "Wrongly matched": "తప్పు జత", "Which belong": "ఏవి చెందుతాయి", "Ancient Prehistory": "చరిత్రపూర్వ యుగం", "Chalcolithic and Megalithic Age": "తామ్ర శిలా, బృహత్ శిలా యుగాలు", "Indus Valley Civilisation": "సింధు లోయ నాగరికత", "The Vedic Age": "వేద యుగం", "Sixth Century BC: Buddhism and Jainism": "క్రీ.పూ. 6వ శతాబ్దం: బౌద్ధం, జైనం", "Mauryan Age": "మౌర్య యుగం", "Post-Mauryan Dynasties": "మౌర్యానంతర వంశాలు", "Gupta Age and Vakatakas": "గుప్త యుగం, వాకాటకులు", "Post-Gupta Dynasties": "గుప్తానంతర వంశాలు", "Early Medieval Dynasties": "తొలి మధ్యయుగ వంశాలు", "13th–14th Century: Delhi Sultanate": "13–14 శతాబ్దాలు: ఢిల్లీ సుల్తానులు", "14th–15th Century: Regional Kingdoms": "14–15 శతాబ్దాలు: ప్రాంతీయ రాజ్యాలు", "Mughal India": "మొఘల్ భారతం", "Marathas and Sikhs": "మరాఠాలు, సిక్కులు", "Bhakti and Sufism": "భక్తి, సూఫీ ఉద్యమాలు", "Eighteenth Century India": "18వ శతాబ్దపు భారతం", "Advent of Europeans": "యూరోపియన్ల రాక", "Establishment of British Raj": "బ్రిటిష్ పాలన స్థాపన", "Consolidation of British Raj": "బ్రిటిష్ పాలన సుస్థిరీకరణ", "Economic Policies of British Raj": "బ్రిటిష్ ఆర్థిక విధానాలు", "Socio-Religious Reform Movements": "సామాజిక-మత సంస్కరణ ఉద్యమాలు", "Peasant and Tribal Revolts": "రైతు, గిరిజన తిరుగుబాట్లు", "Revolt of 1857": "1857 తిరుగుబాటు", "National Movement (1857–1915)": "జాతీయోద్యమం (1857–1915)", "National Movement (1915–1947)": "జాతీయోద్యమం (1915–1947)", "Press, Congress Sessions, Governors-General": "పత్రికలు, కాంగ్రెస్ సమావేశాలు, గవర్నర్ జనరల్‌లు", "Post-Independence India": "స్వాతంత్ర్యానంతర భారతం", "Caves, Temples and Architecture": "గుహలు, ఆలయాలు, వాస్తు", "Indian Music": "భారతీయ సంగీతం", "Indian Dances": "భారతీయ నృత్యాలు", "Handicrafts": "హస్తకళలు", "Theatre Forms": "రంగస్థల రూపాలు", "Puppetry": "బొమ్మలాటలు", "Martial Arts": "యుద్ధ కళలు", "UNESCO Heritage and GI Tags": "యునెస్కో వారసత్వం, GI ట్యాగులు", "Languages, Scripts and Literature": "భాషలు, లిపులు, సాహిత్యం", "Schools of Philosophy": "తత్వ దర్శనాలు", "Science and Technology (Ancient, Medieval)": "విజ్ఞాన, సాంకేతికత (ప్రాచీన, మధ్యయుగం)", "Festivals of India": "భారత పండుగలు", "Numismatics (Coins)": "నాణేల శాస్త్రం", "Foreign Travellers": "విదేశీ యాత్రికులు", "Geography and Sources": "భౌగోళికం, ఆధారాలు", "Prehistoric Andhra": "చరిత్రపూర్వ ఆంధ్ర", "Satavahanas": "శాతవాహనులు", "Ikshvakus": "ఇక్ష్వాకులు", "Post-Ikshvaku Dynasties and Vishnukundins": "ఇక్ష్వాకుల తర్వాతి వంశాలు, విష్ణుకుండినులు", "Eastern Chalukyas of Vengi": "వేంగి తూర్పు చాళుక్యులు", "Kakatiyas": "కాకతీయులు", "Musunuri Nayakas, Reddis, Velamas": "ముసునూరి నాయకులు, రెడ్లు, వెలమలు", "Vijayanagara Empire": "విజయనగర సామ్రాజ్యం", "Qutb Shahis of Golconda": "గోల్కొండ కుతుబ్ షాహీలు", "Asaf Jahis (Nizams)": "అసఫ్ జాహీలు (నిజాంలు)", "British Rule in Andhra": "ఆంధ్రలో బ్రిటిష్ పాలన", "Social Reform and Telugu Renaissance": "సాంఘిక సంస్కరణ, తెలుగు పునరుజ్జీవనం", "National Movement in Andhra": "ఆంధ్రలో జాతీయోద్యమం", "Andhra Movement and Andhra State (1953)": "ఆంధ్రోద్యమం, ఆంధ్ర రాష్ట్రం (1953)", "Hyderabad State and Telangana Struggle": "హైదరాబాద్ రాష్ట్రం, తెలంగాణ పోరాటం", "Formation of Andhra Pradesh (1956)": "ఆంధ్రప్రదేశ్ ఏర్పాటు (1956)", "Movements after 1956": "1956 తర్వాతి ఉద్యమాలు", "Bifurcation (2014)": "విభజన (2014)", "Telugu Literature and Culture": "తెలుగు సాహిత్యం, సంస్కృతి"});
 const TEMON={Jan:'జన',Feb:'ఫిబ్ర',Mar:'మార్చి',Apr:'ఏప్రి',May:'మే',Jun:'జూన్',Jul:'జూలై',Aug:'ఆగ',Sep:'సెప్టెం',Oct:'అక్టో',Nov:'నవం',Dec:'డిసెం'};
 const tTop=t=>(window.AD25&&AD25.TOP[t])||t;
@@ -832,7 +876,7 @@ async function makePDFte(dt,sol,cx,opt){if(!window.jspdf){toast(L('PDF tool not 
 
 /* ---------- boot ---------- */
 (function(){const S=LS.get('ad25_sess',null);if(S&&S.t&&!S.must){user=S;data=LS.get('ad25_d_'+S.m,{att:{},ts:{},cur:null});dropStale();afterLogin();
-  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);mergeHist(r.hist);mergeGeo(r.geo);flush();syncDl();syncMe();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
+  if(navigator.onLine)rpc('apt_touch',{p_mobile:S.m,p_token:S.t}).then(r=>{if(!r.ok){LS.set('ad25_sess',null);user=null;go('login');toast('Please log in again.');return}user.name=r.name;LS.set('ad25_sess',user);mergeAtt(r.attempts);mergeHist(r.hist);mergeGeo(r.geo);mergePol(r.pol);flush();syncDl();syncMe();if($('#v-home').classList.contains('on'))renderHome()}).catch(()=>{})}
   else go('login');if(LANG==='te')setLang('te')})();
 addEventListener('online',()=>{flush();const c=data&&data.cur;if(c&&!c.done&&ex&&c.end<Date.now())finish()});
 </script>
