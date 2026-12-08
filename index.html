@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aptitude Daily 30</title>
-<meta name="description" content="Daily 30-question Arithmetic & Reasoning paper for UPSC CSAT and APPSC/TSPSC Groups with explanations, shortcuts and PDF downloads.">
+<meta name="description" content="Daily 30-question Arithmetic & Reasoning paper for UPSC CSAT and APPSC Groups with explanations, shortcuts and PDF downloads.">
 <meta name="theme-color" content="#070b1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -193,7 +193,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
     <div class="logo">30</div>
     <h1 class="brand">APTITUDE DAILY</h1>
     <div class="mut sm ticker"><div class="tk"><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span></div></div>
-    <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC / TSPSC Groups</span></div>
+    <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC Groups</span></div>
   </div>
   <div class="card">
     <div class="field"><label>Mobile number</label><div class="prefix"><span>+91</span><input id="lg-mob" class="inp" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" autocomplete="tel"></div></div>
@@ -286,7 +286,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
   </div>
   <div class="card">
     <div class="h3">About</div>
-    <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 &amp; 2 papers. Everyone gets the same paper for a date. A 30-question History paper opens every day too. After you submit a paper you see the correct answer for every question, and you can download it once that day with the answer key.</div>
+    <div class="mut sm" style="line-height:1.6">Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC Group 1 &amp; 2 papers. Everyone gets the same paper for a date. A 30-question History paper opens every day too. After you submit a paper you see the correct answer for every question, and you can download it once that day with the answer key.</div>
   </div>
   <button class="btn ghost" id="logout">Log out</button>
 </section>
@@ -484,7 +484,7 @@ function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers
 /* ---------- practice ---------- */
 let exf='All';
 function renderPractice(){const EX=['All','CSAT','Groups'];
-  $('#exseg').innerHTML=EX.map(x=>`<button class="${x===exf?'on':''}" data-x="${x}">${x==='Groups'?'APPSC/TSPSC Groups':x==='Bank'?'Bank Clerk/PO':x==='CSAT'?'UPSC CSAT':x}</button>`).join('');
+  $('#exseg').innerHTML=EX.map(x=>`<button class="${x===exf?'on':''}" data-x="${x}">${x==='Groups'?'APPSC Groups':x==='Bank'?'Bank Clerk/PO':x==='CSAT'?'UPSC CSAT':x}</button>`).join('');
   $('#exseg').querySelectorAll('button').forEach(b=>b.onclick=()=>{exf=b.dataset.x;renderPractice()});
   const okEx=g=>exf==='All'||g.ex.includes(exf);
   const tops=[...new Set(AD25.ALL.filter(okEx).map(g=>g.t))];
@@ -582,7 +582,7 @@ function makePDF(dt,sol,cx,opt){opt=opt||{};if(!isAdm()&&user){const k=opt.gk||(
   const a=opt.att||((cx||live)?null:(user&&data.att['D:'+dt]));const qs=live?live.qs:cx?cx.qs:((a&&a.qs)||paper(dt));
   const head=()=>{doc.setFillColor(12,17,48);doc.rect(0,0,W,40,'F');doc.setFillColor(246,196,83);doc.rect(0,40,W,1.4,'F');
     doc.setTextColor(246,196,83);doc.setFont('times','bold');doc.setFontSize(22);doc.text(opt.brand||'APTITUDE DAILY 30',M,16);
-    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(opt.sub||'Arithmetic & Reasoning  |  UPSC CSAT  -  APPSC/TSPSC Groups',M,23);
+    doc.setTextColor(230,234,255);doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.text(opt.sub||'Arithmetic & Reasoning  |  UPSC CSAT  -  APPSC Groups',M,23);
     doc.setFontSize(12);doc.setFont('helvetica','bold');doc.text(cx?pdfTxt(cx.title):`Daily Paper - ${fdate(dt)}`,M,32);
     doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text(`${qs.length} Questions  |  ${opt.mins||(cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2))} Minutes  |  ${sol?'With answers, explanations & shortcuts':live?'Question paper with your answers (not yet submitted)':'Question paper'}`,M,37);
     if(live){doc.setTextColor(246,196,83);doc.setFont('helvetica','bold');doc.text(`Your answers so far: ${live.ans.filter(x=>x>=0).length}/${qs.length}`,W-M,32,{align:'right'})}
@@ -729,7 +729,7 @@ const TEUI={'Arithmetic & Reasoning + History · fresh 30-question papers every 
  'PRACTICE':'ప్రాక్టీస్','10 new questions per topic, every time':'ప్రతిసారీ ఒక్కో టాపిక్‌కు 10 కొత్త ప్రశ్నలు','All':'అన్నీ','🏛️ UPSC CSAT previous papers':'🏛️ UPSC CSAT పాత పేపర్లు','maths & reasoning':'గణితం & రీజనింగ్',
  'Real questions from past UPSC Prelims Paper II with answers (UPSC official key) and step-by-step solutions.':'గత UPSC ప్రిలిమ్స్ పేపర్ II అసలు ప్రశ్నలు, జవాబులు (UPSC అధికారిక కీ), దశలవారీ పరిష్కారాలతో.','⚡ Mixed practice (10 questions)':'⚡ మిశ్రమ ప్రాక్టీస్ (10 ప్రశ్నలు)','Coming soon':'త్వరలో',
  'PROFILE':'ప్రొఫైల్','Change password':'పాస్‌వర్డ్ మార్చండి','Update password':'పాస్‌వర్డ్ మార్చండి','About':'యాప్ గురించి','Log out':'లాగ్ అవుట్',
- 'Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC/TSPSC Group 1 & 2 papers. Everyone gets the same paper for a date. A 30-question History paper opens every day too. After you submit a paper you see the correct answer for every question, and you can download it once that day with the answer key.':'ప్రతిరోజూ అర్ధరాత్రి 30 ప్రశ్నల కొత్త పేపర్ తెరుచుకుంటుంది — 20 Arithmetic, 10 రీజనింగ్ — గత UPSC CSAT, APPSC/TSPSC గ్రూప్ 1 & 2 పేపర్ల పద్ధతిలో కొత్తగా తయారు చేసినవి. ఒక తేదీకి అందరికీ ఒకే పేపర్. ప్రతిరోజూ 30 ప్రశ్నల చరిత్ర పేపర్ కూడా ఉంటుంది. పేపర్ సమర్పించిన తర్వాత ప్రతి ప్రశ్నకు సరైన జవాబు చూడవచ్చు, జవాబుల కీతో ఆ పేపర్‌ను ఆ రోజు ఒకసారి డౌన్‌లోడ్ చేసుకోవచ్చు. ఆ రోజు పేపర్ ఆ రోజు మాత్రమే అందుబాటులో ఉంటుంది.',
+ 'Every day at midnight a new paper of 30 questions opens — 20 Arithmetic and 10 Reasoning — written fresh in the patterns of previous UPSC CSAT, APPSC Group 1 & 2 papers. Everyone gets the same paper for a date. A 30-question History paper opens every day too. After you submit a paper you see the correct answer for every question, and you can download it once that day with the answer key.':'ప్రతిరోజూ అర్ధరాత్రి 30 ప్రశ్నల కొత్త పేపర్ తెరుచుకుంటుంది — 20 Arithmetic, 10 రీజనింగ్ — గత UPSC CSAT, APPSC గ్రూప్ 1 & 2 పేపర్ల పద్ధతిలో కొత్తగా తయారు చేసినవి. ఒక తేదీకి అందరికీ ఒకే పేపర్. ప్రతిరోజూ 30 ప్రశ్నల చరిత్ర పేపర్ కూడా ఉంటుంది. పేపర్ సమర్పించిన తర్వాత ప్రతి ప్రశ్నకు సరైన జవాబు చూడవచ్చు, జవాబుల కీతో ఆ పేపర్‌ను ఆ రోజు ఒకసారి డౌన్‌లోడ్ చేసుకోవచ్చు. ఆ రోజు పేపర్ ఆ రోజు మాత్రమే అందుబాటులో ఉంటుంది.',
  '‹ Prev':'‹ వెనుక','☆ Mark':'☆ గుర్తు','★ Marked':'★ గుర్తించారు','Next ›':'తర్వాత ›','Finish ✓':'ముగించు ✓','Question palette':'ప్రశ్నల పట్టిక','Answered':'జవాబిచ్చినవి','Marked':'గుర్తించినవి','Not answered':'జవాబు ఇవ్వనివి','Submit paper':'పేపర్ సమర్పించండి',
  '⬇ Download PDF with my answers so far':'⬇ ఇప్పటివరకు నా జవాబులతో PDF','Clear response':'జవాబు తొలగించండి','‹ Home':'‹ హోమ్','Outstanding! 🏆':'అద్భుతం! 🏆','Great work! 🌟':'చాలా బాగుంది! 🌟','Good effort 👍':'మంచి ప్రయత్నం 👍','Keep practising 💪':'ప్రాక్టీస్ కొనసాగించండి 💪',
  'Correct':'సరైనవి','Wrong':'తప్పులు','Skipped':'వదిలినవి','Marks with ⅓ negative:':'⅓ నెగెటివ్‌తో మార్కులు:','⬇ Download PDF with explanations':'⬇ వివరణలతో PDF డౌన్‌లోడ్','⬇ Download question paper with answer key':'⬇ జవాబుల కీతో ప్రశ్నపత్రం డౌన్‌లోడ్','Answers & explanations':'జవాబులు & వివరణలు','Answers':'జవాబులు','✓ Correct':'✓ సరైనది','✗ Wrong':'✗ తప్పు',
@@ -794,7 +794,7 @@ async function makePDFte(dt,sol,cx,opt){if(!window.jspdf){toast(L('PDF tool not 
   // header
   x.fillStyle='#0c1130';x.fillRect(0,0,W,236);x.fillStyle='#f6c453';x.fillRect(0,236,W,8);
   y=88;text(opt.brand||'APTITUDE DAILY 30',M,50,true,'#f6c453');
-  y=130;text(opt.sub||'Arithmetic & రీజనింగ్  |  UPSC CSAT - APPSC/TSPSC గ్రూప్స్',M,24,false,'#e6eaff');
+  y=130;text(opt.sub||'Arithmetic & రీజనింగ్  |  UPSC CSAT - APPSC గ్రూప్స్',M,24,false,'#e6eaff');
   y=180;text(cx?cx.title:`రోజువారీ పేపర్ - ${trText(fdate(dt))||fdate(dt)}`,M,30,true,'#ffffff');
   y=218;text(`${qs.length} ప్రశ్నలు  |  ${opt.mins||(cx?Math.round(qs.length*1.5):Math.round(qs.length*1.2))} నిమిషాలు  |  ${sol?'జవాబులు, వివరణలు, షార్ట్‌కట్‌లతో':live?'మీ జవాబులతో ప్రశ్నపత్రం (ఇంకా సమర్పించలేదు)':'ప్రశ్నపత్రం'}`,M,22,false,'#e6eaff');
   if(live){y=180;text(`మీ జవాబులు: ${live.ans.filter(v=>v>=0).length}/${qs.length}`,W-M,24,true,'#f6c453','right')}
