@@ -242,9 +242,9 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
     <div id="g-act"></div>
   </div>
   <div class="card today pol so">
-    <span class="badge">Today's polity paper</span>
+    <span class="badge">Today's polity papers</span>
     <h2 class="brand">Indian Polity</h2>
-    <div class="meta"><span>📝 30 Qs</span><span>⏱ 30 Min</span><span>➖ ⅓ neg.</span><span>⚖️ + current polity</span></div>
+    <div class="meta"><span>📝 30 + 75 Qs</span><span>➖ ⅓ neg.</span><span>⚖️ Group-I &amp; Group-II</span><span>+ current polity</span></div>
     <div id="p-act"></div>
   </div>
   <div class="stats so">
@@ -387,14 +387,14 @@ const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
 const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
 function mergeGeo(list){(list||[]).forEach(x=>{const k=x.paper+':'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Geography '+GPAPER[x.paper].name+' · '+fdate(x.date),date:x.date,kind:'geo',g:x.paper}});saveData()}
-function mergePol(list){(list||[]).forEach(x=>{const k='PL:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Polity Prelims · '+fdate(x.date),date:x.date,kind:'pol'}});saveData()}
+function mergePol(list){(list||[]).forEach(x=>{const g=x.paper||'PL',k=g+':'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:polTitle(g,x.date),date:x.date,kind:'pol',g}});saveData()}
 function mergeHist(list){(list||[]).forEach(x=>{const k='H:'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'History Prelims · '+fdate(x.date),date:x.date,kind:'hist'}});saveData()}
 // Papers from 6 Dec 2026 changed to the Group-I/II pattern. An attempt of 6 Dec written on the old paper
 // (before 05:45 IST) is moved aside so the new paper can be written.
 function dropStale(){const k='D:2026-12-06',a=data&&data.att&&data.att[k];if(a&&a.at&&a.at<Date.UTC(2026,11,6,0,15)){data.oldAtt=data.oldAtt||{};data.oldAtt[k]=a;delete data.att[k];data.pending=(data.pending||[]).filter(x=>x!==k);LS.set('ad25_d_'+user.m,data)}}
 function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(x.date==='2026-12-06'&&(Date.parse(x.at)||0)<Date.UTC(2026,11,6,0,15))return;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
 async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
-  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':k.startsWith('PL:')?'apt_save_pol':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':k.startsWith('P2:')?'apt_save_pol2':k.startsWith('PL:')?'apt_save_pol':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
   data.pending=left;saveData()}
 $('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
   if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
@@ -429,7 +429,7 @@ function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateStri
   if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
   if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
   if(atab==='hist')h=(AD.hist_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🏛 History · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s history paper yet.</div>';
-  if(atab==='pol')h=(AD.pol_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">⚖️ Polity · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s polity paper yet.</div>';
+  if(atab==='pol')h=(AD.pol_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">⚖️ Polity ${t.paper==='P2'?'Group-II':'Group-I'} · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s polity paper yet.</div>';
   if(atab==='geo')h=(AD.geo_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${t.paper==='G1'?'I':'II'}</b><span>Group</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🌏 Geography ${t.paper==='G1'?'Group-I':'Group-II'} · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s geography papers yet.</div>';
   if(atab==='dls'){const nm={};U.forEach(u=>nm[u.mobile]=u.name);h=(AD.dls||[]).filter(d=>f({name:nm[d.mobile],mobile:d.mobile})).map(d=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(nm[d.mobile]||'—')} <span class="mut xs">+91 ${d.mobile}</span></div><div class="xs mut">${esc(d.key)} · ${aft(d.at)}</div></div></div>`).join('')||'<div class="mut sm">No PDF downloads yet.</div>'}
   $('#alist').innerHTML=h;
@@ -491,7 +491,7 @@ function dayRow(dt){const d=pd(dt),a=data.att['D:'+dt],isT=dt===today();
   return `<div class="day"><div class="dbox"><b>${d.getDate()}</b><span>${MON[d.getMonth()]}<br>${WD[d.getDay()]}</span></div>
   <div class="info"><div style="font-weight:600">Daily Paper</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('D:${dt}')">Review</button>`:`<button class="pdfb" onclick="startDaily('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="pdfMenu('${dt}')">⬇ PDF</button></div></div>`}
-function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers of every date are open to you.','అడ్మిన్: అన్ని తేదీల పేపర్లు మీకు అందుబాటులో ఉన్నాయి.'):L('Only today\'s papers are open. Each paper closes at midnight.','ఈ రోజు పేపర్లు మాత్రమే తెరిచి ఉంటాయి. ప్రతి పేపర్ అర్ధరాత్రి మూసుకుంటుంది.');$('#arch').innerHTML=(isAdm()?dates():dates().slice(0,1)).map(dt=>dayRow(dt)+histRow(dt)+(dt>=GEO_START?geoRow(dt,'G1')+geoRow(dt,'G2'):'')+(isAdm()&&dt>=POL_START?polRow(dt):'')).join('')}
+function renderArchive(){$('#arch-sub').textContent=isAdm()?L('Admin: all papers of every date are open to you.','అడ్మిన్: అన్ని తేదీల పేపర్లు మీకు అందుబాటులో ఉన్నాయి.'):L('Only today\'s papers are open. Each paper closes at midnight.','ఈ రోజు పేపర్లు మాత్రమే తెరిచి ఉంటాయి. ప్రతి పేపర్ అర్ధరాత్రి మూసుకుంటుంది.');$('#arch').innerHTML=(isAdm()?dates():dates().slice(0,1)).map(dt=>dayRow(dt)+histRow(dt)+(dt>=GEO_START?geoRow(dt,'G1')+geoRow(dt,'G2'):'')+(isAdm()&&dt>=POL_START?polRow(dt,'PL')+polRow(dt,'P2'):'')).join('')}
 
 /* ---------- practice ---------- */
 let exf='All';
@@ -549,7 +549,7 @@ $('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();windo
 $('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
 $('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
 $('#submit2').onclick=askSubmit;
-$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='pol')return makePDF(c.date,false,{qs:ex.qs,title:'Indian Polity Daily Prelims - '+fdate(c.date),name:'Polity-Prelims-'+c.date},Object.assign(POPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
+$('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='pol'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Indian Polity '+PPAPER[g].name+' Daily - '+fdate(c.date),name:'Polity-'+g+'-'+c.date},Object.assign(POPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))};if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
 $('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
 function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
   sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
@@ -562,7 +562,7 @@ function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!
 /* ---------- result ---------- */
 function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
   if(!fresh&&key!=='LASTP'&&r.date&&!openOK(r.date)){expiredMsg();return go('home')}window._lastRes=[key,true];
-  const gk=/^G[12]:/.test(key)?key.slice(0,2):r.g;const qs=r.qs||(r.kind==='pol'||/^PL:/.test(key)?polPaper(r.date):r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const gk=/^G[12]:/.test(key)?key.slice(0,2):r.g;const qs=r.qs||(r.kind==='pol'||/^P[L2]:/.test(key)?polPaper(r.date,key.slice(0,2)):r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
   const mm=Math.floor(r.time/60),ss=r.time%60;
   const v=$('#v-result');
   v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
@@ -571,7 +571,7 @@ function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if
    <div style="font-weight:600;font-size:1.1rem">${p>=.8?'Outstanding! 🏆':p>=.6?'Great work! 🌟':p>=.4?'Good effort 👍':'Keep practising 💪'}</div>
    <div class="trio"><div class="stat"><b style="color:var(--teal)">${r.c}</b><span>Correct</span></div><div class="stat"><b style="color:var(--red)">${r.w}</b><span>Wrong</span></div><div class="stat"><b style="color:var(--mut)">${r.s}</b><span>Skipped</span></div></div>
    <div class="mut sm">Marks with ⅓ negative: <b style="color:var(--gold2)">${r.mk.toFixed(2)}</b> · Time: ${mm}m ${ss}s</div>
-   ${r.date?`<button class="btn pdfo" style="margin-top:14px" onclick="${r.kind==='pol'?`polPdfMenu('${r.date}')`:r.kind==='geo'||gk?`geoPdfMenu('${r.date}','${gk}')`:(r.kind==='hist'?'histPdfMenu':'pdfMenu')+`('${r.date}')`}">${(isAdm()||!!(user&&user.pdf))?'⬇ Download PDF with explanations':'⬇ Download question paper with answer key'}</button>`:''}
+   ${r.date?`<button class="btn pdfo" style="margin-top:14px" onclick="${r.kind==='pol'?`polPdfMenu('${r.date}','${key.slice(0,2)}')`:r.kind==='geo'||gk?`geoPdfMenu('${r.date}','${gk}')`:(r.kind==='hist'?'histPdfMenu':'pdfMenu')+`('${r.date}')`}">${(isAdm()||!!(user&&user.pdf))?'⬇ Download PDF with explanations':'⬇ Download question paper with answer key'}</button>`:''}
   </div>
   <div class="card"><div class="h3">${(isAdm()||!!(user&&user.pdf))?'Answers &amp; explanations':'Answers'}</div>
    ${qs.map((q,i)=>{const ua=r.ans[i],X=QX(q);return `<div class="${i?'rq':''}"><div class="qno"><span class="badge">${esc(LANG==='te'?tTop(q.t):q.t)}</span><span class="xs" style="color:${ua<0?'var(--mut)':ua===q.a?'var(--teal)':'var(--red)'}">${ua<0?'Skipped':ua===q.a?'✓ Correct':'✗ Wrong'}</span></div>
@@ -700,40 +700,56 @@ function geoRow(dt,g){const k=g+':'+dt,a=data.att[k],isT=dt===today(),nm=GPAPER[
   return `<div class="day h g"><div class="dbox"><b>🌏</b><span>${g==='G1'?'Grp I':'Grp II'}</span></div><div class="info"><div style="font-weight:600">Geography ${nm}</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startGeo('${dt}','${g}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="geoPdfMenu('${dt}','${g}')">⬇ PDF</button></div></div>`}
 
-/* ---------- POLITY daily Prelims (from 9 Dec 2026; question bank lives on the server, admin only) ---------- */
+/* ---------- POLITY daily papers (from 9 Dec 2026; question banks live on the server, admin only)
+   PL = Group-I Prelims pattern, 30 Qs/30 min.  P2 = Group-II Mains (Section B, Indian Constitution) pattern, 75 Qs/75 min. ---------- */
 const POL_START='2026-12-09',POL_SECS=30*60;
-// 30 a day: 3 current polity, 3 Fundamental Rights, 3 Parliament, 2 Judiciary, 1 from each other chapter.
+const PPAPER={PL:{name:'Group-I Prelims',short:'Grp I',n:30,mins:30,brand:'POLITY DAILY 30',sub:'APPSC Group-I Prelims pattern  |  Indian Constitution, Polity and current polity'},
+  P2:{name:'Group-II Mains',short:'Grp II',n:75,mins:75,brand:'POLITY DAILY 75',sub:'APPSC Group-II Mains (Section B: Indian Constitution) pattern  |  with current polity'}};
+// Group-I: 3 current polity, 3 FR, 3 Parliament, 2 Judiciary, 1 from each other chapter.
 const POL_K={curr:3,fr:3,parl:3,jud:2};
-function polPick(dt){const d=Math.max(0,Math.round((pd(dt)-pd(POL_START))/864e5)),picks=[];
+// Group-II: 75 a day spread over every chapter of the syllabus.
+const POL2_K={hist:3,making:3,features:4,sysgov:3,preamble:2,states:3,citizen:2,fr:6,dpsp:3,fd:2,fed:4,emer:3,pres:4,exec:3,parl:6,statleg:3,jud:5,local:4,special:2,cbody:3,ncbody:3,elect:3,curr:1};
+const pDays=dt=>Math.max(0,Math.round((pd(dt)-pd(POL_START))/864e5));
+// Each chapter pool is walked in a shuffled order, so no question comes back until its whole chapter pool has been used.
+function polPick(dt){const d=pDays(dt),picks=[];
   POL.ch.forEach(([cat])=>{const k=POL_K[cat]||1,pool=POL.q.filter(x=>x.c===cat).map(x=>x.b),n=pool.length,got=new Set();let pos=d*k;
     while(got.size<Math.min(k,n)){const cyc=Math.floor(pos/n),perm=hSeeded(pool,'pol|'+cat+'|'+cyc),b=perm[pos%n];pos++;if(got.has(b))continue;got.add(b);picks.push([cat,b])}});
   return picks}
-// Each chapter pool is walked in a shuffled order, so no question comes back until its whole chapter pool has been used.
-function polPaper(dt){if(typeof POL==='undefined')return [];const name=Object.fromEntries(POL.ch);
-  return polPick(dt).map(([cat,b])=>{const x=POL.q[b-1],ord=x.s?hSeeded([0,1,2,3],'ppo'+dt+b):[0,1,2,3];
-      const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Indian Polity',ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
-      if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,j)=>['ABCD'[j]+'. '+v,HRN[j]+'. '+x.m.l2[j]]));
-      return q})}
-function POPT(){return {brand:'POLITY DAILY 30',sub:'APPSC Group-I / Group-II Prelims pattern  |  Indian Constitution, Polity and current polity',mins:30,foot:'Polity Daily 30',file:'Polity-Prelims'}}
-function startPol(dt){const k='PL:'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
-  if(typeof POL==='undefined')return toast('Polity questions are still loading. Check your internet and try again.');
+// Group-II pool = its own bank (g…) + the Group-I bank (p…); questions already in that day's Group-I paper are skipped.
+function pol2Pick(dt){const d=pDays(dt),picks=[],busy=new Set(typeof POL!=='undefined'?polPick(dt).map(x=>'p'+x[1]):[]);
+  POL.ch.forEach(([cat])=>{const k=POL2_K[cat]||1,pool=POL2.q.filter(x=>x.c===cat).map(x=>'g'+x.b).concat(POL.q.filter(x=>x.c===cat).map(x=>'p'+x.b)),n=pool.length,got=new Set();let pos=d*k,guard=0;
+    while(got.size<Math.min(k,n)&&guard++<4*n+20){const cyc=Math.floor(pos/n),perm=hSeeded(pool,'pol2|'+cat+'|'+cyc),id=perm[pos%n];pos++;if(got.has(id)||busy.has(id))continue;got.add(id);picks.push([cat,id])}});
+  return picks}
+function polQ(x,cat,dt,name){const ord=x.s?hSeeded([0,1,2,3],'ppo'+dt+x.c+x.b):[0,1,2,3];
+  const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Indian Polity',ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
+  if(x.m){const L1=x.m.lc?'abcde':'ABCDE',R=x.m.lc?['i','ii','iii','iv','v']:HRN,rows=Math.max(x.m.l1.length,x.m.l2.length);
+    q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']];for(let j=0;j<rows;j++)q.tbl.push([x.m.l1[j]!=null?L1[j]+'. '+x.m.l1[j]:'',x.m.l2[j]!=null?R[j]+'. '+x.m.l2[j]:''])}
+  return q}
+function polPaper(dt,g){if(typeof POL==='undefined')return [];const name=Object.fromEntries(POL.ch);
+  if(g==='P2'){if(typeof POL2==='undefined')return [];const G2=Object.fromEntries(POL2.q.map(x=>['g'+x.b,x])),P1=Object.fromEntries(POL.q.map(x=>['p'+x.b,x]));
+    return pol2Pick(dt).map(([cat,id])=>polQ(G2[id]||P1[id],cat,dt+'|2',name))}
+  return polPick(dt).map(([cat,b])=>polQ(POL.q[b-1],cat,dt,name))}
+function POPT(g){const P=PPAPER[g||'PL'];return {brand:P.brand,sub:P.sub,mins:P.mins,foot:'Polity '+P.name,file:'Polity-'+(g||'PL')}}
+function polTitle(g,dt){return 'Polity '+PPAPER[g].name+' · '+fdate(dt)}
+function startPol(dt,g){g=g||'PL';const k=g+':'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
+  if(typeof POL==='undefined'||(g==='P2'&&typeof POL2==='undefined'))return toast('Polity questions are still loading. Check your internet and try again.');
   if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the polity paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
-  startExam({key:k,title:'Polity Prelims · '+fdate(dt),date:dt,secs:POL_SECS,mode:'pol',qs:polPaper(dt)})}
-function polPDF(dt,sol,noKey){const a=data.att['PL:'+dt],qs=a&&a.qs?a.qs:polPaper(dt);
-  makePDF(dt,sol,{qs,title:'Indian Polity Daily Prelims - '+fdate(dt),name:'Polity-Prelims-'+dt},Object.assign(POPT(),{att:a||null,noKey:!!noKey,gk:'PL:'+dt}))}
-function polPdfMenu(dt){sheet(`<div class="h3">Polity paper · ${fdate(dt)}</div>
-  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',true)">📘 Paper with answers &amp; explanations${data.att['PL:'+dt]?' (with my answers)':''}</button>
-  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
-  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}',false,1)">📄 Question paper only (no key)</button>
+  startExam({key:k,title:polTitle(g,dt),date:dt,secs:PPAPER[g].mins*60,mode:'pol',qs:polPaper(dt,g)})}
+function polPDF(dt,g,sol,noKey){g=g||'PL';const a=data.att[g+':'+dt],qs=a&&a.qs?a.qs:polPaper(dt,g);
+  makePDF(dt,sol,{qs,title:'Indian Polity '+PPAPER[g].name+' Daily - '+fdate(dt),name:'Polity-'+g+'-'+dt},Object.assign(POPT(g),{att:a||null,noKey:!!noKey,gk:g+':'+dt}))}
+function polPdfMenu(dt,g){g=g||'PL';const k=g+':'+dt;sheet(`<div class="h3">Polity ${PPAPER[g].name} · ${fdate(dt)}</div>
+  <button class="btn" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',true)">📘 Paper with answers &amp; explanations${data.att[k]?' (with my answers)':''}</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',false)">📄 Question paper (answer key at end)</button>
+  <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',false,1)">📄 Question paper only (no key)</button>
   <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
-function renderPolCard(t){const el=$('#p-act');if(!el)return;if(t<POL_START){el.innerHTML='<div class="mut sm">The first polity paper opens on 9 Dec 2026.</div>';return}
-  const k='PL:'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k;
-  el.innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="polPdfMenu('${t}')">⬇ PDF</button></div>`
-    :`<div class="row"><button class="btn" onclick="startPol('${t}')">${cur?'▶ Resume polity paper':'▶ Start polity paper'}</button><button class="btn ghost" onclick="polPDF('${t}',false,1)">⬇ Paper PDF</button></div>`}
-function polRow(dt){const k='PL:'+dt,a=data.att[k],isT=dt===today();
-  const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
-  return `<div class="day h g"><div class="dbox"><b>⚖️</b><span>Polity</span></div><div class="info"><div style="font-weight:600">Polity Prelims</div>${st}</div>
-  <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startPol('${dt}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="polPdfMenu('${dt}')">⬇ PDF</button></div></div>`}
+function renderPolCard(t){const el=$('#p-act');if(!el)return;if(t<POL_START){el.innerHTML='<div class="mut sm">The first polity papers open on 9 Dec 2026.</div>';return}
+  el.innerHTML=['PL','P2'].map(g=>{const k=g+':'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k,P=PPAPER[g];
+  return `<div class="gp"><div class="gt">${P.name} · ${P.n} Qs · ${P.mins} min</div>`+(a?`<div style="margin-bottom:10px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||P.n}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="polPdfMenu('${t}','${g}')">⬇ PDF</button></div>`
+    :`<div class="row"><button class="btn" onclick="startPol('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+P.name}</button><button class="btn ghost" onclick="polPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
+function polRow(dt,g){g=g||'PL';const k=g+':'+dt,a=data.att[k],isT=dt===today(),P=PPAPER[g];
+  const st=a?`<span class="st ok">Score ${a.c}/${a.n||P.n}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
+  return `<div class="day h g"><div class="dbox"><b>⚖️</b><span>${P.short}</span></div><div class="info"><div style="font-weight:600">Polity ${P.name}</div>${st}</div>
+  <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startPol('${dt}','${g}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="polPdfMenu('${dt}','${g}')">⬇ PDF</button></div></div>`}
 
 /* ---------- profile ---------- */
 function renderProfile(){$('#p-name').textContent=user.name||'Aspirant';$('#p-mob').textContent='+91 '+user.m;$('#p-av').textContent=(user.name||'A')[0].toUpperCase();$('#cp-err').textContent=''}
