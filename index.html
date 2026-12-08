@@ -711,7 +711,7 @@ function polPick(dt){const d=Math.max(0,Math.round((pd(dt)-pd(POL_START))/864e5)
 // Each chapter pool is walked in a shuffled order, so no question comes back until its whole chapter pool has been used.
 function polPaper(dt){if(typeof POL==='undefined')return [];const name=Object.fromEntries(POL.ch);
   return polPick(dt).map(([cat,b])=>{const x=POL.q[b-1],ord=x.s?hSeeded([0,1,2,3],'ppo'+dt+b):[0,1,2,3];
-      const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Indian Polity',ex:[name[cat]],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
+      const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Indian Polity',ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
       if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,j)=>['ABCD'[j]+'. '+v,HRN[j]+'. '+x.m.l2[j]]));
       return q})}
 function POPT(){return {brand:'POLITY DAILY 30',sub:'APPSC Group-I / Group-II Prelims pattern  |  Indian Constitution, Polity and current polity',mins:30,foot:'Polity Daily 30',file:'Polity-Prelims'}}
