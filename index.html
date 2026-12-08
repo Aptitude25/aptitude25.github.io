@@ -171,6 +171,10 @@ body.lite{--gold:#1f4e9c}body.lite .ring{background-color:#dfe4ec!important}body
 body.lite .inp{background:#fff;color:#1f2937;border-color:#cfd8e3}body.lite .prefix{background:#fff!important;border-color:#cfd8e3!important}body.lite .prefix .inp,body.lite .prefix input{background:transparent!important;border:0}
 body.lite input,body.lite select,body.lite textarea{background:#fff;color:#1f2937;border-color:#cfd8e3}
 body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
+.ticker{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .tk{display:inline-flex;animation:tick 14s linear infinite}.ticker .tk span{padding-right:48px;font-weight:600;color:#1f4e9c}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker .tk{animation-duration:40s}}
 .langbtn{border:1px solid var(--gold);background:rgba(246,196,83,.12);color:var(--gold2);border-radius:999px;padding:6px 12px;font:600 .8rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer;flex:none}
 .lnote{font-size:.75rem;color:var(--mut);margin-top:8px}
 .pwbox{position:relative}.pwbox .inp{padding-right:52px}
@@ -188,7 +192,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
     <div style="text-align:right;margin:-18px 0 6px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button></div>
     <div class="logo">30</div>
     <h1 class="brand">APTITUDE DAILY</h1>
-    <div class="mut sm">Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</div>
+    <div class="mut sm ticker"><div class="tk"><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span><span>Arithmetic &amp; Reasoning + History · fresh 30-question papers every day</span></div></div>
     <div class="chips"><span class="chip">UPSC CSAT</span><span class="chip">APPSC / TSPSC Groups</span></div>
   </div>
   <div class="card">
