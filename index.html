@@ -117,6 +117,8 @@ table.dt td{border:1px solid var(--line);padding:7px 5px;text-align:center}table
 .modal .sheet{width:100%;max-width:560px;background:#0f1638;border:1px solid var(--line);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
 .hide{display:none!important}
 body.stu .so,body.nopdf .pdfo{display:none!important}
+body.stu.gok .card.geo.so,body.stu.pok .card.pol.so{display:block!important}
+.acc-on{color:var(--teal)!important;border-color:var(--teal)!important}
 body.noexp #v-result .exp,body.noexp #v-result .sc,body.noexp #v-result .learn{display:none!important}
 /* exam screen: real online-exam (CBT) look */
 body.cbt{background:#eef2f7!important;color:#1f2937}
@@ -368,11 +370,12 @@ function saveSrvp(){if(user)LS.set('ad25_srvp_'+user.m,SRVP)}
 function evalSrc(s){try{const el=document.createElement('script');el.textContent=s;document.head.appendChild(el);if(AD25.buildPaper&&AD25.ALL&&AD25.ALL.length){AD25.real=1;for(const k in paperCache)delete paperCache[k]}}catch(e){}}
 async function loadBank(){if(!user||!navigator.onLine)return;
   if(isAdm()){let s=null;try{s=localStorage.getItem('ad25_src')}catch(e){}const j=await srv('src');if(j.src&&j.src!==s){try{localStorage.setItem('ad25_src',j.src)}catch(e){}if(!AD25.real)evalSrc(j.src)}return}
-  const j=await srv('today');Object.assign(AD25.TOP,j.TOP||{});SRVP={D:{[j.date]:j.D.qs},H:{[j.date]:j.H.qs},TOP:j.TOP,full:j.full};saveSrvp()}
+  const j=await srv('today');Object.assign(AD25.TOP,j.TOP||{});const X={};Object.entries(j.X||{}).forEach(([g,v])=>X[g+':'+j.date]=v.qs);SRVP={D:{[j.date]:j.D.qs},H:{[j.date]:j.H.qs},X,TOP:j.TOP,full:j.full};saveSrvp();
+  if(user.geo!==!!j.geo||user.pol!==!!j.pol){user.geo=!!j.geo;user.pol=!!j.pol;LS.set('ad25_sess',user);setAdminNav()}}
 let subBusy=0;
 async function srvSubmit(c){if(subBusy)return;subBusy=1;toast(L('Submitting…','సమర్పిస్తోంది…'));
   try{const j=await srv('submit',{key:c.key,ans:c.ans,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000))});
-    ex.qs.forEach((q,i)=>Object.assign(q,j.qs[i]||{}));const P=c.mode==='hist'?SRVP.H:SRVP.D;if(P)P[c.date]=ex.qs;saveSrvp();c.srv=1;subBusy=0;finish()}
+    ex.qs.forEach((q,i)=>Object.assign(q,j.qs[i]||{}));if(c.mode==='geo'||c.mode==='pol')(SRVP.X=SRVP.X||{})[c.key]=ex.qs;else{const P=c.mode==='hist'?SRVP.H:SRVP.D;if(P)P[c.date]=ex.qs}saveSrvp();c.srv=1;subBusy=0;finish()}
   catch(e){subBusy=0;toast(e.message==='expired'?L('This paper\'s day is over, so it can\'t be submitted now.','ఈ పేపర్ రోజు ముగిసింది, ఇప్పుడు సమర్పించలేరు.'):L('No internet. Connect and tap Submit again.','ఇంటర్నెట్ లేదు. కనెక్ట్ చేసి మళ్ళీ సమర్పించండి.'))}}
 
 /* ---------- navigation ---------- */
@@ -412,20 +415,20 @@ $('#su-btn').onclick=async()=>{const n=$('#su-name').value.trim(),p=$('#su-pw').
   if(p===DEF_PW)return e.textContent='Choose a password different from math@2027.';if(p!==p2)return e.textContent='Passwords do not match.';
   try{const r=await rpc('apt_set_profile',{p_mobile:user.m,p_token:user.t,p_name:n,p_pw:p});if(!r.ok)return e.textContent=ERR[r.err]||'Could not save.';
     user.name=n;user.must=false;LS.set('ad25_sess',user);afterLogin()}catch(x){e.textContent='No internet. Please connect and try again.'}};
-function setAdminNav(){const a=user&&ADMINS.includes(user.m);document.body.classList.toggle('stu',!!user&&!a);document.body.classList.toggle('nopdf',false);document.body.classList.toggle('noexp',!!user&&!a&&!user.pdf);$('#nav-admin').classList.toggle('hide',!a);$('#nav .in').style.gridTemplateColumns=`repeat(${a?5:2},1fr)`}
+function setAdminNav(){const a=user&&ADMINS.includes(user.m);document.body.classList.toggle('stu',!!user&&!a);document.body.classList.toggle('gok',!!user&&!a&&!!user.geo);document.body.classList.toggle('pok',!!user&&!a&&!!user.pol);document.body.classList.toggle('nopdf',false);document.body.classList.toggle('noexp',!!user&&!a&&!user.pdf);$('#nav-admin').classList.toggle('hide',!a);$('#nav .in').style.gridTemplateColumns=`repeat(${a?5:2},1fr)`}
 let AD=null,atab='users';
 const aft=t=>{if(!t)return '—';return new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true})};
 const aago=t=>{if(!t)return '—';const s=(Date.now()-new Date(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+' min ago':s<86400?Math.floor(s/3600)+' h ago':Math.floor(s/86400)+' d ago'};
 async function renderAdmin(){if(!user||!ADMINS.includes(user.m))return go('home');
   $('#alist').innerHTML='<div class="mut sm">Loading…</div>';
-  try{const r=await rpc('apt_adm_list',{p_mobile:user.m,p_token:user.t});try{const pl=await rpc('apt_adm_premium_list',{p_mobile:user.m,p_token:user.t});r.pdfSet=new Set(pl.ok?pl.premium:[]);r.dls=pl.ok?pl.downloads:[]}catch(e){r.pdfSet=new Set();r.dls=[]}if(!r.ok){$('#alist').innerHTML='<div class="err">Admin access denied. Please log out and log in again.</div>';return}AD=r;drawAdmin()}
+  try{const r=await rpc('apt_adm_list',{p_mobile:user.m,p_token:user.t});try{const pl=await rpc('apt_adm_premium_list',{p_mobile:user.m,p_token:user.t});r.pdfSet=new Set(pl.ok?pl.premium:[]);r.geoSet=new Set(pl.ok&&pl.geo||[]);r.polSet=new Set(pl.ok&&pl.pol||[]);r.dls=pl.ok?pl.downloads:[]}catch(e){r.pdfSet=new Set();r.geoSet=new Set();r.polSet=new Set();r.dls=[]}if(!r.ok){$('#alist').innerHTML='<div class="err">Admin access denied. Please log out and log in again.</div>';return}AD=r;drawAdmin()}
   catch(e){$('#alist').innerHTML='<div class="err">No internet connection.</div>'}}
 function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateString(),wk=Date.now()-7*864e5;
   $('#ak1').textContent=U.length;$('#ak2').textContent=U.filter(u=>u.last_seen&&new Date(u.last_seen).toDateString()===td).length;$('#ak3').textContent=(AD.today||[]).length;$('#ak4').textContent=(AD.logins||[]).filter(l=>new Date(l.at)>wk).length;
   const q=$('#aq').value.trim().toLowerCase(),f=x=>!q||String(x.name||'').toLowerCase().includes(q)||String(x.mobile).includes(q);let h='';
   if(atab==='users')h=U.filter(f).map(u=>`<div class="day" style="align-items:flex-start"><div class="avatar" style="flex:none">${esc((u.name||'?')[0].toUpperCase())}</div><div class="info"><div style="font-weight:600">${esc(u.name||'(name not set)')} <span class="mut xs">+91 ${u.mobile}</span></div>
      <div class="xs mut" style="line-height:1.7">Last seen: <b style="color:var(--txt)">${aago(u.last_seen)}</b> · Last login: ${aft(u.last_login)}<br>Joined: ${aft(u.created_at)} · Logins: ${u.login_count} · Papers: ${u.papers}${u.avg_correct!=null?' · Avg: '+u.avg_correct:''}${+u.hist_papers?' · History: '+u.hist_papers+' (avg '+u.hist_avg+')':''}${+u.geo_papers?' · Geography: '+u.geo_papers+' (avg '+u.geo_avg+')':''}${+u.pol_papers?' · Polity: '+u.pol_papers+' (avg '+u.pol_avg+')':''}${u.must_change?' · <span style="color:var(--red)">first login pending</span>':''}</div>
-     <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button> <button class="pdfb" style="margin-top:6px;${AD.pdfSet.has(u.mobile)?'color:var(--teal);border-color:var(--teal)':''}" data-p="${u.mobile}">${AD.pdfSet.has(u.mobile)?'✓ Full access (explanations) — tap to remove':'Give full access (explanations)'}</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
+     <button class="pdfb" style="margin-top:6px" data-r="${u.mobile}">Reset password</button> <button class="pdfb" style="margin-top:6px;${AD.pdfSet.has(u.mobile)?'color:var(--teal);border-color:var(--teal)':''}" data-p="${u.mobile}">${AD.pdfSet.has(u.mobile)?'✓ Full access (explanations) — tap to remove':'Give full access (explanations)'}</button><br><button class="pdfb ${AD.polSet.has(u.mobile)?'acc-on':''}" style="margin-top:6px" data-ga="pol" data-m="${u.mobile}">${AD.polSet.has(u.mobile)?'✓ Polity exam allowed — tap to remove':'⚖️ Allow Polity exam'}</button> <button class="pdfb ${AD.geoSet.has(u.mobile)?'acc-on':''}" style="margin-top:6px" data-ga="geo" data-m="${u.mobile}">${AD.geoSet.has(u.mobile)?'✓ Geography exam allowed — tap to remove':'🌏 Allow Geography exam'}</button></div></div>`).join('')||'<div class="mut sm">No users yet.</div>';
   if(atab==='logins')h=(AD.logins||[]).filter(f).map(l=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(l.name||'—')} <span class="mut xs">+91 ${l.mobile}</span></div><div class="xs mut">${aft(l.at)}</div></div></div>`).join('')||'<div class="mut sm">No logins yet.</div>';
   if(atab==='today')h=(AD.today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s paper yet.</div>';
   if(atab==='hist')h=(AD.hist_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${i+1}</b><span>rank</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🏛 History · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s history paper yet.</div>';
@@ -433,6 +436,7 @@ function drawAdmin(){if(!AD)return;const U=AD.users||[],td=new Date().toDateStri
   if(atab==='geo')h=(AD.geo_today||[]).filter(f).map((t,i)=>`<div class="day"><div class="dbox"><b>${t.paper==='G1'?'I':'II'}</b><span>Group</span></div><div class="info"><div style="font-weight:600">${esc(t.name||'—')} <span class="mut xs">+91 ${t.mobile}</span></div><div class="xs mut">🌏 Geography ${t.paper==='G1'?'Group-I':'Group-II'} · Correct ${t.correct} · Wrong ${t.wrong} · Marks ${(+t.marks).toFixed(2)} · ${Math.floor(t.time_secs/60)}m ${t.time_secs%60}s</div></div></div>`).join('')||'<div class="mut sm">Nobody has taken today\'s geography papers yet.</div>';
   if(atab==='dls'){const nm={};U.forEach(u=>nm[u.mobile]=u.name);h=(AD.dls||[]).filter(d=>f({name:nm[d.mobile],mobile:d.mobile})).map(d=>`<div class="day"><div class="info"><div style="font-weight:600">${esc(nm[d.mobile]||'—')} <span class="mut xs">+91 ${d.mobile}</span></div><div class="xs mut">${esc(d.key)} · ${aft(d.at)}</div></div></div>`).join('')||'<div class="mut sm">No PDF downloads yet.</div>'}
   $('#alist').innerHTML=h;
+  $('#alist').querySelectorAll('[data-ga]').forEach(b=>b.onclick=async()=>{const m=b.dataset.m,kd=b.dataset.ga,S=kd==='geo'?AD.geoSet:AD.polSet,on=!S.has(m),nm=kd==='geo'?'Geography':'Polity';b.disabled=true;try{const r=await rpc('apt_adm_access',{p_mobile:user.m,p_token:user.t,p_target:m,p_kind:kd,p_on:on});if(r.ok){on?S.add(m):S.delete(m);toast(on?nm+' exam allowed for +91 '+m:nm+' exam removed for +91 '+m)}else toast('Could not change')}catch(e){toast('No internet')}drawAdmin()});
   $('#alist').querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{const m=b.dataset.p,on=!AD.pdfSet.has(m);b.disabled=true;try{const r=await rpc('apt_adm_premium',{p_mobile:user.m,p_token:user.t,p_target:m,p_on:on});if(r.ok){on?AD.pdfSet.add(m):AD.pdfSet.delete(m);toast(on?'Full access given to +91 '+m:'Full access removed for +91 '+m)}else toast('Could not change')}catch(e){toast('No internet')}drawAdmin()});
   $('#alist').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const m=b.dataset.r;sheet(`<div class="h3">Reset password?</div><p class="mut sm">+91 ${m} will log in with <b style="color:var(--gold2)">math@2027</b> and set a new password. Scores are kept.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Cancel</button><button class="btn" id="ar-ok">Reset</button></div>`);
     $('#ar-ok').onclick=async()=>{closeSheet();try{const r=await rpc('apt_adm_reset',{p_mobile:user.m,p_token:user.t,p_target:m});toast(r.ok?'Password reset to math@2027':'Could not reset')}catch(e){toast('No internet')}renderAdmin()}})}
@@ -553,7 +557,7 @@ $('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='pol')
 $('#quit').onclick=()=>{sheet(`<div class="h3">Leave the paper?</div><p class="mut sm">Your answers are saved and the timer keeps running. You can resume from the home screen.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Stay</button><button class="btn" onclick="closeSheet();clearInterval(tick);go('home')">Leave</button></div>`)};
 function askSubmit(){const c=data.cur,n=ex.qs.length,a=c.ans.filter(x=>x>=0).length;
   sheet(`<div class="h3">Submit paper?</div><div class="trio"><div class="stat"><b>${a}</b><span>Answered</span></div><div class="stat"><b>${n-a}</b><span>Not answered</span></div><div class="stat"><b>${c.mark.filter(Boolean).length}</b><span>Marked</span></div></div><div class="row"><button class="btn ghost" onclick="closeSheet()">Continue</button><button class="btn" onclick="closeSheet();finish()">Submit</button></div>`)}
-function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!AD25.real&&!c.srv&&(c.mode==='daily'||c.mode==='hist')&&ex.qs.some(q=>q.a===undefined))return srvSubmit(c);const qs=ex.qs;let cr=0,w=0;
+function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!AD25.real&&!c.srv&&(c.mode==='daily'||c.mode==='hist'||c.mode==='geo'||c.mode==='pol')&&ex.qs.some(q=>q.a===undefined))return srvSubmit(c);const qs=ex.qs;let cr=0,w=0;
   qs.forEach((q,i)=>{if(c.ans[i]<0)return;const ok=c.ans[i]===q.a;ok?cr++:w++;if(q.hist)return;const t=data.ts[q.t]||(data.ts[q.t]={c:0,t:0});t.t++;if(ok)t.c++});
   const res={ans:c.ans,c:cr,w,s:qs.length-cr-w,mk:cr-w/3,time:Math.min(c.secs,Math.round((Date.now()-c.start)/1000)),at:Date.now(),n:qs.length,title:c.title,date:c.date,kind:c.mode==='hist'?'hist':c.mode==='geo'?'geo':c.mode==='pol'?'pol':undefined,g:c.mode==='geo'?c.key.slice(0,2):undefined};
   res.qs=qs;updateRev(qs,c.ans,c.mode);if(!c.srv&&(c.mode==='daily'||c.mode==='hist'||c.mode==='geo'||c.mode==='pol')){data.pending=(data.pending||[]).filter(k=>k!==c.key).concat([c.key]);setTimeout(flush,50)}if(c.pyq){data.pyq=data.pyq||{};data.pyq[c.pyq]=Math.max(data.pyq[c.pyq]||0,cr)}if(c.mode==='practice'||c.mode==='revision'){data.lastP=res}else data.att[c.key]=res;
@@ -676,7 +680,7 @@ function geoPick(dt,g){const d0=pd(dt)>=pd(GEO_B2),start=d0?GEO_B2:GEO_START,d=M
       const b=perm[pos%n];pos++;if(got.has(b))continue;got.add(b);picks.push([cat,b])}});
   return picks}
 // Each topic pool is walked in a shuffled order, a few questions per day, so no question comes back until its whole pool has been used.
-function geoPaper(dt,g){if(typeof GEO==='undefined')return [];const name=Object.fromEntries(GEO.ch);
+function geoPaper(dt,g){if(typeof GEO==='undefined')return ((SRVP.X||{})[g+':'+dt])||[];const name=Object.fromEntries(GEO.ch);
   return geoPick(dt,g).map(([cat,b])=>{const x=GEO.q[b-1],ord=x.s?hSeeded([0,1,2,3],'gpo'+dt+b):[0,1,2,3];
       const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:'Geography',ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};if(x.n)q.n=ord.map(i=>x.n[i]);
       if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,j)=>['ABCD'[j]+'. '+v,HRN[j]+'. '+x.m.l2[j]]));
@@ -687,14 +691,14 @@ function startGeo(dt,g){const k=g+':'+dt;if(data.att[k])return showResult(k);if(
   startExam({key:k,title:'Geography '+GPAPER[g].name+' · '+fdate(dt),date:dt,secs:GEO_SECS,mode:'geo',qs:geoPaper(dt,g)})}
 function geoPDF(dt,g,sol,noKey){const a=data.att[g+':'+dt],qs=a&&a.qs?a.qs:geoPaper(dt,g);
   makePDF(dt,sol,{qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(dt),name:'Geography-'+g+'-'+dt},Object.assign(GOPT(g),{att:a||null,noKey:!!noKey,gk:g+':'+dt}))}
-function geoPdfMenu(dt,g){const k=g+':'+dt;sheet(`<div class="h3">Geography ${GPAPER[g].name} · ${fdate(dt)}</div>
+function geoPdfMenu(dt,g){if(!(isAdm()||!!(user&&user.pdf)))return geoPDF(dt,g,false);const k=g+':'+dt;sheet(`<div class="h3">Geography ${GPAPER[g].name} · ${fdate(dt)}</div>
   <button class="btn" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',true)">📘 Paper with answers &amp; explanations${data.att[k]?' (with my answers)':''}</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',false)">📄 Question paper (answer key at end)</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();geoPDF('${dt}','${g}',false,1)">📄 Question paper only (no key)</button>
   <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
 function renderGeoCard(t){$('#g-act').innerHTML=['G1','G2'].map(g=>{const k=g+':'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k,nm=GPAPER[g].name;
   return `<div class="gp"><div class="gt">${nm} paper</div>`+(a?`<div style="margin-bottom:10px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="geoPdfMenu('${t}','${g}')">⬇ PDF</button></div>`
-    :`<div class="row"><button class="btn" onclick="startGeo('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+nm}</button><button class="btn ghost" onclick="geoPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
+    :`<div class="row"><button class="btn" onclick="startGeo('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+nm}</button><button class="btn ghost so" onclick="geoPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
 function geoRow(dt,g){const k=g+':'+dt,a=data.att[k],isT=dt===today(),nm=GPAPER[g].name;
   const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
   return `<div class="day h g"><div class="dbox"><b>🌏</b><span>${g==='G1'?'Grp I':'Grp II'}</span></div><div class="info"><div style="font-weight:600">Geography ${nm}</div>${st}</div>
@@ -725,19 +729,19 @@ function polQ(x,cat,dt,name){const ord=x.s?hSeeded([0,1,2,3],'ppo'+dt+x.c+x.b):[
   if(x.m){const L1=x.m.lc?'abcde':'ABCDE',R=x.m.lc?['i','ii','iii','iv','v']:HRN,rows=Math.max(x.m.l1.length,x.m.l2.length);
     q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']];for(let j=0;j<rows;j++)q.tbl.push([x.m.l1[j]!=null?L1[j]+'. '+x.m.l1[j]:'',x.m.l2[j]!=null?R[j]+'. '+x.m.l2[j]:''])}
   return q}
-function polPaper(dt,g){if(typeof POL==='undefined')return [];const name=Object.fromEntries(POL.ch);
+function polPaper(dt,g){if(typeof POL==='undefined')return ((SRVP.X||{})[(g||'PL')+':'+dt])||[];const name=Object.fromEntries(POL.ch);
   if(g==='P2'){if(typeof POL2==='undefined')return [];const G2=Object.fromEntries(POL2.q.map(x=>['g'+x.b,x])),P1=Object.fromEntries(POL.q.map(x=>['p'+x.b,x]));
     return pol2Pick(dt).map(([cat,id])=>polQ(G2[id]||P1[id],cat,dt+'|2',name))}
   return polPick(dt).map(([cat,b])=>polQ(POL.q[b-1],cat,dt,name))}
 function POPT(g){const P=PPAPER[g||'PL'];return {brand:P.brand,sub:P.sub,mins:P.mins,foot:'Polity '+P.name,file:'Polity-'+(g||'PL')}}
 function polTitle(g,dt){return 'Polity '+PPAPER[g].name+' · '+fdate(dt)}
 function startPol(dt,g){g=g||'PL';const k=g+':'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
-  if(typeof POL==='undefined'||(g==='P2'&&typeof POL2==='undefined'))return toast('Polity questions are still loading. Check your internet and try again.');
+  if(isAdm()&&(typeof POL==='undefined'||(g==='P2'&&typeof POL2==='undefined')))return toast('Polity questions are still loading. Check your internet and try again.');
   if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the polity paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
   startExam({key:k,title:polTitle(g,dt),date:dt,secs:PPAPER[g].mins*60,mode:'pol',qs:polPaper(dt,g)})}
 function polPDF(dt,g,sol,noKey){g=g||'PL';const a=data.att[g+':'+dt],qs=a&&a.qs?a.qs:polPaper(dt,g);
   makePDF(dt,sol,{qs,title:'Indian Polity '+PPAPER[g].name+' Daily - '+fdate(dt),name:'Polity-'+g+'-'+dt},Object.assign(POPT(g),{att:a||null,noKey:!!noKey,gk:g+':'+dt}))}
-function polPdfMenu(dt,g){g=g||'PL';const k=g+':'+dt;sheet(`<div class="h3">Polity ${PPAPER[g].name} · ${fdate(dt)}</div>
+function polPdfMenu(dt,g){g=g||'PL';if(!(isAdm()||!!(user&&user.pdf)))return polPDF(dt,g,false);const k=g+':'+dt;sheet(`<div class="h3">Polity ${PPAPER[g].name} · ${fdate(dt)}</div>
   <button class="btn" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',true)">📘 Paper with answers &amp; explanations${data.att[k]?' (with my answers)':''}</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',false)">📄 Question paper (answer key at end)</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();polPDF('${dt}','${g}',false,1)">📄 Question paper only (no key)</button>
@@ -745,7 +749,7 @@ function polPdfMenu(dt,g){g=g||'PL';const k=g+':'+dt;sheet(`<div class="h3">Poli
 function renderPolCard(t){const el=$('#p-act');if(!el)return;if(t<POL_START){el.innerHTML='<div class="mut sm">The first polity papers open on 9 Dec 2026.</div>';return}
   el.innerHTML=['PL','P2'].map(g=>{const k=g+':'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k,P=PPAPER[g];
   return `<div class="gp"><div class="gt">${P.name} · ${P.n} Qs · ${P.mins} min</div>`+(a?`<div style="margin-bottom:10px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||P.n}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="polPdfMenu('${t}','${g}')">⬇ PDF</button></div>`
-    :`<div class="row"><button class="btn" onclick="startPol('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+P.name}</button><button class="btn ghost" onclick="polPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
+    :`<div class="row"><button class="btn" onclick="startPol('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+P.name}</button><button class="btn ghost so" onclick="polPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('')}
 function polRow(dt,g){g=g||'PL';const k=g+':'+dt,a=data.att[k],isT=dt===today(),P=PPAPER[g];
   const st=a?`<span class="st ok">Score ${a.c}/${a.n||P.n}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
   return `<div class="day h g"><div class="dbox"><b>⚖️</b><span>${P.short}</span></div><div class="info"><div style="font-weight:600">Polity ${P.name}</div>${st}</div>
@@ -830,7 +834,7 @@ const QX=q=>tlang(q)?{q:q.tq,o:q.to||q.o.map(AD25.teO),e:q.te||q.e,k:q.tk||q.k,t
 const isAdm=()=>!!(user&&ADMINS.includes(user.m));
 const openOK=dt=>isAdm()||!dt||dt===today();
 const expiredMsg=()=>toast(L('This paper has closed. Old papers are not available.','ఈ పేపర్ గడువు ముగిసింది. పాత పేపర్లు అందుబాటులో ఉండవు.'));
-function syncMe(){if(!user||!user.t||!navigator.onLine)return;rpc('apt_me',{p_mobile:user.m,p_token:user.t}).then(r=>{if(r&&r.ok){user.pdf=!!r.premium;LS.set('ad25_sess',user);setAdminNav();if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{})}
+function syncMe(){if(!user||!user.t||!navigator.onLine)return;rpc('apt_me',{p_mobile:user.m,p_token:user.t}).then(r=>{if(r&&r.ok){user.pdf=!!r.premium;user.geo=!!r.geo;user.pol=!!r.pol;LS.set('ad25_sess',user);setAdminNav();if($('#v-home').classList.contains('on'))renderHome()}}).catch(()=>{})}
 function syncDl(){if(!user||!user.t||isAdm()||!navigator.onLine)return;rpc('apt_dl_list',{p_mobile:user.m,p_token:user.t}).then(r=>{if(r&&r.ok){data.dl=data.dl||{};(r.keys||[]).forEach(k=>{if(!data.dl[k])data.dl[k]=1});saveData()}}).catch(()=>{})}
 function gatePDF(key,dt,run){if(isAdm()||!key)return run();
   if(dt!==today())return expiredMsg();
