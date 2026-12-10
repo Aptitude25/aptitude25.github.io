@@ -186,6 +186,19 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 .pwbox{position:relative}.pwbox .inp{padding-right:52px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:var(--mut);font-size:1.25rem;display:grid;place-items:center;cursor:pointer}
 .eye svg{width:22px;height:22px}
+
+/* desktop / laptop: wide horizontal layout */
+@media (min-width:1000px){
+.wrap,.ebar .in,.prog,.nav .in{max-width:1240px}
+#v-home,#v-notes,#v-archive,#v-practice,#v-profile,#v-result,#v-login,#v-setup{max-width:940px;margin-left:auto;margin-right:auto}
+#v-exam.on{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+#v-exam .exR{position:sticky;top:84px}
+#qcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 26px;align-items:start}
+#qcard .qno{grid-column:1/-1}
+#qcard .qt{font-size:1.08rem;line-height:1.65}
+#qcard .qR .opt{padding:12px 14px}
+#v-exam .pal{grid-template-columns:repeat(6,1fr)}
+}
 </style>
 </head>
 <body>
@@ -319,15 +332,15 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 
 <!-- EXAM -->
 <section class="view" id="v-exam">
-  <div class="card" id="qcard"></div>
-  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="prev">‹ Prev</button><button class="btn ghost" id="mark">☆ Mark</button><button class="btn" id="next">Next ›</button></div>
-  <div class="card">
+  <div class="exL"><div class="card" id="qcard"></div>
+  <div class="row" style="margin-bottom:12px"><button class="btn ghost" id="prev">‹ Prev</button><button class="btn ghost" id="mark">☆ Mark</button><button class="btn" id="next">Next ›</button></div></div>
+  <div class="exR"><div class="card">
     <div class="h3">Question palette <span class="xs mut" id="ansd"></span></div>
     <div class="pal" id="pal"></div>
     <div class="legend"><span><i style="background:#2e7d32"></i>Answered</span><span><i style="background:#6a1b9a;border-radius:50%"></i>Marked for review</span><span><i style="background:#e5e7eb;border:1px solid #c4c9d2"></i>Not answered</span><span><i style="outline:2px solid #f5a623"></i>Current</span></div>
   </div>
   <button class="btn teal" id="submit2" style="margin-bottom:12px">Submit paper</button>
-  <button class="btn ghost pdfo so" id="exampdf" style="margin-bottom:20px">⬇ Download PDF with my answers so far</button>
+  <button class="btn ghost pdfo so" id="exampdf" style="margin-bottom:20px">⬇ Download PDF with my answers so far</button></div>
 </section>
 
 <!-- RESULT -->
@@ -560,9 +573,9 @@ function tickF(){const c=data.cur;if(!c)return;const s=Math.max(0,Math.round((c.
 function renderQ(){const c=data.cur,q=ex.qs[c.i],n=ex.qs.length;
   $('#e-sub').textContent=`Q ${c.i+1} of ${n} · ${q.sec}`;const X=QX(q);$('#progbar').style.width=((c.ans.filter(x=>x>=0).length)/n*100)+'%';
   $('#qcard').innerHTML=`<div class="qno"><span class="badge">${esc(LANG==='te'?tTop(q.t):q.t)}</span><span class="xs mut">${q.src?esc(q.src)+' · Q'+q.n:q.ex.filter(x=>x!=='SSC'&&x!=='Bank').join(' · ')}</span></div>
-    <div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(tlang(q)&&q.ttbl?q.ttbl:q.tbl):''}
-    ${X.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${LT(q,j)}</span><span class="ot">${esc(o)}</span></button>`).join('')}
-    ${c.ans[c.i]>=0?'<button class="pdfb" id="clr" style="margin-top:4px">Clear response</button>':''}`;
+    <div class="qL"><div class="qt"><b style="color:var(--gold2)">Q${c.i+1}.</b> ${qtx(q)}</div>${q.tbl?tblHTML(tlang(q)&&q.ttbl?q.ttbl:q.tbl):''}</div>
+    <div class="qR">${X.o.map((o,j)=>`<button class="opt ${c.ans[c.i]===j?'sel':''}" data-j="${j}"><span class="l">${LT(q,j)}</span><span class="ot">${esc(o)}</span></button>`).join('')}
+    ${c.ans[c.i]>=0?'<button class="pdfb" id="clr" style="margin-top:4px">Clear response</button>':''}</div>`;
   $('#qcard').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{c.ans[c.i]=+b.dataset.j;saveData();renderQ()});
   const cl=$('#clr');if(cl)cl.onclick=()=>{c.ans[c.i]=-1;saveData();renderQ()};
   $('#prev').disabled=c.i===0;$('#prev').style.opacity=c.i===0?.4:1;$('#next').textContent=c.i===n-1?'Finish ✓':'Next ›';
@@ -573,6 +586,7 @@ function renderQ(){const c=data.cur,q=ex.qs[c.i],n=ex.qs.length;
 function tblHTML(t){if(LANG==='te')t=t.map(r=>r.map(AD25.teO));return `<table class="dt">${t.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`}
 $('#prev').onclick=()=>{if(data.cur.i>0){data.cur.i--;saveData();renderQ();window.scrollTo(0,0)}};
 $('#next').onclick=()=>{const c=data.cur;if(c.i<ex.qs.length-1){c.i++;saveData();renderQ();window.scrollTo(0,0)}else askSubmit()};
+document.addEventListener('keydown',e=>{const v=$('#v-exam');if(!v||!v.classList.contains('on')||!data.cur||!ex||e.ctrlKey||e.metaKey||e.altKey||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))return;const k=e.key.toUpperCase(),i='ABCD'.indexOf(k);if(i>=0&&k.length===1){const b=$('#qcard').querySelectorAll('.opt')[i];if(b){b.click();e.preventDefault()}}else if(e.key==='ArrowRight'){$('#next').click();e.preventDefault()}else if(e.key==='ArrowLeft'){$('#prev').click();e.preventDefault()}});
 $('#mark').onclick=()=>{const c=data.cur;c.mark[c.i]=c.mark[c.i]?0:1;saveData();renderQ()};
 $('#submit2').onclick=askSubmit;
 $('#exampdf').onclick=()=>{const c=data.cur;if(!c||!ex)return;if(c.mode==='pol'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Indian Polity '+PPAPER[g].name+' Daily - '+fdate(c.date),name:'Polity-'+g+'-'+c.date},Object.assign(POPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))};if(c.mode==='geo'){const g=c.key.slice(0,2);return makePDF(c.date,false,{qs:ex.qs,title:'Geography '+GPAPER[g].name+' Daily Prelims - '+fdate(c.date),name:'Geography-'+g+'-'+c.date},Object.assign(GOPT(g),{live:{qs:ex.qs,ans:c.ans},gk:c.key}))}if(c.mode==='hist')return makePDF(c.date,false,{qs:ex.qs,title:'History & Culture Daily Prelims - '+fdate(c.date),name:'History-Prelims-'+c.date},Object.assign(HOPT(),{live:{qs:ex.qs,ans:c.ans},gk:c.key}));makePDF(c.date||today(),false,c.date?null:{qs:ex.qs,title:c.title,name:'Aptitude-'+String(c.key).replace(/[^A-Za-z0-9]+/g,'-')},{live:{qs:ex.qs,ans:c.ans},gk:c.mode==='daily'?c.key:null})};
