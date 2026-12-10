@@ -237,6 +237,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
     <div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span></div>
     <div id="h-act"></div>
   </div>
+  <div id="push-card"></div>
   <div class="card today geo so">
     <span class="badge">Today's geography papers</span>
     <h2 class="brand">Geography</h2>
@@ -391,6 +392,23 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.v
 
 /* ---------- login ---------- */
 const SB='https://rdtnikmsxyejimvudzvc.supabase.co',SBK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJkdG5pa21zeHllamltdnVkenZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MzU5NzUsImV4cCI6MjEwOTUxMTk3NX0.3vmEUx7f6XsXROfyIFcLr6zqO4jhd7dapenBy17BZXk';
+const VAPID='BG4C3V_E4XmPVlgf81RIzhyTS7pWkQUzWRlmK6lcRwzDcF-9ySf-toBEvX7gWpoRIfYqMtKWGTsycMvVOAKhgwg';
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+function u8(b){const p='='.repeat((4-b.length%4)%4),s=atob((b+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}
+async function pushSave(ask){if(!pushOK()||!user||!user.t)return false;
+  try{if(ask&&Notification.permission==='default'){const r=await Notification.requestPermission();if(r!=='granted'){renderPushCard();return false}}
+    if(Notification.permission!=='granted')return false;
+    const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)});
+    const j=sub.toJSON();const r=await rpc('apt_push_save',{p_mobile:user.m,p_token:user.t,p_endpoint:j.endpoint,p_p256dh:(j.keys||{}).p256dh||null,p_auth:(j.keys||{}).auth||null});
+    if(r&&r.ok){LS.set('ad25_push',{m:user.m,d:today()});if(ask)toast(L('Reminders are on. You will get a notification every day.','రిమైండర్లు ఆన్ అయ్యాయి. ప్రతి రోజు నోటిఫికేషన్ వస్తుంది.'))}
+    renderPushCard();return !!(r&&r.ok)}catch(e){if(ask)toast(L('Could not turn on reminders on this phone. Install the app and try again.','ఈ ఫోన్‌లో రిమైండర్లు ఆన్ కాలేదు. యాప్‌ను ఇన్‌స్టాల్ చేసి మళ్లీ ప్రయత్నించండి.'));return false}}
+function renderPushCard(){const el=$('#push-card');if(!el)return;
+  if(!pushOK()||!user){el.innerHTML='';return}
+  const st=Notification.permission,sv=LS.get('ad25_push',null);
+  if(st==='granted'){if(!sv||sv.m!==user.m||sv.d!==today())pushSave(false);el.innerHTML='';return}
+  if(st==='denied'){el.innerHTML=`<div class="card" style="padding:12px 14px"><div class="xs mut">🔕 ${L('Notifications are blocked for this app. To get daily exam reminders, allow notifications in your phone settings for this app.','ఈ యాప్‌కు నోటిఫికేషన్లు బ్లాక్ అయ్యాయి. రోజువారీ పరీక్ష రిమైండర్ల కోసం ఫోన్ సెట్టింగ్స్‌లో ఈ యాప్‌కు నోటిఫికేషన్లు అనుమతించండి.')}</div></div>`;return}
+  el.innerHTML=`<div class="card" style="padding:14px"><div style="font-weight:700;margin-bottom:4px">🔔 ${L('Daily exam reminders','రోజువారీ పరీక్ష రిమైండర్లు')}</div><div class="xs mut" style="margin-bottom:10px">${L('Get a notification at 6:30 AM when the new papers are ready, and at 7 PM if you have not written them yet.','కొత్త పేపర్లు సిద్ధమైనప్పుడు ఉదయం 6:30కి, ఇంకా రాయకపోతే రాత్రి 7కి నోటిఫికేషన్ వస్తుంది.')}</div><button class="btn" onclick="pushSave(true)">${L('Turn on reminders','రిమైండర్లు ఆన్ చేయండి')}</button></div>`}
 async function rpc(fn,args){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SBK,Authorization:'Bearer '+SBK},body:JSON.stringify(args||{})});if(!r.ok)throw new Error('net '+r.status);return r.json()}
 const ERR={mobile:'Enter a valid 10-digit mobile number.',new:'New user? Use the first-time password math@2027.',wrong:'Wrong password.',locked:'Too many wrong tries. Please wait 15 minutes.',pw:'Password must be at least 6 characters and not math@2027.',session:'Please log in again.'};
 function mergeGeo(list){(list||[]).forEach(x=>{const k=x.paper+':'+x.date;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:'Geography '+GPAPER[x.paper].name+' · '+fdate(x.date),date:x.date,kind:'geo',g:x.paper}});saveData()}
@@ -465,7 +483,7 @@ function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn pdfo" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
     :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
-  renderHistCard(t);renderGeoCard(t);renderPolCard(t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>');if(isAdm())$('#p-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్ ప్రస్తుతం ఇంగ్లీషులో ఉంది; తెలుగు త్వరలో వస్తుంది.</div>')}
+  renderHistCard(t);renderPushCard();renderGeoCard(t);renderPolCard(t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>');if(isAdm())$('#p-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్ ప్రస్తుతం ఇంగ్లీషులో ఉంది; తెలుగు త్వరలో వస్తుంది.</div>')}
   const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
   const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
   $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
