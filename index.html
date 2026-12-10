@@ -271,6 +271,10 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 </section>
 
 <!-- ARCHIVE -->
+<section class="view" id="v-notes">
+  <div class="top"><div><div class="brand" style="font-size:1.4rem" id="hn-title">HISTORY NOTES</div><div class="mut xs" id="hn-sub">Admin only</div></div><button class="btn ghost" style="width:auto;flex:none;padding:8px 14px" onclick="go('home')">← Back</button></div>
+  <div id="hn-body"></div>
+</section>
 <section class="view" id="v-archive">
   <div class="top"><div><div class="brand" style="font-size:1.4rem">ALL PAPERS</div><div class="mut xs" id="arch-sub">Missed a day? Take it now or download the PDF with explanations.</div></div></div>
   <div id="arch"></div>
@@ -379,7 +383,7 @@ async function srvSubmit(c){if(subBusy)return;subBusy=1;toast(L('Submitting…',
   catch(e){subBusy=0;toast(e.message==='expired'?L('This paper\'s day is over, so it can\'t be submitted now.','ఈ పేపర్ రోజు ముగిసింది, ఇప్పుడు సమర్పించలేరు.'):L('No internet. Connect and tap Submit again.','ఇంటర్నెట్ లేదు. కనెక్ట్ చేసి మళ్ళీ సమర్పించండి.'))}}
 
 /* ---------- navigation ---------- */
-function go(v){if(user&&!isAdm()&&['archive','practice','admin'].includes(v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
+function go(v){if(user&&!isAdm()&&['archive','practice','admin','notes'].includes(v))v='home';document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('#v-'+v).classList.add('on');
   const examish=v==='exam';document.body.classList.toggle('cbt',examish);document.body.classList.toggle('lite',!examish);$('#ebar').classList.toggle('hide',!examish);$('#nav').classList.toggle('hide',examish||v==='login'||v==='setup');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   if(v==='home')renderHome();if(v==='archive')renderArchive();if(v==='practice')renderPractice();if(v==='profile')renderProfile();if(v==='admin')renderAdmin();window.scrollTo(0,0)}
@@ -643,7 +647,7 @@ function hRng(seed){let t=seed>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.im
 function hSeeded(arr,key){const r=hRng(hHash(String(key))),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function histPaper(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];const order=HIST.ch.map(c=>c[0]),name=Object.fromEntries(HIST.ch);
   const chs=hSeeded(order,'paper'+dt).slice(0,HIST_N).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
-  return chs.map(ch=>{const pool=HIST.q.filter(x=>x.c===ch).map(x=>x.b),b=hSeeded(pool,'pick'+dt)[0],x=HIST.q.find(y=>y.b===b),ord=x.f||hSeeded([0,1,2,3],'po'+dt+b);
+  return chs.map(ch=>{const pool=HIST.q.filter(x=>x.c===ch&&!(x.d&&x.d>dt)).map(x=>x.b),b=hSeeded(pool,'pick'+dt)[0],x=HIST.q.find(y=>y.b===b),ord=x.f||hSeeded([0,1,2,3],'po'+dt+b);
     const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(0),e:x.e,t:x.t,sec:'History & Culture',ex:[name[ch]],hist:1};
     if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
     const t=typeof HIST_TE!=='undefined'&&HIST_TE[x.b];if(t){q.tq=t[0];q.to=ord.map(i=>t[1][i]);q.te=t[2];if(t[3])q.ttbl=[['జాబితా-I ('+t[3].h1+')','జాబితా-II ('+t[3].h2+')']].concat(t[3].l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+t[3].l2[k]]))}
@@ -659,9 +663,14 @@ function histPdfMenu(dt){if(!(isAdm()||!!(user&&user.pdf)))return histPDF(dt,fal
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false,1)">📄 Question paper only (no key)</button>
   <button class="btn ghost" onclick="closeSheet()">Cancel</button>`)}
+function hnOpen(i){if(typeof HNOTES==='undefined')return toast(L('Notes are still loading. Check your internet and try again.','నోట్స్ ఇంకా లోడ్ అవుతున్నాయి. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.'));const k=LANG==='te'?1:0;$('#hn-title').textContent=L('HISTORY NOTES','చరిత్ర నోట్స్');
+  if(i==null){$('#hn-sub').textContent=L(HNOTES.length+' chapters · admin only',HNOTES.length+' అధ్యాయాలు · అడ్మిన్‌కు మాత్రమే');$('#hn-body').innerHTML=HNOTES.map((n,j)=>`<div class="card" style="cursor:pointer" onclick="hnOpen(${j})"><div style="font-weight:600">${j+1}. ${esc(n.t[k])}</div><div class="xs mut">${n.p.length} ${L('points','అంశాలు')}</div></div>`).join('')}
+  else{const n=HNOTES[i];$('#hn-sub').textContent=n.t[k];$('#hn-body').innerHTML=`<div class="card"><ol style="margin:0;padding-left:20px;line-height:1.65">${n.p.map(x=>`<li style="margin-bottom:8px">${esc(x[k])}</li>`).join('')}</ol></div><div class="row" style="margin-bottom:20px">${i>0?`<button class="btn ghost" onclick="hnOpen(${i-1})">← ${L('Previous','మునుపటి')}</button>`:''}<button class="btn ghost" onclick="hnOpen()">${L('All chapters','అన్ని అధ్యాయాలు')}</button>${i<HNOTES.length-1?`<button class="btn ghost" onclick="hnOpen(${i+1})">${L('Next','తర్వాతి')} →</button>`:''}</div>`}
+  go('notes');window.scrollTo(0,0)}
 function renderHistCard(t){const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
   $('#h-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('H:${t}')">Review answers</button><button class="btn pdfo" onclick="histPdfMenu('${t}')">⬇ PDF</button></div>`
-    :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`}
+    :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`;
+  if(isAdm())$('#h-act').insertAdjacentHTML('beforeend',`<button class="btn ghost" style="margin-top:10px" onclick="hnOpen()">📖 ${L('History notes','చరిత్ర నోట్స్')}</button>`)}
 function histRow(dt){const a=data.att['H:'+dt],isT=dt===today();
   const st=a?`<span class="st ok">Score ${a.c}/${a.n||30}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
   return `<div class="day h"><div class="dbox"><b>🏛</b><span>History</span></div><div class="info"><div style="font-weight:600">History Prelims</div>${st}</div>
