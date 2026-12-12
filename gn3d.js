@@ -1,0 +1,163 @@
+/* Geography notes – 3D animations (plain canvas, no libraries). Designed by Sivananda Pujari. */
+(function(){
+const TAU=Math.PI*2,D=Math.PI/180,te=()=>typeof LANG!=='undefined'&&LANG==='te',T=(e,t)=>te()?t:e;
+const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-interior':['interior','waves'],'g-plates':['plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates']};
+const MODE0={'g-mountains':2,'g-volcano':1,'g-quake':3};
+function rot(p,yaw,pitch){let x=p[0],y=p[1],z=p[2],c=Math.cos(yaw),s=Math.sin(yaw);const x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(pitch);s=Math.sin(pitch);return [x1,y*c-z1*s,y*s+z1*c]}
+const stars=[];for(let i=0;i<160;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2]);
+function bg(g,st){g.fillStyle='#040714';g.fillRect(0,0,st.W,st.H);g.fillStyle='#fff';stars.forEach(s=>{g.globalAlpha=.25+.5*s[2]/1.4;g.fillRect(s[0]*st.W,s[1]*st.H,s[2],s[2])});g.globalAlpha=1}
+function label(g,x,y,s,col,sz,al){g.font=`600 ${sz||12}px "Noto Sans Telugu","Poppins",sans-serif`;g.textAlign=al||'left';g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.65)';g.strokeText(s,x,y);g.fillStyle=col||'#fff';g.fillText(s,x,y)}
+function wrap(g,t,w){const out=[];String(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tt=line?line+' '+wd:wd;if(line&&g.measureText(tt).width>w){out.push(line);line=wd}else line=tt});out.push(line)});return out}
+function info(g,st,lines){const sz=st.W<420?11.5:12.5;g.font=`600 ${sz}px "Noto Sans Telugu","Poppins",sans-serif`;g.textAlign='left';let y=17;lines.forEach(l=>wrap(g,l[0],st.W-62).forEach(t=>{g.lineWidth=3;g.strokeStyle='rgba(0,0,0,.75)';g.strokeText(t,10,y);g.fillStyle=l[1]||'#ffe9a8';g.fillText(t,10,y);y+=sz+3.5}))}
+function ball(g,x,y,r,col,lx,ly){const gr=g.createRadialGradient(x+lx*r*.5,y+ly*r*.5,r*.1,x,y,r);gr.addColorStop(0,'#fff');gr.addColorStop(.25,col);gr.addColorStop(1,'#0a0a12');g.fillStyle=gr;g.beginPath();g.arc(x,y,Math.max(r,.8),0,TAU);g.fill()}
+/* ---------- 1. Solar system ---------- */
+const PL=[['Mercury','బుధుడు',1.0,.9,'#b9ada0',.24],['Venus','శుక్రుడు',1.45,1.5,'#e8c27a',.62],['Earth','భూమి',2.0,1.6,'#3b82f6',1],['Mars','అంగారకుడు',2.6,1.1,'#d2603a',1.88],['Jupiter','బృహస్పతి',3.9,3.7,'#d9b38c',11.86],['Saturn','శని',5.1,3.1,'#e6cf8f',29.46],['Uranus','యురేనస్',6.2,2.3,'#8fd8e0',84],['Neptune','నెప్ట్యూన్',7.2,2.2,'#4f6bd8',165]];
+const AST=[];for(let i=0;i<220;i++)AST.push([3.05+Math.random()*.5,Math.random()*TAU,(Math.random()-.5)*.08]);
+function solar(g,st){bg(g,st);const S=Math.min(st.W,st.H*1.6)/16*st.zoom,cx=st.W/2,cy=st.H/2,cam=26;
+  const P=p=>{const r=rot(p,st.yaw,st.pitch),f=cam/(cam-r[2]);return [cx+r[0]*S*f,cy-r[1]*S*f,r[2],f]};
+  g.lineWidth=1;PL.forEach(p=>{g.strokeStyle='rgba(150,170,220,.28)';g.beginPath();for(let i=0;i<=72;i++){const a=i/72*TAU,q=P([p[2]*Math.cos(a),0,p[2]*Math.sin(a)]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()});
+  g.fillStyle='rgba(200,190,170,.6)';AST.forEach(a=>{const an=a[1]+st.t*.35,q=P([a[0]*Math.cos(an),a[2],a[0]*Math.sin(an)]);g.fillRect(q[0],q[1],1.2,1.2)});
+  const items=[{z:P([0,0,0])[2],d:()=>{const q=P([0,0,0]),r=.55*S*q[3];const gl=g.createRadialGradient(q[0],q[1],r*.2,q[0],q[1],r*2.4);gl.addColorStop(0,'rgba(255,220,120,.9)');gl.addColorStop(1,'rgba(255,160,40,0)');g.fillStyle=gl;g.beginPath();g.arc(q[0],q[1],r*2.4,0,TAU);g.fill();g.fillStyle='#ffd45c';g.beginPath();g.arc(q[0],q[1],r,0,TAU);g.fill();label(g,q[0],q[1]+r+14,T('Sun','సూర్యుడు'),'#ffd45c',12,'center')}}];
+  PL.forEach((p,i)=>{const an=st.t*TAU/(6*p[5])+i*1.3,pos=[p[2]*Math.cos(an),0,p[2]*Math.sin(an)],q=P(pos);
+    items.push({z:q[2],d:()=>{const r=p[3]*.06*S*q[3],sp=P([0,0,0]),dx=sp[0]-q[0],dy=sp[1]-q[1],dl=Math.hypot(dx,dy)||1;
+      if(p[0]==='Saturn'){g.strokeStyle='rgba(230,210,160,.8)';g.lineWidth=Math.max(1,r*.25);g.beginPath();g.ellipse(q[0],q[1],r*2.1,r*2.1*Math.abs(Math.sin(st.pitch))+r*.15,0,0,TAU);g.stroke()}
+      ball(g,q[0],q[1],r,p[4],dx/dl,dy/dl);if(st.lab)label(g,q[0]+r+4,q[1]-r-2,`${i+1}. ${te()?p[1]:p[0]}`,i===2?'#9fd0ff':'#fff',11.5)}})});
+  items.sort((a,b)=>a.z-b.z).forEach(it=>it.d());
+  info(g,st,[[T('Order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune','సూర్యుని నుండి క్రమం: బుధ, శుక్ర, భూమి, అంగారక, బృహస్పతి, శని, యురేనస్, నెప్ట్యూన్')],[T('Asteroid belt between Mars and Jupiter. Sizes and distances not to scale.','అంగారక–బృహస్పతి మధ్య గ్రహశకలాల పట్టీ. పరిమాణాలు, దూరాలు స్కేలు ప్రకారం కాదు.'),'#b9c4dd']])}
+/* ---------- helpers for spheres with day/night ---------- */
+function dayNight(g,x,y,R,d){/* d = sun direction in camera space (unit) */const phi=Math.atan2(-d[1],d[0]);g.save();g.translate(x,y);g.rotate(phi);g.fillStyle='rgba(0,0,20,.72)';g.beginPath();g.arc(0,0,R,0,TAU);g.fill();
+  g.fillStyle='rgba(255,250,220,.0)';g.globalCompositeOperation='destination-out';g.beginPath();g.arc(0,0,R+.5,-Math.PI/2,Math.PI/2);const e=Math.abs(d[2])*R;if(d[2]>=0)g.ellipse(0,0,Math.max(e,.01),R+.5,0,Math.PI/2,3*Math.PI/2,false);else g.ellipse(0,0,Math.max(e,.01),R+.5,0,Math.PI/2,-Math.PI/2,true);g.fillStyle='#000';g.fill();g.restore();g.globalCompositeOperation='source-over'}
+/* ---------- 2. Seasons ---------- */
+function seasons(g,st){bg(g,st);const S=Math.min(st.W,st.H*1.5)/9.5*st.zoom,cx=st.W/2,cy=st.H/2+8,cam=20,R=3.4,tilt=23.5*D;
+  const P=p=>{const r=rot(p,st.yaw,st.pitch),f=cam/(cam-r[2]);return [cx+r[0]*S*f,cy-r[1]*S*f,r[2],f]};
+  g.strokeStyle='rgba(150,170,220,.4)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<=96;i++){const a=i/96*TAU,q=P([R*Math.cos(a),0,R*.92*Math.sin(a)]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
+  const M=[[0,T('22 Dec – Winter solstice (north)','డిసెంబర్ 22 – శీతాకాల ఆయనాంతం')],[Math.PI/2,T('21 Mar – Equinox','మార్చి 21 – విషవత్తు')],[Math.PI,T('21 Jun – Summer solstice (north)','జూన్ 21 – వేసవి ఆయనాంతం')],[3*Math.PI/2,T('23 Sep – Equinox','సెప్టెంబర్ 23 – విషవత్తు')]];
+  const a=(st.t*TAU/14)%TAU,ep=[R*Math.cos(a),0,R*.92*Math.sin(a)],eq=P(ep),sq=P([0,0,0]);
+  const items=[{z:sq[2],d:()=>{const r=.6*S*sq[3];const gl=g.createRadialGradient(sq[0],sq[1],r*.2,sq[0],sq[1],r*2.2);gl.addColorStop(0,'rgba(255,220,120,.9)');gl.addColorStop(1,'rgba(255,160,40,0)');g.fillStyle=gl;g.beginPath();g.arc(sq[0],sq[1],r*2.2,0,TAU);g.fill();g.fillStyle='#ffd45c';g.beginPath();g.arc(sq[0],sq[1],r,0,TAU);g.fill()}}];
+  M.forEach(m=>{const q=P([R*Math.cos(m[0]),0,R*.92*Math.sin(m[0])]);items.push({z:q[2]-.01,d:()=>{g.fillStyle='rgba(255,233,168,.9)';g.beginPath();g.arc(q[0],q[1],3,0,TAU);g.fill();label(g,q[0],q[1]+(q[1]>cy?18:-10),m[1],'#ffe9a8',11,'center')}})});
+  items.push({z:eq[2],d:()=>{const Re=.62*S*eq[3],ax=[Math.sin(tilt),Math.cos(tilt),0],sun=[-ep[0],-ep[1],-ep[2]],sl=Math.hypot(...sun),sd=rot(sun.map(v=>v/sl),st.yaw,st.pitch);
+    const gr=g.createRadialGradient(eq[0]-Re*.3,eq[1]-Re*.3,Re*.1,eq[0],eq[1],Re);gr.addColorStop(0,'#7fb6ff');gr.addColorStop(1,'#1b4fa0');g.fillStyle=gr;g.beginPath();g.arc(eq[0],eq[1],Re,0,TAU);g.fill();
+    /* latitude circles on tilted Earth */const circ=(lat,col,dash)=>{const b1=[Math.cos(tilt),-Math.sin(tilt),0],b2=[0,0,1];g.strokeStyle=col;g.lineWidth=1.4;g.setLineDash(dash||[]);g.beginPath();let pen=false;
+      for(let i=0;i<=72;i++){const t=i/72*TAU,v=[0,1,2].map(k=>Math.cos(lat)*(Math.cos(t)*b1[k]+Math.sin(t)*b2[k])+Math.sin(lat)*ax[k]),r=rot(v,st.yaw,st.pitch);if(r[2]<0){pen=false;continue}const X=eq[0]+r[0]*Re,Y=eq[1]-r[1]*Re;pen?g.lineTo(X,Y):g.moveTo(X,Y);pen=true}g.stroke();g.setLineDash([])};
+    circ(0,'#ff5252');circ(23.5*D,'#ffb74d',[4,3]);circ(-23.5*D,'#ffb74d',[4,3]);circ(66.5*D,'#81d4fa',[3,3]);circ(-66.5*D,'#81d4fa',[3,3]);
+    dayNight(g,eq[0],eq[1],Re,sd);
+    const an=rot(ax,st.yaw,st.pitch);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.moveTo(eq[0]-an[0]*Re*1.45,eq[1]+an[1]*Re*1.45);g.lineTo(eq[0]+an[0]*Re*1.45,eq[1]-an[1]*Re*1.45);g.stroke();label(g,eq[0]+an[0]*Re*1.5,eq[1]-an[1]*Re*1.5-2,'N','#fff',11,'center')}});
+  items.sort((x,y)=>x.z-y.z).forEach(it=>it.d());
+  const north=Math.cos(a)<-.3?T('Northern hemisphere tilted TOWARDS the Sun → summer in India','ఉత్తరార్ధగోళం సూర్యుని వైపు వంగింది → భారత్‌లో వేసవి'):Math.cos(a)>.3?T('Northern hemisphere tilted AWAY from the Sun → winter in India','ఉత్తరార్ధగోళం సూర్యునికి దూరంగా వంగింది → భారత్‌లో శీతాకాలం'):T('Sun overhead near the Equator → equal day and night','సూర్యుడు భూమధ్యరేఖపై → పగలు-రాత్రి సమానం');
+  info(g,st,[[T('Axis always tilted 23½° and pointing the same way (to the Pole Star)','అక్షం ఎల్లప్పుడూ 23½° వంగి, ఒకే దిశలో (ధ్రువనక్షత్రం వైపు)')],[north,'#9fe0a8'],[T('Red = Equator, orange = Tropics, blue = Polar circles','ఎరుపు = భూమధ్యరేఖ, నారింజ = కర్కట/మకర రేఖలు, నీలం = ధ్రువ వలయాలు'),'#b9c4dd']])}
+/* ---------- 3. Eclipses ---------- */
+function eclipse(g,st){bg(g,st);const W=st.W,H=st.H,s=Math.min(W/11,H/6)*st.zoom,cy=H/2+10,sx=W*.12,ex=W*.66,cam=14;
+  const m=(st.t*TAU/10)%TAU,mr=2.0,P=p=>{const r=rot(p,0,st.pitch*.8),f=cam/(cam-r[2]);return [ex+r[0]*s*f,cy-r[1]*s*f,r[2],f]};
+  const gl=g.createRadialGradient(sx,cy,10,sx,cy,s*2.6);gl.addColorStop(0,'rgba(255,215,110,1)');gl.addColorStop(.45,'rgba(255,190,60,.9)');gl.addColorStop(1,'rgba(255,150,30,0)');g.fillStyle=gl;g.beginPath();g.arc(sx,cy,s*2.6,0,TAU);g.fill();label(g,sx,cy+s*1.6,T('Sun','సూర్యుడు'),'#ffd45c',13,'center');
+  const Re=s*.55;/* Earth umbra */g.fillStyle='rgba(0,0,0,.55)';g.beginPath();g.moveTo(ex,cy-Re);g.lineTo(ex+s*4.2,cy);g.lineTo(ex,cy+Re);g.fill();
+  g.strokeStyle='rgba(160,180,230,.35)';g.lineWidth=1;g.beginPath();for(let i=0;i<=72;i++){const q=P([mr*Math.cos(i/72*TAU),0,mr*Math.sin(i/72*TAU)]);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke();
+  const mq=P([mr*Math.cos(m),0,mr*Math.sin(m)]),Rm=s*.2*mq[3],ang=((m%TAU)+TAU)%TAU,solar=Math.abs(ang-Math.PI)<.16,lunar=ang<.16||ang>TAU-.16;
+  const drawEarth=()=>{const gr=g.createRadialGradient(ex-Re*.5,cy-Re*.3,Re*.1,ex,cy,Re);gr.addColorStop(0,'#9cc8ff');gr.addColorStop(1,'#123a7a');g.fillStyle=gr;g.beginPath();g.arc(ex,cy,Re,0,TAU);g.fill();g.fillStyle='rgba(0,0,25,.65)';g.beginPath();g.arc(ex,cy,Re,-Math.PI/2,Math.PI/2);g.fill();label(g,ex,cy+Re+16,T('Earth','భూమి'),'#9fd0ff',12,'center');if(solar){g.fillStyle='rgba(0,0,0,.85)';g.beginPath();g.arc(ex-Re*.85,cy,Re*.18,0,TAU);g.fill()}};
+  const drawMoon=()=>{if(solar){g.fillStyle='rgba(0,0,0,.45)';g.beginPath();g.moveTo(mq[0],mq[1]-Rm);g.lineTo(ex-Re*.85,mq[1]);g.lineTo(mq[0],mq[1]+Rm);g.fill()}g.fillStyle=lunar?'#c0392b':'#d8d8d8';g.beginPath();g.arc(mq[0],mq[1],Rm,0,TAU);g.fill();if(!lunar){g.fillStyle='rgba(0,0,20,.7)';g.beginPath();g.arc(mq[0],mq[1],Rm,-Math.PI/2,Math.PI/2);g.fill()}label(g,mq[0],mq[1]-Rm-6,T('Moon','చంద్రుడు'),'#eee',11,'center')};
+  if(mq[2]<0){drawMoon();drawEarth()}else{drawEarth();drawMoon()}
+  const st1=solar?[T('SOLAR ECLIPSE – Moon between Sun and Earth (New moon / Amavasya)','సూర్యగ్రహణం – సూర్య, భూమిల మధ్య చంద్రుడు (అమావాస్య)'),'#ffd45c']:lunar?[T('LUNAR ECLIPSE – Earth between Sun and Moon (Full moon / Pournami) – Blood moon','చంద్రగ్రహణం – సూర్య, చంద్రుల మధ్య భూమి (పౌర్ణమి) – బ్లడ్ మూన్'),'#ff8a80']:[ang>Math.PI*.5&&ang<Math.PI*1.5?T('Moon moving towards New moon','అమావాస్య వైపు చంద్రుడు'):T('Moon moving towards Full moon','పౌర్ణమి వైపు చంద్రుడు'),'#ffe9a8'];
+  info(g,st,[st1,[T('Sun, Moon and Earth in one line = Syzygy. Moon\'s orbit is tilted ~5°, so eclipses do not happen every month.','సూర్య, చంద్ర, భూమి ఒకే రేఖలో = సిజిజీ. చంద్ర కక్ష్య ~5° వంగి ఉండటంతో ప్రతి నెలా గ్రహణం రాదు.'),'#b9c4dd']])}
+/* ---------- 4. Globe ---------- */
+let LAND=null;function land(){if(LAND||!window.GNW)return LAND;LAND=GNW.land.map(r=>r.split(' ').map(p=>{const[x,y]=p.split(',').map(Number);return [84-y*360/380,x*360/380-180]}));return LAND}
+function sph(lat,lon){lat*=D;lon*=D;return [Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)]}
+function globeBase(g,st,R,cx,cy,yaw){const gr=g.createRadialGradient(cx-R*.35,cy-R*.35,R*.1,cx,cy,R);gr.addColorStop(0,'#3d8fe0');gr.addColorStop(1,'#0b2d63');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+  const L=land();if(L){g.fillStyle='#d9c79b';g.strokeStyle='#8a7550';g.lineWidth=.6;L.forEach(ring=>{let vis=0;const pts=ring.map(([la,lo])=>{const r=rot(sph(la,lo),yaw,st.pitch);if(r[2]>0)vis++;let x=r[0],y=r[1];if(r[2]<=0){const n=Math.hypot(x,y)||1;x/=n;y/=n}return [cx+x*R,cy-y*R]});if(!vis)return;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();g.stroke()})}}
+function gline(g,st,R,cx,cy,yaw,f,col,w,dash,lab){g.strokeStyle=col;g.lineWidth=w;g.setLineDash(dash||[]);g.beginPath();let pen=false,lp=null;for(let i=0;i<=180;i++){const p=f(i/180),r=rot(sph(p[0],p[1]),yaw,st.pitch);if(r[2]<0){pen=false;continue}const X=cx+r[0]*R,Y=cy-r[1]*R;pen?g.lineTo(X,Y):g.moveTo(X,Y);pen=true;if(r[2]>.55&&!lp)lp=[X,Y]}g.stroke();g.setLineDash([]);if(lab&&lp)label(g,lp[0]+4,lp[1]-4,lab,col,11)}
+function globe(g,st){bg(g,st);const R=Math.min(st.W,st.H)*.42*st.zoom,cx=st.W/2,cy=st.H/2,yaw=st.yaw+st.t*.25;globeBase(g,st,R,cx,cy,yaw);
+  for(let la=-60;la<=60;la+=30)if(la)gline(g,st,R,cx,cy,yaw,u=>[la,-180+360*u],'rgba(255,255,255,.25)',.7);
+  for(let lo=-180;lo<180;lo+=30)gline(g,st,R,cx,cy,yaw,u=>[-90+180*u,lo],'rgba(255,255,255,.25)',.7);
+  gline(g,st,R,cx,cy,yaw,u=>[0,-180+360*u],'#ff5252',2.2,0,T('Equator 0°','భూమధ్యరేఖ 0°'));
+  gline(g,st,R,cx,cy,yaw,u=>[23.5,-180+360*u],'#ffb74d',1.6,[5,4],T('Tropic of Cancer 23½°N','కర్కటరేఖ 23½°ఉ'));
+  gline(g,st,R,cx,cy,yaw,u=>[-23.5,-180+360*u],'#ffb74d',1.6,[5,4],T('Tropic of Capricorn 23½°S','మకరరేఖ 23½°ద'));
+  gline(g,st,R,cx,cy,yaw,u=>[66.5,-180+360*u],'#81d4fa',1.4,[4,4],T('Arctic Circle','ఆర్కిటిక్ వలయం'));
+  gline(g,st,R,cx,cy,yaw,u=>[-66.5,-180+360*u],'#81d4fa',1.4,[4,4],T('Antarctic Circle','అంటార్కిటిక్ వలయం'));
+  gline(g,st,R,cx,cy,yaw,u=>[-90+180*u,0],'#69f0ae',2,0,T('Greenwich 0°','గ్రీనిచ్ 0°'));
+  gline(g,st,R,cx,cy,yaw,u=>[-90+180*u,82.5],'#ce93d8',2,0,T('IST 82½°E','IST 82½°తూ'));
+  gline(g,st,R,cx,cy,yaw,u=>[-90+180*u,180],'#eeeeee',1.6,[6,4],T('Date line 180°','దినరేఖ 180°'));
+  info(g,st,[[T('Drag to turn the globe. 1° longitude = 4 minutes; 15° = 1 hour.','గ్లోబ్ తిప్పడానికి లాగండి. 1° రేఖాంశం = 4 నిమిషాలు; 15° = 1 గంట.')]])}
+/* ---------- 5. India's journey ---------- */
+let INDIA=null;function india(){if(INDIA||!window.HNG)return INDIA;INDIA=[];HNG.in.forEach(a=>a.slice(1).forEach(r=>INDIA.push(r.split(' ').map(p=>{const[x,y]=p.split(',').map(Number);return [38-y/10,60+x/10]}))));return INDIA}
+function indiaTrip(g,st){bg(g,st);const R=Math.min(st.W,st.H)*.43*st.zoom,cx=st.W/2,cy=st.H/2,yaw=st.yaw-80*D,u=Math.min(1,(st.t%16)/13),k=1-u;globeBase(g,st,R,cx,cy,yaw);
+  const I=india();if(I){const fill=(dl,dlo,c,s)=>{g.fillStyle=c;g.strokeStyle=s;g.lineWidth=.6;I.forEach(ring=>{let vis=0;const pts=ring.map(([la,lo])=>{const r=rot(sph(la+dl,lo+dlo),yaw,st.pitch);if(r[2]>0)vis++;let x=r[0],y=r[1];if(r[2]<=0){const n=Math.hypot(x,y)||1;x/=n;y/=n}return [cx+x*R,cy-y*R]});if(!vis)return;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fill();if(s)g.stroke()})};
+    fill(0,0,'#1d4f95',null);const e=Math.pow(k,1.2);fill(-52*e,-12*e,'#ff9f43','#b35400');
+    if(u>.62&&u<.99){g.fillStyle='rgba(255,60,40,.85)';const r=rot(sph(19-52*e,76-12*e),yaw,st.pitch);if(r[2]>0){g.beginPath();g.arc(cx+r[0]*R,cy-r[1]*R,6,0,TAU);g.fill()}}}
+  const ma=Math.round(135*k),msg=ma>90?T('India breaks away from Gondwana (Y-shaped rift) and moves north','ఇండియా గోండ్వానా నుండి విడిపోయి ఉత్తరానికి కదులుతోంది'):ma>55?T('Crosses the Réunion hotspot → lava floods → Deccan Traps / black soil','రీయూనియన్ హాట్‌స్పాట్ మీదుగా → లావా → దక్కన్ ట్రాప్స్ / నల్లరేగడి నేల'):ma>3?T('Hits Asia, closes the Tethys Sea → Himalayas and Tibet rise','ఆసియాను ఢీకొని టెథిస్ మూసుకుపోయింది → హిమాలయాలు, టిబెట్'):T('Today – India still moves north ~5 cm a year','నేడు – ఇండియా ఇంకా ఏటా ~5 సెం.మీ ఉత్తరానికి కదులుతోంది');
+  info(g,st,[[T(`≈ ${ma} million years ago`,`≈ ${ma} మిలియన్ సంవత్సరాల క్రితం`),'#ffd45c'],[msg,'#ffe9a8'],[T('Orange = Indian plate; positions are a simplified sketch','నారింజ = ఇండియా పలక; స్థానాలు సరళీకృత రేఖాచిత్రం'),'#b9c4dd']])}
+/* ---------- 6. Earth's interior (3D cutaway) ---------- */
+const LAY=[[1,.965,'#8d6e63','Crust (5–70 km)','పటలం (5–70 కి.మీ)'],[.965,.89,'#e67e22','Upper mantle (to ~700 km)','ఎగువ ప్రావారం (~700 కి.మీ)'],[.89,.545,'#d35400','Lower mantle (to 2,900 km)','దిగువ ప్రావారం (2,900 కి.మీ)'],[.545,.19,'#f1c40f','Outer core – liquid (to 5,150 km)','బాహ్య కేంద్రం – ద్రవం (5,150 కి.మీ)'],[.19,0,'#fff3b0','Inner core – solid (6,371 km)','అంతర్ కేంద్రం – ఘనం (6,371 కి.మీ)']];
+function interior(g,st){bg(g,st);const R=Math.min(st.W,st.H)*.4*st.zoom,cx=st.W*.42,cy=st.H/2+6,yaw=.75+Math.sin(st.t*.4)*.35+st.yaw,pitch=Math.max(.15,Math.min(.7,st.pitch));
+  const gr=g.createRadialGradient(cx-R*.3,cy-R*.3,R*.1,cx,cy,R);gr.addColorStop(0,'#6fb3ff');gr.addColorStop(.7,'#2d6cc0');gr.addColorStop(1,'#123a7a');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+  const P=v=>{const r=rot(v,yaw,pitch);return [cx+r[0]*R,cy-r[1]*R,r[2]]};
+  const faces=[a=>[0,Math.sin(a),Math.cos(a)],a=>[Math.cos(a),Math.sin(a),0],a=>[Math.cos(a),0,Math.sin(a)]].map(f=>({f,z:P(f(Math.PI/4).map(v=>v*.5))[2]})).sort((a,b)=>a.z-b.z);
+  faces.forEach(F=>LAY.forEach(l=>{g.fillStyle=l[2];g.beginPath();const o=P([0,0,0]);g.moveTo(o[0],o[1]);for(let i=0;i<=24;i++){const v=F.f(i/24*Math.PI/2).map(x=>x*l[0]),q=P(v);g.lineTo(q[0],q[1])}g.closePath();g.fill();g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=.6;g.stroke()}));
+  const lx=cx+R*1.08;LAY.forEach((l,i)=>{const q=P(faces[2].f(Math.PI/4).map(v=>v*(l[0]+l[1])/2)),y=cy-R*.75+i*R*.38;g.strokeStyle='rgba(255,255,255,.6)';g.lineWidth=1;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(lx-4,y-4);g.stroke();g.fillStyle=l[2];g.fillRect(lx-2,y-12,9,9);label(g,lx+10,y-3,te()?l[4]:l[3],'#fff',11.5)});
+  info(g,st,[[T('Discontinuities: Conrad – Moho – Repetti – Gutenberg – Lehmann','విచ్ఛిన్నతలు: కాన్రాడ్ – మోహో – రెపెట్టి – గుటెన్‌బర్గ్ – లెహ్మాన్')],[T('Crust thickness is enlarged so it can be seen','పటలం కనిపించేందుకు మందం పెంచి చూపాం'),'#b9c4dd']])}
+/* ---------- 7. Seismic waves and shadow zone ---------- */
+function waves(g,st){bg(g,st);const R=Math.min(st.W*.9,st.H*1.6)*.36*st.zoom,cx=st.W/2,cy=st.H/2+12,rc=R*.545,ric=R*.19,L=(st.t%7)/5;
+  g.fillStyle='#8d6e63';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();g.fillStyle='#d35400';g.beginPath();g.arc(cx,cy,R*.97,0,TAU);g.fill();g.fillStyle='#f1c40f';g.beginPath();g.arc(cx,cy,rc,0,TAU);g.fill();g.fillStyle='#fff3b0';g.beginPath();g.arc(cx,cy,ric,0,TAU);g.fill();
+  const arc=(a0,a1,col)=>{g.strokeStyle=col;g.lineWidth=7;g.beginPath();g.arc(cx,cy,R+5,a0,a1);g.stroke()};const up=-Math.PI/2;
+  arc(up+105*D,up+145*D,'rgba(255,82,82,.9)');arc(up-145*D,up-105*D,'rgba(255,82,82,.9)');arc(up+145*D,up+215*D,'rgba(105,240,174,.9)');
+  const fx=cx,fy=cy-R*.97;for(let i=-75;i<=75;i+=10){const th=(90+i)*D,dx=Math.cos(th),dy=Math.sin(th);
+    /* chord from focus; closest approach to centre */const tc=((cx-fx)*dx+(cy-fy)*dy),px=fx+dx*tc,py=fy+dy*tc,dmin=Math.hypot(px-cx,py-cy),len=2*tc,show=L*len*1.15;
+    const seg=(col,stop)=>{g.strokeStyle=col;g.lineWidth=1.5;g.beginPath();g.moveTo(fx,fy);const e=Math.min(show,stop);g.lineTo(fx+dx*e,fy+dy*e);g.stroke()};
+    if(dmin>rc){seg('rgba(129,212,250,.95)',len);seg('rgba(255,171,64,.85)',len)}else{const hit=tc-Math.sqrt(rc*rc-dmin*dmin);seg('rgba(255,171,64,.9)',hit);seg('rgba(129,212,250,.95)',hit);
+      if(show>hit){const bx=fx+dx*hit,by=fy+dy*hit,ang=Math.atan2(dy,dx)+(i<0?-1:1)*-0.35,ex=cx+(cx-bx)*.15*0,e2=Math.min(show-hit,R*1.6);g.strokeStyle='rgba(129,212,250,.95)';g.beginPath();g.moveTo(bx,by);const qx=bx+Math.cos(ang)*e2,qy=by+Math.sin(ang)*e2,dd=Math.hypot(qx-cx,qy-cy);const s2=dd>R?R/dd:1;g.lineTo(cx+(qx-cx)*s2,cy+(qy-cy)*s2);g.stroke()}}}
+  g.fillStyle='#ff1744';g.beginPath();g.arc(fx,fy,5,0,TAU);g.fill();label(g,fx,fy-9,T('Focus','నాభి'),'#fff',11,'center');
+  label(g,cx+R*.75,cy-R*.15,T('P shadow zone 105°–145°','P ఛాయా మండలం 105°–145°'),'#ff8a80',11);label(g,cx,cy+R+22,T('No S-waves beyond 105° (outer core is liquid)','105° దాటి S-తరంగాలు లేవు (బాహ్య కేంద్రం ద్రవం)'),'#69f0ae',11,'center');
+  info(g,st,[[T('Blue = P-waves (pass through liquid), Orange = S-waves (stop at the liquid outer core)','నీలం = P-తరంగాలు (ద్రవంలో కూడా), నారింజ = S-తరంగాలు (ద్రవ బాహ్య కేంద్రం వద్ద ఆగుతాయి)')]])}
+/* ---------- 8. Plate boundaries as 3D blocks ---------- */
+function plates(g,st){g.fillStyle='#bfe0ff';g.fillRect(0,0,st.W,st.H);const s=Math.min(st.W/8.6,st.H/6.4)*st.zoom,c=Math.cos(30*D),sn=Math.sin(30*D),ox=st.W/2,oy=st.H*.36;
+  const I=(x,y,z)=>[ox+(x-z)*c*s,oy+(x+z)*sn*s-y*s];const poly=(pts,col,str)=>{g.fillStyle=col;g.beginPath();pts.forEach((p,i)=>{const q=I(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fill();g.strokeStyle=str||'rgba(0,0,0,.35)';g.lineWidth=1;g.stroke()};
+  const shade=(h,f)=>{const n=parseInt(h.slice(1),16);let r=(n>>16)*f,gg=(n>>8&255)*f,b=(n&255)*f;return `rgb(${r|0},${gg|0},${b|0})`};
+  const box=(x0,x1,y0,y1,z0,z1,col)=>{poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],col);poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],shade(col,.72));poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],shade(col,.86))};
+  const arrow=(x,y,z,dir,col)=>{const a=I(x,y,z),b=I(x+dir*.7,y,z);g.strokeStyle=col||'#c62828';g.lineWidth=3;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();const an=Math.atan2(b[1]-a[1],b[0]-a[0]);g.fillStyle=col||'#c62828';g.beginPath();g.moveTo(b[0],b[1]);g.lineTo(b[0]-9*Math.cos(an-.5),b[1]-9*Math.sin(an-.5));g.lineTo(b[0]-9*Math.cos(an+.5),b[1]-9*Math.sin(an+.5));g.fill()};
+  const ph=(st.t%6)/6,m=st.mode,Z0=-1.2,Z1=1.2,Lb=3.2;box(-Lb,Lb,-1.6,-.9,Z0,Z1,'#c0392b');
+  let title,lines;
+  if(m===0){const gap=.08+.42*ph;box(-Lb,-gap,-.9,0,Z0,Z1,'#2c5f9e');box(gap,Lb,-.9,0,Z0,Z1,'#2c5f9e');poly([[-gap,-.9,Z0],[gap,-.9,Z0],[gap*.4,.05,Z0],[-gap*.4,.05,Z0]],'#ff5722','#bf360c');poly([[-gap,-.9,Z1],[gap,-.9,Z1],[gap*.4,.05,Z1],[-gap*.4,.05,Z1]],'#ff7043','#bf360c');poly([[-gap*.4,.05,Z0],[gap*.4,.05,Z0],[gap*.4,.05,Z1],[-gap*.4,.05,Z1]],'#ffab40','#bf360c');
+    for(let x=-Lb+.3;x<-gap;x+=.5)poly([[x,0,Z0],[x+.04,0,Z0],[x+.04,0,Z1],[x,0,Z1]],'rgba(255,255,255,.25)','rgba(0,0,0,0)');arrow(-1.6,.15,0,-1);arrow(1.6,.15,0,1);
+    title=T('Divergent (constructive) – plates move apart','అపసరణ (నిర్మాణాత్మక) – పలకలు దూరంగా');lines=T('Magma rises → new crust → mid-ocean ridge / rift valley (Mid-Atlantic Ridge, East African Rift)','మాగ్మా పైకి → కొత్త పటలం → మధ్య సముద్ర రిడ్జ్ / పగులు లోయ (మధ్య అట్లాంటిక్, తూర్పు ఆఫ్రికా)')}
+  else if(m===1){const off=ph*.5;box(.2,Lb,-.9,.55,Z0,Z1,'#8d6e63');poly([[.2,-.9-0,Z1],[.2-.0,-.5,Z1],[2.0,-1.55,Z1],[2.0,-1.9,Z1]],'#244f86');box(-Lb,.2,-.75,-.15,Z0,Z1,'#2c5f9e');poly([[.2,-.15,Z1],[.2,-.75,Z1],[2.0,-1.9,Z1],[2.0,-1.3,Z1]],'#1e4677');
+    for(let x=-Lb+off;x<.2;x+=.5)poly([[x,-.15,Z0],[x+.05,-.15,Z0],[x+.05,-.15,Z1],[x,-.15,Z1]],'rgba(255,255,255,.35)','rgba(0,0,0,0)');
+    const v=[[1.0,.55,0]];poly([[.7,.55,-.3],[1.3,.55,-.3],[1.0,1.3,0]],'#6d4c41');poly([[1.3,.55,-.3],[1.3,.55,.3],[1.0,1.3,0]],'#5d4037');poly([[.7,.55,.3],[1.3,.55,.3],[1.0,1.3,0]],'#795548');
+    for(let k=0;k<3;k++){const q=I(1.0,1.35+((ph+k/3)%1)*.9,0);g.fillStyle=`rgba(90,90,90,${.7-((ph+k/3)%1)*.6})`;g.beginPath();g.arc(q[0]+k*4,q[1],6+((ph+k/3)%1)*10,0,TAU);g.fill()}
+    const tq=I(.2,-.15,Z1);label(g,tq[0]-8,tq[1]+16,T('Trench','అగాధం'),'#0d2b55',12,'end');arrow(-1.8,0,0,1);
+    title=T('Convergent: ocean plate under continent (subduction)','అభిసరణ: ఖండం కిందికి సముద్ర పలక (సబ్‌డక్షన్)');lines=T('Deep trench + volcanoes + fold mountains (Andes, Peru–Chile trench). Ocean–ocean → island arcs (Japan).','లోతైన అగాధం + అగ్నిపర్వతాలు + ముడత పర్వతాలు (ఆండీస్). సముద్ర–సముద్ర → దీవుల చాపాలు (జపాన్).')}
+  else if(m===2){const h=.15+1.2*ph,gap=.5*(1-ph);box(-Lb,-.6-gap*.3,-.9,.3,Z0,Z1,'#8d6e63');box(.6+gap*.3,Lb,-.9,.3,Z0,Z1,'#a1887f');
+    poly([[-.6-gap*.3,.3,Z0],[.6+gap*.3,.3,Z0],[0,.3+h,Z0+.2]],'#6d4c41');poly([[-.6-gap*.3,.3,Z0],[0,.3+h,Z0+.2],[0,.3+h,Z1-.2],[-.6-gap*.3,.3,Z1]],'#8d6e63');poly([[.6+gap*.3,.3,Z0],[0,.3+h,Z0+.2],[0,.3+h,Z1-.2],[.6+gap*.3,.3,Z1]],'#5d4037');poly([[0,.3+h,Z1-.2],[-.12,.3+h*.82,Z1-.2],[.12,.3+h*.82,Z1-.2]],'#fff','#fff');
+    arrow(-2.4,.4,0,1);arrow(2.4,.4,0,-1);title=T('Convergent: continent hits continent','అభిసరణ: ఖండం–ఖండం ఢీ');lines=T('Too light to sink → rocks fold up → young fold mountains (Himalayas, Alps). Tethys Sea closed.','మునగలేవు → శిలలు ముడతలు → నవీన ముడత పర్వతాలు (హిమాలయాలు, ఆల్ప్స్). టెథిస్ మూసుకుపోయింది.')}
+  else{const sh=(ph-.5)*.8;box(-Lb+sh,Lb+sh,-.9,0,0,Z1,'#43a047');box(-Lb-sh,Lb-sh,-.9,0,Z0,0,'#66bb6a');
+    for(let x=-3;x<=3;x+=1){poly([[x+sh,0,.02],[x+sh+.06,0,.02],[x+sh+.06,0,Z1],[x+sh,0,Z1]],'rgba(255,255,255,.4)','rgba(0,0,0,0)');poly([[x-sh,0,Z0],[x-sh+.06,0,Z0],[x-sh+.06,0,-.02],[x-sh,0,-.02]],'rgba(255,255,255,.4)','rgba(0,0,0,0)')}
+    if(Math.abs(Math.sin(st.t*5))>.85){const q=I(0,0,0);g.fillStyle='#ffeb3b';g.beginPath();for(let k=0;k<10;k++){const a=k/10*TAU,r=k%2?6:14;g.lineTo(q[0]+Math.cos(a)*r,q[1]+Math.sin(a)*r)}g.fill()}
+    arrow(-.5,.15,.6,1,'#1b5e20');arrow(.5,.15,-.6,-1,'#1b5e20');title=T('Transform (conservative) – plates slide past','సమాంతర (సంరక్షక) – పలకలు పక్కపక్కనే జారతాయి');lines=T('No crust made or destroyed; faults and earthquakes (San Andreas Fault, USA)','పటలం ఏర్పడదు, నశించదు; భ్రంశాలు, భూకంపాలు (శాన్ ఆండ్రియాస్, USA)')}
+  g.font='600 12px "Noto Sans Telugu","Poppins",sans-serif';const L1=wrap(g,title,st.W-20);g.font='600 11px "Noto Sans Telugu","Poppins",sans-serif';const L2=wrap(g,lines,st.W-20),bh=L1.length*15+L2.length*14+10;
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,st.H-bh,st.W,bh);let yy=st.H-bh+15;L1.forEach(t=>{label(g,10,yy,t,'#ffe082',12);yy+=15});L2.forEach(t=>{label(g,10,yy,t,'#fff',11);yy+=14})}
+/* ---------- registry, cards, controls ---------- */
+const A={solar:{f:solar,t:['3D Solar System','3D సౌర వ్యవస్థ'],h:320,o:{pitch:.42,lab:1}},seasons:{f:seasons,t:['Seasons – tilted axis, equinoxes and solstices','ఋతువులు – వంగిన అక్షం, విషవత్తులు, ఆయనాంతాలు'],h:330,o:{pitch:.4}},eclipse:{f:eclipse,t:['Eclipses – solar and lunar','గ్రహణాలు – సూర్య, చంద్ర'],h:260,o:{pitch:.35}},
+  globe:{f:globe,t:['3D Globe – latitudes and longitudes','3D గ్లోబ్ – అక్షాంశాలు, రేఖాంశాలు'],h:330,o:{pitch:.35,yaw:-80*D}},india:{f:indiaTrip,t:["India's journey – from Gondwana to Asia","ఇండియా ప్రయాణం – గోండ్వానా నుండి ఆసియాకు"],h:330,o:{pitch:.2,needIndia:1}},
+  interior:{f:interior,t:["Earth's interior – 3D cutaway","భూ అంతర్భాగం – 3D కట్‌అవే"],h:310,o:{pitch:.38}},waves:{f:waves,t:['Seismic waves and shadow zone','భూకంప తరంగాలు, ఛాయా మండలం'],h:320,o:{}},
+  plates:{f:plates,t:['Plate boundaries in 3D','పలకల సరిహద్దులు – 3D'],h:300,o:{},modes:[['Divergent','అపసరణ'],['Ocean–Continent','సముద్ర–ఖండం'],['Continent–Continent','ఖండం–ఖండం'],['Transform','సమాంతర']]}};
+const bst='padding:7px 12px;border-radius:18px;border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);color:inherit;font-size:13px;font-weight:600';
+function card(a,mode){const X=A[a];if(!X)return '';return `<div class="card g3d" data-a="${a}" data-m="${mode||0}" style="padding:10px"><div style="font-weight:700;margin-bottom:6px">🌐 ${T(X.t[0],X.t[1])}</div><div style="position:relative"><canvas style="width:100%;height:${X.h}px;display:block;border-radius:10px;touch-action:pan-y"></canvas><button data-c="fs" style="position:absolute;right:8px;top:8px;${bst};background:rgba(255,255,255,.92);color:#333">⛶</button></div>
+ <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><button data-c="play" style="${bst}">⏸ ${T('Pause','ఆపు')}</button><button data-c="slow" style="${bst}">🐢</button><button data-c="fast" style="${bst}">🐇</button>${(X.modes||[]).map((m,i)=>`<button data-mode="${i}" style="${bst}">${T(m[0],m[1])}</button>`).join('')}</div>
+ <div class="xs mut" style="margin-top:4px">${T('Drag to rotate · ⛶ for full screen (pinch to zoom there)','తిప్పడానికి లాగండి · పూర్తి స్క్రీన్‌కు ⛶ (అక్కడ రెండు వేళ్లతో జూమ్)')}</div></div>`}
+function start(el,full){const a=el.dataset.a,X=A[a],cv=el.querySelector('canvas');const st=Object.assign({yaw:0,pitch:.35,zoom:1,t:0,play:true,speed:1,mode:+el.dataset.m||0,lab:1},X.o);
+  if(X.o.needIndia&&!window.HNG&&typeof hnGeo==='function')hnGeo(()=>{});
+  const fit=()=>{const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);st.W=r.width;st.H=r.height;st.dpr=dpr};fit();
+  const P=new Map();let pinch=null;cv.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);try{cv.setPointerCapture(e.pointerId)}catch(x){}});
+  cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===1){st.yaw+=(e.clientX-p[0])*.01;if(full)st.pitch=Math.max(-1.2,Math.min(1.3,st.pitch+(e.clientY-p[1])*.008))}
+    else if(P.size===2){const[q,r]=[...P.values()],d=Math.hypot(q[0]-r[0],q[1]-r[1]);if(pinch)st.zoom=Math.max(.5,Math.min(4,st.zoom*d/pinch));pinch=d}});
+  const up=e=>{P.delete(e.pointerId);pinch=null};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  if(full)cv.addEventListener('wheel',e=>{e.preventDefault();st.zoom=Math.max(.5,Math.min(4,st.zoom*(e.deltaY<0?1.15:.87)))},{passive:false});
+  el.querySelectorAll('[data-c],[data-mode]').forEach(b=>b.onclick=e=>{e.stopPropagation();const c=b.dataset.c;
+    if(c==='play'){st.play=!st.play;b.textContent=st.play?'⏸ '+T('Pause','ఆపు'):'▶ '+T('Play','ఆడించు')}else if(c==='slow')st.speed=Math.max(.25,st.speed/1.6);else if(c==='fast')st.speed=Math.min(6,st.speed*1.6);
+    else if(c==='fs')openFull(a,st.mode);else if(b.dataset.mode!=null){st.mode=+b.dataset.mode;st.t=0;el.dataset.m=st.mode;mark()}});
+  const mark=()=>el.querySelectorAll('[data-mode]').forEach(b=>{b.style.background=+b.dataset.mode===st.mode?'#2e7d32':'';b.style.color=+b.dataset.mode===st.mode?'#fff':''});mark();
+  let last=performance.now();const loop=now=>{if(!cv.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(st.play)st.t+=dt*st.speed;const r=cv.getBoundingClientRect();if(Math.abs(r.width-st.W)>1||Math.abs(r.height-st.H)>1)fit();
+    const g=cv.getContext('2d');g.setTransform(st.dpr,0,0,st.dpr,0,0);try{X.f(g,st)}catch(err){}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+function openFull(a,mode){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#040714;display:flex;flex-direction:column;color:#eee';
+  ov.innerHTML=card(a,mode).replace('class="card g3d"','class="g3d" style="flex:1;display:flex;flex-direction:column;padding:8px"').replace(/height:\d+px;display:block;border-radius:10px;touch-action:pan-y/,'height:100%;display:block;border-radius:10px;touch-action:none').replace('<div style="position:relative">','<div style="position:relative;flex:1;min-height:0">').replace('data-c="fs"','data-c="close"').replace('>⛶</button>','>✕</button>');
+  document.body.appendChild(ov);const el=ov.querySelector('.g3d');const close=()=>{ov.remove();window.removeEventListener('popstate',onPop)},onPop=()=>close();try{history.pushState({g3d:1},'');window.addEventListener('popstate',onPop)}catch(e){}
+  start(el,true);el.querySelector('[data-c=close]').onclick=e=>{e.stopPropagation();try{if(history.state&&history.state.g3d)history.back();else close()}catch(x){close()}}}
+window.GN3D={cards:k=>(CH[k]||[]).map((a,i)=>card(a,a==='plates'?(MODE0[k]||0):0)).join(''),mount:root=>root.querySelectorAll('.g3d').forEach(el=>start(el,false)),has:k=>!!CH[k]};
+})();
