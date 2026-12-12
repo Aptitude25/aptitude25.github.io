@@ -750,12 +750,50 @@ function hnBody(n){const k=LANG==='te'?1:0;let h='';
   const tbs=(n.tb||[]).concat(...(n.tbk||[]).map(q=>{const m=(HNOTES||[]).find(y=>y.k===q);return m&&m.tb||[]}));
   return h+tbs.map(hnTable).join('')}
 function hnOpen(i){if(typeof HNOTES==='undefined')return toast(L('Notes are still loading. Check your internet and try again.','నోట్స్ ఇంకా లోడ్ అవుతున్నాయి. ఇంటర్నెట్ చూసి మళ్లీ ప్రయత్నించండి.'));const k=LANG==='te'?1:0,V=hnV();$('#hn-title').textContent=L('HISTORY NOTES','చరిత్ర నోట్స్');
-  if(i==null){$('#hn-sub').textContent=L(V.length+' chapters · admin only',V.length+' అధ్యాయాలు · అడ్మిన్‌కు మాత్రమే');$('#hn-body').innerHTML=V.map((n,j)=>`<div class="card" style="cursor:pointer" onclick="hnOpen(${j})"><div style="font-weight:600">${j+1}. ${esc(n.t[k])}</div><div class="xs mut">${n.per?esc(hnTxt(n.per)):(n.p||[]).length+' '+L('points','అంశాలు')}${n.map?' · 🗺️':''}</div></div>`).join('')}
-  else{const n=V[i];if(n.map&&!window.HNG&&!window._hngErr)return hnGeo(()=>hnOpen(i));$('#hn-sub').textContent=n.t[k];$('#hn-body').innerHTML=hnBody(n)+`<div class="row" style="margin-bottom:20px">${i>0?`<button class="btn ghost" onclick="hnOpen(${i-1})">← ${L('Previous','మునుపటి')}</button>`:''}<button class="btn ghost" onclick="hnOpen()">${L('All chapters','అన్ని అధ్యాయాలు')}</button>${i<V.length-1?`<button class="btn ghost" onclick="hnOpen(${i+1})">${L('Next','తర్వాతి')} →</button>`:''}</div>`}
+  if(i==null){$('#hn-sub').textContent=L(V.length+' chapters · admin only',V.length+' అధ్యాయాలు · అడ్మిన్‌కు మాత్రమే');$('#hn-body').innerHTML=V.map((n,j)=>`<div class="card" style="cursor:pointer;display:flex;align-items:center;gap:10px" onclick="hnOpen(${j})"><div style="flex:1;min-width:0"><div style="font-weight:600">${j+1}. ${esc(n.t[k])}</div><div class="xs mut">${n.per?esc(hnTxt(n.per)):(n.p||[]).length+' '+L('points','అంశాలు')}${n.map?' · 🗺️':''}</div></div><button class="pdfb" style="flex:none" onclick="event.stopPropagation();hnPDF(${j})">⬇ PDF</button></div>`).join('')}
+  else{const n=V[i];if(n.map&&!window.HNG&&!window._hngErr)return hnGeo(()=>hnOpen(i));$('#hn-sub').textContent=n.t[k];$('#hn-body').innerHTML=`<button class="btn pdfo" style="margin-bottom:12px" onclick="hnPDF(${i})">⬇ ${L('Download this chapter as PDF','ఈ అధ్యాయాన్ని PDFగా డౌన్‌లోడ్ చేయండి')}</button>`+hnBody(n)+`<div class="row" style="margin-bottom:20px">${i>0?`<button class="btn ghost" onclick="hnOpen(${i-1})">← ${L('Previous','మునుపటి')}</button>`:''}<button class="btn ghost" onclick="hnOpen()">${L('All chapters','అన్ని అధ్యాయాలు')}</button>${i<V.length-1?`<button class="btn ghost" onclick="hnOpen(${i+1})">${L('Next','తర్వాతి')} →</button>`:''}</div>`}
   go('notes');window.scrollTo(0,0)}
 const APH_START='2026-12-12';let htab='d';try{htab=localStorage.getItem('ad25_htab')||'d'}catch(e){}
 function setHtab(v){htab=v;try{localStorage.setItem('ad25_htab',v)}catch(e){}renderHtabs()}
 function renderHtabs(){const T=[['d',L('Daily 30','రోజువారీ 30')],['ap',L('AP History 75','ఏపీ చరిత్ర 75')]];$('#htabs').innerHTML=T.map(([k,n])=>`<button class="${k===htab?'on':''}" onclick="setHtab('${k}')">${n}</button>`).join('');$('#htab-d').style.display=htab==='d'?'':'none';$('#htab-ap').style.display=htab==='ap'?'':'none'}
+/* History notes chapter -> A4 PDF (canvas pages, so Telugu renders correctly), in the current language */
+async function hnPDF(i){const V=hnV(),n=V[i];if(!n)return;if(!window.jspdf)return toast(L('PDF tool not loaded — connect to the internet once and try again.','PDF సాధనం లోడ్ కాలేదు — ఒకసారి ఇంటర్నెట్ కనెక్ట్ చేసి మళ్లీ ప్రయత్నించండి.'));
+  if(n.map&&!window.HNG&&!window._hngErr)return hnGeo(()=>hnPDF(i));
+  toast(L('Making PDF…','PDF తయారవుతోంది…'));const k=LANG==='te'?1:0;
+  try{await Promise.all([document.fonts.load('400 24px "Noto Sans Telugu"'),document.fonts.load('700 24px "Noto Sans Telugu"')])}catch(e){}
+  const W=1240,H=1754,M=82,CW=W-2*M,BOT=H-90,F='"Noto Sans Telugu","Poppins",sans-serif';const pages=[];let c,x,y;
+  const newPage=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';pages.push(c);y=90};
+  const font=(sz,b)=>{x.font=`${b?700:400} ${sz}px ${F}`};
+  const wrap=(t,sz,b,w)=>{font(sz,b);const out=[];String(t==null?'':t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tt=line?line+' '+wd:wd;if(line&&x.measureText(tt).width>w){out.push(line);line=wd}else line=tt});out.push(line)});return out};
+  const need=h=>{if(y+h>BOT)newPage()};
+  const text=(t,px,sz,b,col,al)=>{font(sz,b);x.fillStyle=col;x.textAlign=al||'left';x.fillText(t,px,y)};
+  const cv=v=>Array.isArray(v)?v[k]:String(v==null?'':v);
+  const head=t=>{need(80);y+=10;x.fillStyle='#f6e7c4';x.fillRect(M,y-34,CW,48);x.fillStyle='#b4462b';x.fillRect(M,y-34,6,48);text(t,M+18,25,true,'#3a1d10');y+=44};
+  const para=(t,sz,b,col,ind)=>wrap(t,sz,b,CW-(ind||0)).forEach(l=>{need(sz+12);text(l,M+(ind||0),sz,b,col);y+=sz+12});
+  const table=t=>{const cols=t.h.length,cw=CW/cols;head('📋 '+cv(t.t));
+    const row=(cells,hd,zebra)=>{const L2=cells.map(cl=>wrap(cv(cl),hd?19:18,hd,cw-16));const rh=Math.max(...L2.map(a=>a.length))*27+14;need(rh+4);
+      cells.forEach((cl,ci)=>{const px=M+ci*cw;x.fillStyle=hd?'#e3eaf8':zebra?'#f6f6f6':'#fff';x.fillRect(px,y,cw,rh);x.strokeStyle='#b9b9c6';x.lineWidth=1.2;x.strokeRect(px,y,cw,rh);
+        L2[ci].forEach((l,li)=>{font(hd?19:18,hd);x.fillStyle='#16182c';x.textAlign='left';x.fillText(l,px+8,y+27+li*27)})});y+=rh};
+    row(t.h,1);t.r.forEach((r,ri)=>row(r,0,ri%2));y+=30};
+  newPage();
+  x.fillStyle='#4a1d2e';x.fillRect(0,0,W,236);x.fillStyle='#f6c453';x.fillRect(0,236,W,8);
+  y=84;text(L('HISTORY NOTES','చరిత్ర నోట్స్'),M,40,true,'#f6c453');
+  wrap(`${i+1}. ${n.t[k]}`,34,true,CW).slice(0,2).forEach((l,li)=>{y=138+li*44;text(l,M,34,true,'#ffffff')});
+  y=300;
+  if(n.per){para('⏳ '+hnTxt(n.per),26,true,'#4a1d2e');y+=4}
+  if(n.sum){para(hnTxt(n.sum),21,false,'#3c3c50');y+=10}
+  if(n.map){try{const h=hnMap(n.map,/^per-(andhra|ap)/.test(n.k||'')),m=h.match(/<svg[\s\S]*?<\/svg>/);if(m){let sv=m[0];const vb=(sv.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)||[0,380,330]).slice(1).map(Number);
+      sv=sv.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg" width="'+vb[0]*3+'" height="'+vb[1]*3+'"');
+      const img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)});
+      let w=CW,hh=CW*vb[1]/vb[0];if(hh>BOT-300){hh=BOT-300;w=hh*vb[0]/vb[1]}head('🗺️ '+hnTxt(n.map.t||['Map','పటం']));need(hh+20);x.drawImage(img,M+(CW-w)/2,y-10,w,hh);y+=hh+20}}catch(e){}}
+  if(n.reg)table({t:['Who ruled where in this period','ఈ కాలంలో ఎక్కడ ఎవరు పాలించారు'],h:[['Region','ప్రాంతం'],['Rulers / cultures','పాలకులు / సంస్కృతులు'],['Dates','కాలం']],r:n.reg});
+  if(n.sec)HN_SEC.forEach(([s0,e,t])=>{const a=n.sec[s0];if(a&&a.length){head(k?t:e);a.forEach(z=>{const ls=wrap(hnTxt(z),21,false,CW-34);ls.forEach((l,li)=>{need(33);if(!li){x.fillStyle='#b4462b';x.beginPath();x.arc(M+12,y-8,5,0,7);x.fill()}text(l,M+30,21,false,'#22243a');y+=33});y+=6})}});
+  if(n.p&&n.p.length&&!n.sec){head(L('Points','అంశాలు'));n.p.forEach((z,zi)=>{const ls=wrap(z[k],21,false,CW-44);ls.forEach((l,li)=>{need(33);if(!li)text((zi+1)+'.',M,21,true,'#b4462b');text(l,M+44,21,false,'#22243a');y+=33});y+=6})}
+  const tbs=(n.tb||[]).concat(...(n.tbk||[]).map(q=>{const m=(HNOTES||[]).find(z=>z.k===q);return m&&m.tb||[]}));tbs.forEach(table);
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const pc=pages.length;
+  pages.forEach((pg,p)=>{const g=pg.getContext('2d');g.font=`400 17px ${F}`;g.fillStyle='#8c8ca0';g.textAlign='center';g.fillText(`${L('History Notes','చరిత్ర నోట్స్')}  |  ${n.t[k]}  |  ${L('Page','పేజీ')} ${p+1} / ${pc}`,W/2,H-34);
+    if(p)doc.addPage();doc.addImage(pg.toDataURL('image/jpeg',0.85),'JPEG',0,0,210,297)});
+  doc.save(`History-Notes-${String(i+1).padStart(2,'0')}-${(n.t[0]||'chapter').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,50)}${k?'-te':''}.pdf`);toast(L('PDF downloaded','PDF డౌన్‌లోడ్ అయింది'))}
 function renderHistCard(t){renderHtabs();const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
   $('#h-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('H:${t}')">Review answers</button><button class="btn pdfo" onclick="histPdfMenu('${t}')">⬇ PDF</button></div>`
     :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`;
