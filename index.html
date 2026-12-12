@@ -248,8 +248,10 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
   </div>
   <div class="card today hist">
     <h2 class="brand">History</h2>
-    <div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span></div>
-    <div id="h-act"></div>
+    <div class="seg nt" id="htabs" style="margin-top:8px"></div>
+    <div id="htab-d"><div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span></div>
+    <div id="h-act"></div></div>
+    <div id="htab-ap" style="display:none"><div class="meta"><span>📝 75 Qs</span><span>⏱ 75 Min</span><span>➖ ⅓ neg.</span></div><div id="aph-act"></div></div>
   </div>
   <div id="push-card"></div>
   <div class="card today geo so">
@@ -445,7 +447,7 @@ function mergeHist(list){(list||[]).forEach(x=>{const k='H:'+x.date;if(!data.att
 function dropStale(){const k='D:2026-12-06',a=data&&data.att&&data.att[k];if(a&&a.at&&a.at<Date.UTC(2026,11,6,0,15)){data.oldAtt=data.oldAtt||{};data.oldAtt[k]=a;delete data.att[k];data.pending=(data.pending||[]).filter(x=>x!==k);LS.set('ad25_d_'+user.m,data)}}
 function mergeAtt(list){(list||[]).forEach(x=>{const k='D:'+x.date;if(x.date==='2026-12-06'&&(Date.parse(x.at)||0)<Date.UTC(2026,11,6,0,15))return;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),n:25,title:'Daily Paper · '+fdate(x.date),date:x.date}});saveData()}
 async function flush(){if(!user||!user.t||!data.pending||!data.pending.length||!navigator.onLine)return;const left=[];
-  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),xs=/^[SC][12]:/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g||xs)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':xs?(k[0]==='S'?'apt_save_sci':'apt_save_ca'):k.startsWith('P2:')?'apt_save_pol2':k.startsWith('PL:')?'apt_save_pol':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
+  for(const k of data.pending){const a=data.att[k];if(!a){continue}try{const g=/^G[12]:/.test(k),xs=/^([SC][12]|A1):/.test(k),args={p_mobile:user.m,p_token:user.t,p_date:a.date,p_c:a.c,p_w:a.w,p_s:a.s,p_mk:+a.mk.toFixed(2),p_time:a.time,p_ans:a.ans};if(g||xs)args.p_paper=k.slice(0,2);const r=await rpc(g?'apt_save_geo':xs?(k[0]==='S'?'apt_save_sci':k[0]==='A'?'apt_save_aph':'apt_save_ca'):k.startsWith('P2:')?'apt_save_pol2':k.startsWith('PL:')?'apt_save_pol':k.startsWith('H:')?'apt_save_hist':'apt_save_attempt',args);if(!r.ok)left.push(k)}catch(e){left.push(k)}}
   data.pending=left;saveData()}
 $('#lg-btn').onclick=async()=>{const m=$('#lg-mob').value.trim(),p=$('#lg-pw').value;const e=$('#lg-err');
   if(!/^[6-9]\d{9}$/.test(m))return e.textContent=ERR.mobile;
@@ -510,7 +512,7 @@ function renderHome(){const h=new Date().getHours();$('#h-greet').textContent=h<
   const cur=data.cur&&!data.cur.done&&data.cur.key==='D:'+t;
   $('#t-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('D:${t}')">Review answers</button><button class="btn pdfo" onclick="pdfMenu('${t}')">⬇ PDF</button></div><div class="xs mut" style="margin-top:10px" id="nextin"></div>`
     :`<button class="btn" onclick="startDaily('${t}')">${cur?'▶ Resume paper':'▶ Start today\'s paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="makePDF('${t}',false,null,{noKey:1})">⬇ Question paper PDF</button>`;
-  renderHistCard(t);renderPushCard();renderGeoCard(t);renderPolCard(t);renderXCard('sci',t);renderXCard('ca',t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>');if(isAdm())$('#p-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్ ప్రస్తుతం ఇంగ్లీషులో ఉంది; తెలుగు త్వరలో వస్తుంది.</div>')}
+  renderHistCard(t);renderPushCard();renderGeoCard(t);renderPolCard(t);renderXCard('sci',t);renderXCard('ca',t);renderXCard('aph',t);if(LANG==='te'){if(isAdm())$('#g-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>');if(isAdm())$('#p-act').insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్ ప్రస్తుతం ఇంగ్లీషులో ఉంది; తెలుగు త్వరలో వస్తుంది.</div>')}
   const s=stats();$('#s-streak').textContent=s.st;$('#s-done').textContent=s.n;$('#s-avg').textContent=s.avg;$('#s-acc').textContent=s.acc;
   const ts=Object.entries(data.ts).filter(([k,v])=>v.t>0).map(([k,v])=>[k,v.c/v.t,v]).sort((x,y)=>x[1]-y[1]).slice(0,7);
   $('#bars').innerHTML=ts.length?ts.map(([k,p,v])=>{const col=p<.4?'var(--red)':p<.7?'var(--gold)':'var(--teal)';return `<div class="bar"><div class="lbl"><span>${esc(k)}</span><span class="mut">${v.c}/${v.t} · ${Math.round(p*100)}%</span></div><div class="tr"><div class="fl" style="width:${Math.max(4,p*100)}%;background:${col}"></div></div></div>`}).join('')
@@ -616,7 +618,7 @@ function finish(){clearInterval(tick);const c=data.cur;if(!c||c.done)return;if(!
 /* ---------- result ---------- */
 function showResult(key,fresh){const r=key==='LASTP'?data.lastP:data.att[key];if(!r)return go('home');
   if(!fresh&&key!=='LASTP'&&r.date&&!openOK(r.date)){expiredMsg();return go('home')}window._lastRes=[key,true];
-  const xk=/^[SC][12]:/.test(key)?key.slice(0,2):null;const gk=/^G[12]:/.test(key)?key.slice(0,2):r.kind==='x'?null:r.g;const qs=r.qs||(xk?xPaper(XCODE[xk],r.date,xk):r.kind==='pol'||/^P[L2]:/.test(key)?polPaper(r.date,key.slice(0,2)):r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
+  const xk=/^([SC][12]|A1):/.test(key)?key.slice(0,2):null;const gk=/^G[12]:/.test(key)?key.slice(0,2):r.kind==='x'?null:r.g;const qs=r.qs||(xk?xPaper(XCODE[xk],r.date,xk):r.kind==='pol'||/^P[L2]:/.test(key)?polPaper(r.date,key.slice(0,2)):r.kind==='geo'||gk?geoPaper(r.date,gk):r.kind==='hist'?histPaper(r.date):paper(r.date));const n=qs.length,p=r.c/n;const deg=Math.round(p*360);
   const mm=Math.floor(r.time/60),ss=r.time%60;
   const v=$('#v-result');
   v.innerHTML=`<div class="top"><button class="pdfb" onclick="go('home')">‹ Home</button><div class="xs mut">${esc(r.title)}</div></div>
@@ -751,7 +753,10 @@ function hnOpen(i){if(typeof HNOTES==='undefined')return toast(L('Notes are stil
   if(i==null){$('#hn-sub').textContent=L(V.length+' chapters · admin only',V.length+' అధ్యాయాలు · అడ్మిన్‌కు మాత్రమే');$('#hn-body').innerHTML=V.map((n,j)=>`<div class="card" style="cursor:pointer" onclick="hnOpen(${j})"><div style="font-weight:600">${j+1}. ${esc(n.t[k])}</div><div class="xs mut">${n.per?esc(hnTxt(n.per)):(n.p||[]).length+' '+L('points','అంశాలు')}${n.map?' · 🗺️':''}</div></div>`).join('')}
   else{const n=V[i];if(n.map&&!window.HNG&&!window._hngErr)return hnGeo(()=>hnOpen(i));$('#hn-sub').textContent=n.t[k];$('#hn-body').innerHTML=hnBody(n)+`<div class="row" style="margin-bottom:20px">${i>0?`<button class="btn ghost" onclick="hnOpen(${i-1})">← ${L('Previous','మునుపటి')}</button>`:''}<button class="btn ghost" onclick="hnOpen()">${L('All chapters','అన్ని అధ్యాయాలు')}</button>${i<V.length-1?`<button class="btn ghost" onclick="hnOpen(${i+1})">${L('Next','తర్వాతి')} →</button>`:''}</div>`}
   go('notes');window.scrollTo(0,0)}
-function renderHistCard(t){const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
+const APH_START='2026-12-12';let htab='d';try{htab=localStorage.getItem('ad25_htab')||'d'}catch(e){}
+function setHtab(v){htab=v;try{localStorage.setItem('ad25_htab',v)}catch(e){}renderHtabs()}
+function renderHtabs(){const T=[['d',L('Daily 30','రోజువారీ 30')],['ap',L('AP History 75','ఏపీ చరిత్ర 75')]];$('#htabs').innerHTML=T.map(([k,n])=>`<button class="${k===htab?'on':''}" onclick="setHtab('${k}')">${n}</button>`).join('');$('#htab-d').style.display=htab==='d'?'':'none';$('#htab-ap').style.display=htab==='ap'?'':'none'}
+function renderHistCard(t){renderHtabs();const a=data.att['H:'+t],cur=data.cur&&!data.cur.done&&data.cur.key==='H:'+t;
   $('#h-act').innerHTML=a?`<div style="margin-bottom:12px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||30}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('H:${t}')">Review answers</button><button class="btn pdfo" onclick="histPdfMenu('${t}')">⬇ PDF</button></div>`
     :`<button class="btn" onclick="startHist('${t}')">${cur?'▶ Resume history paper':'▶ Start history paper'}</button><button class="btn ghost pdfo" style="margin-top:10px" onclick="histPDF('${t}',false,1)">⬇ Question paper PDF</button>`;
   if(isAdm())$('#h-act').insertAdjacentHTML('beforeend',`<button class="btn ghost" style="margin-top:10px" onclick="hnOpen()">📖 ${L('History notes','చరిత్ర నోట్స్')}</button>`)}
@@ -863,8 +868,11 @@ const XSUB={
     C1:{name:'Group-I Prelims',short:'Grp I',n:30,mins:30,brand:'CURRENT AFFAIRS DAILY 30',sub:'APPSC Group-I Prelims pattern  |  Regional, national and international events',
       k:{nat:5,ap:5,intl:4,eco:3,idx:2,awd:3,spt:3,def:2,sci:1,env:1,days:1}},
     C2:{name:'Group-II Prelims',short:'Grp II',n:30,mins:30,brand:'CURRENT AFFAIRS DAILY 30',sub:'APPSC Group-II Prelims (Section D: Current Affairs) pattern',
-      k:{nat:4,ap:4,intl:4,eco:3,idx:3,awd:2,spt:3,def:2,sci:1,env:2,days:2}}}}};
-const XCODE={S1:'sci',S2:'sci',C1:'ca',C2:'ca'};
+      k:{nat:4,ap:4,intl:4,eco:3,idx:3,awd:2,spt:3,def:2,sci:1,env:2,days:2}}}},
+  aph:{bank:()=>typeof APH!=='undefined'?APH:null,name:'AP History',file:'AP-History',sec:'AP History',P:{
+    A1:{name:'Full Test',short:'AP 75',n:75,mins:75,brand:'AP HISTORY 75',sub:'Andhra Pradesh History  |  APPSC Group-I / Group-II pattern',
+      k:{'aph-early':5,'aph-sata':9,'aph-postsata':8,'aph-vengi':7,'aph-kaka':9,'aph-reddi':9,'aph-qutb':8,'aph-brit':7,'aph-natl':7,'aph-state':6}}}}};
+const XCODE={S1:'sci',S2:'sci',C1:'ca',C2:'ca',A1:'aph'};
 const xDays=dt=>Math.max(0,Math.round((pd(dt)-pd(XS_START))/864e5));
 function xPick(s,dt,g){const B=XSUB[s].bank(),codes=Object.keys(XSUB[s].P),d=xDays(dt),picks=[];
   const busy=g===codes[1]?new Set(xPick(s,dt,codes[0]).map(p=>p[1])):new Set();
@@ -876,6 +884,7 @@ function xQ(s,x,cat,dt,name){const ord=x.s?hSeeded([0,1,2,3],s+'po'+dt+x.b):[0,1
   const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(x.a),e:x.e,t:x.t,sec:XSUB[s].sec,ex:[name[cat]+(x.y?' · PYQ '+x.y:'')],hist:1,geo:1};
   if(x.m){const rows=Math.max(x.m.l1.length,x.m.l2.length);q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']];
     for(let j=0;j<rows;j++)q.tbl.push([x.m.l1[j]!=null?'ABCDE'[j]+'. '+x.m.l1[j]:'',x.m.l2[j]!=null?HRN[j]+'. '+x.m.l2[j]:''])}
+  if(x.tq){q.tq=x.tq;q.to=ord.map(i=>x.to[i]);q.te=x.te}
   return q}
 function xPaper(s,dt,g){const B=XSUB[s].bank();if(!B)return ((typeof SRVP!=='undefined'&&SRVP.X)||{})[g+':'+dt]||[];
   const name=Object.fromEntries(B.ch),byB={};B.q.forEach(x=>byB[x.b]=x);return xPick(s,dt,g).map(([cat,b])=>xQ(s,byB[b],cat,dt+'|'+g,name))}
@@ -896,12 +905,12 @@ function renderXCard(s,t){const el=$('#'+s+'-act');if(!el)return;if(t<XS_START){
   el.innerHTML=Object.keys(XSUB[s].P).map(g=>{const k=g+':'+t,a=data.att[k],cur=data.cur&&!data.cur.done&&data.cur.key===k,P=XSUB[s].P[g];
   return `<div class="gp"><div class="gt">${P.name} · ${P.n} Qs · ${P.mins} min</div>`+(a?`<div style="margin-bottom:10px">✅ Done — you scored <b style="color:var(--gold2)">${a.c}/${a.n||P.n}</b> · marks ${a.mk.toFixed(2)}</div><div class="row"><button class="btn ghost" onclick="showResult('${k}')">Review answers</button><button class="btn" onclick="xPdfMenu('${t}','${g}')">⬇ PDF</button></div>`
     :`<div class="row"><button class="btn" onclick="startX('${t}','${g}')">${cur?'▶ Resume':'▶ Start '+P.name}</button><button class="btn ghost" onclick="xPDF('${t}','${g}',false,1)">⬇ Paper PDF</button></div>`)+'</div>'}).join('');
-  if(LANG==='te')el.insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>')}
+  if(LANG==='te'&&s!=='aph')el.insertAdjacentHTML('beforeend','<div class="lnote nt">ఈ పేపర్లు ప్రస్తుతం ఇంగ్లీషులో ఉన్నాయి; తెలుగు త్వరలో వస్తుంది.</div>')}
 function xRow(dt,g){const s=XCODE[g],k=g+':'+dt,a=data.att[k],isT=dt===today(),P=XSUB[s].P[g];
   const st=a?`<span class="st ok">Score ${a.c}/${a.n||P.n}</span>`:isT?`<span class="st new">Today · open</span>`:`<span class="st miss">Not written</span>`;
-  return `<div class="day h g"><div class="dbox"><b>${s==='sci'?'🔬':'📰'}</b><span>${P.short}</span></div><div class="info"><div style="font-weight:600">${XSUB[s].name} ${P.name}</div>${st}</div>
+  return `<div class="day h g"><div class="dbox"><b>${s==='sci'?'🔬':s==='aph'?'🏛':'📰'}</b><span>${P.short}</span></div><div class="info"><div style="font-weight:600">${XSUB[s].name} ${P.name}</div>${st}</div>
   <div class="acts">${a?`<button class="pdfb" onclick="showResult('${k}')">Review</button>`:`<button class="pdfb" onclick="startX('${dt}','${g}')">${isT?'Start':'Take now'}</button>`}<button class="pdfb" onclick="xPdfMenu('${dt}','${g}')">⬇ PDF</button></div></div>`}
-function xRows(dt){if(dt<XS_START)return '';const ok=s=>isAdm()||!!(user&&user[s]);return (ok('sci')?xRow(dt,'S1')+xRow(dt,'S2'):'')+(ok('ca')?xRow(dt,'C1')+xRow(dt,'C2'):'')}
+function xRows(dt){if(dt<XS_START)return '';const ok=s=>isAdm()||!!(user&&user[s]);return (ok('sci')?xRow(dt,'S1')+xRow(dt,'S2'):'')+(ok('ca')?xRow(dt,'C1')+xRow(dt,'C2'):'')+(dt>=APH_START?xRow(dt,'A1'):'')}
 function mergeX(list){(list||[]).forEach(x=>{const g=x.paper,k=g+':'+x.date;if(!XCODE[g])return;if(!data.att[k])data.att[k]={ans:x.ans||[],c:x.c,w:x.w,s:x.s,mk:+x.mk,time:x.time,n:(x.ans||[]).length||30,at:Date.parse(x.at)||Date.now(),title:xTitle(g,x.date),date:x.date,kind:'x',g}});saveData()}
 
 /* ---------- profile ---------- */
