@@ -1,7 +1,7 @@
 /* Geography notes – 3D animations (plain canvas, no libraries). Designed by Sivananda Pujari. */
 (function(){
 const TAU=Math.PI*2,D=Math.PI/180,te=()=>typeof LANG!=='undefined'&&LANG==='te',T=(e,t)=>te()?t:e;
-const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates']};
+const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates'],'g-ocean':['currents']};
 const MODE0={'g-mountains':2,'g-volcano':1,'g-quake':3};
 function rot(p,yaw,pitch){let x=p[0],y=p[1],z=p[2],c=Math.cos(yaw),s=Math.sin(yaw);const x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(pitch);s=Math.sin(pitch);return [x1,y*c-z1*s,y*s+z1*c]}
 const stars=[];for(let i=0;i<160;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2]);
@@ -165,12 +165,80 @@ function pbGlobe(g,st){bg(g,st);const R=Math.min(st.W,st.H)*.42*st.zoom,cx=st.W/
   if(window.GNPB){const pc={d:'#ff5252',c:'#40c4ff',t:'#69f0ae'};GNPB.forEach(l=>{g.strokeStyle=pc[l[0]];g.lineWidth=2.2;g.beginPath();let pen=false;for(let i=1;i<l.length;i+=2){const r=rot(sph(l[i+1]/10,l[i]/10),yaw,st.pitch);if(r[2]<0){pen=false;continue}const X=cx+r[0]*R,Y=cy-r[1]*R;pen?g.lineTo(X,Y):g.moveTo(X,Y);pen=true}g.stroke()});
     (window.GNPL||[]).forEach(p=>{const r=rot(sph(p[3],p[2]),yaw,st.pitch);if(r[2]>.3)label(g,cx+r[0]*R,cy-r[1]*R,te()?p[1]:p[0],'#fff',10.5,'center')})}
   info(g,st,[[T('Red = divergent (ridges, rifts) · Blue = convergent (subduction, collision) · Green = transform','ఎరుపు = అపసరణ · నీలం = అభిసరణ · ఆకుపచ్చ = సమాంతర')],[T('Data: Bird (2002) PB2002 plate model','ఆధారం: బర్డ్ (2002) PB2002'),'#b9c4dd']])}
+/* ---------- Ocean currents – cause and effect ---------- */
+const CUR=[
+ ['Gulf Stream','గల్ఫ్ స్ట్రీమ్',1,[[25,-80],[32,-78],[38,-70],[42,-55],[48,-35],[55,-15],[62,0],[68,12]],['NW Europe – Britain, Norway','వాయవ్య ఐరోపా – బ్రిటన్, నార్వే'],['Westerlies carry the warm, moist air to Europe → mild winters, rain all year, Norway’s ports stay ice-free.','పశ్చిమ పవనాలు వెచ్చని తేమ గాలిని ఐరోపాకు తెస్తాయి → తేలికపాటి చలికాలం, ఏడాదంతా వర్షం, నార్వే రేవులు గడ్డకట్టవు.']],
+ ['Kuroshio','కురోషియో',1,[[15,125],[22,124],[28,128],[33,135],[36,142],[38,155]],['Japan – south and east coast','జపాన్ – దక్షిణ, తూర్పు తీరం'],['Warm water keeps south Japan warm and humid with heavy rain; meets cold Oyashio → fog and rich fishing.','వెచ్చని నీరు దక్షిణ జపాన్‌ను వెచ్చగా, తేమగా ఉంచి భారీ వర్షం ఇస్తుంది; శీతల ఒయాషియోను కలిసి → పొగమంచు, సంపన్న చేపల వేట.']],
+ ['Brazil','బ్రెజిల్',1,[[-8,-34],[-15,-38],[-23,-41],[-30,-47],[-38,-54]],['East coast of Brazil','బ్రెజిల్ తూర్పు తీరం'],['SE trade winds blow over the warm water onto the coast → rain, humid coastal forests (Atlantic forest).','ఆగ్నేయ వ్యాపార పవనాలు వెచ్చని నీటిపై నుండి తీరానికి → వర్షం, తేమ తీర అడవులు.']],
+ ['East Australian','తూర్పు ఆస్ట్రేలియా',1,[[-12,152],[-20,154],[-28,154],[-35,152],[-40,155]],['East Australia – Queensland, NSW','తూర్పు ఆస్ట్రేలియా – క్వీన్స్‌లాండ్'],['Onshore trade winds bring moisture → rain and rainforests on the east coast; warm water helps the Great Barrier Reef.','తీరం వైపు వ్యాపార పవనాలు తేమ తెస్తాయి → తూర్పు తీరంలో వర్షం, వర్షారణ్యాలు; వెచ్చని నీరు గ్రేట్ బారియర్ రీఫ్‌కు మేలు.']],
+ ['Agulhas','అగుల్హాస్',1,[[-10,42],[-20,38],[-28,33],[-34,26],[-37,20]],['SE Africa – Mozambique, Durban','ఆగ్నేయ ఆఫ్రికా – మొజాంబిక్, డర్బన్'],['Warm, moist air gives the south-east African coast rain and green, humid land – unlike the dry west coast.','వెచ్చని తేమ గాలి ఆగ్నేయ ఆఫ్రికా తీరానికి వర్షం, పచ్చదనం ఇస్తుంది – పొడి పశ్చిమ తీరానికి భిన్నంగా.']],
+ ['Humboldt (Peru)','హంబోల్ట్ (పెరూ)',0,[[-50,-76],[-40,-75],[-30,-72],[-18,-72],[-8,-80],[-3,-83]],['Atacama Desert – Chile, Peru','అటకామా ఎడారి – చిలీ, పెరూ'],['Coldest effect: Atacama, the driest hot desert; coastal fog (camanchaca); upwelling gives the world’s richest anchovy fishing. El Niño warms it.','అటకామా – అత్యంత పొడి ఎడారి; తీర పొగమంచు (కామంచాకా); ఉపరితలానికి వచ్చే నీరు సంపన్న ఆంకోవీ చేపల వేట. ఎల్ నినో దీనిని వేడెక్కిస్తుంది.']],
+ ['Benguela','బెంగ్వెలా',0,[[-34,17],[-28,14],[-22,12],[-15,11],[-8,10]],['Namib Desert – Namibia (Skeleton Coast)','నమీబ్ ఎడారి – నమీబియా (స్కెలిటన్ తీరం)'],['Cold water → sinking dry air → Namib desert; thick fog wrecks ships on the Skeleton Coast; rich fishing.','శీతల నీరు → కిందకు దిగే పొడి గాలి → నమీబ్ ఎడారి; దట్టమైన పొగమంచు – స్కెలిటన్ తీరంలో ఓడలు చిక్కుకుంటాయి; సంపన్న చేపల వేట.']],
+ ['California','కాలిఫోర్నియా',0,[[48,-126],[40,-125],[33,-120],[25,-115],[18,-108]],['Sonoran & Mojave deserts, Baja California','సొనోరన్, మొజావే ఎడారులు, బాజా కాలిఫోర్నియా'],['Cool coast, summer fog at San Francisco, dry Baja California and Sonoran desert.','చల్లని తీరం, శాన్ ఫ్రాన్సిస్కోలో వేసవి పొగమంచు, పొడి బాజా కాలిఫోర్నియా, సొనోరన్ ఎడారి.']],
+ ['Canary','కానరీ',0,[[42,-10],[35,-11],[28,-15],[21,-18],[15,-19]],['West Sahara coast – Morocco, Mauritania','పశ్చిమ సహారా తీరం – మొరాకో, మారిటేనియా'],['Cold water makes the Atlantic edge of the Sahara very dry and foggy; upwelling – good fishing off NW Africa.','శీతల నీరు సహారా అట్లాంటిక్ అంచును పొడిగా, పొగమంచుగా చేస్తుంది; వాయవ్య ఆఫ్రికా తీరంలో మంచి చేపల వేట.']],
+ ['West Australian','పశ్చిమ ఆస్ట్రేలియా',0,[[-36,112],[-30,112],[-23,112],[-16,114]],['Great Sandy & Great Victoria deserts','గ్రేట్ శాండీ, గ్రేట్ విక్టోరియా ఎడారులు'],['Cold current + offshore winds → little rain on the west coast → Australian deserts reach the sea.','శీతల ప్రవాహం + తీరం నుండి వీచే గాలులు → పశ్చిమ తీరంలో తక్కువ వర్షం → ఆస్ట్రేలియా ఎడారులు సముద్రం వరకు.']],
+ ['Labrador','లాబ్రడార్',0,[[66,-60],[60,-59],[54,-55],[48,-50],[43,-49]],['Labrador & Newfoundland (Canada)','లాబ్రడార్, న్యూఫౌండ్‌లాండ్ (కెనడా)'],['Brings icebergs south (Titanic, 1912); cold coast; meets warm Gulf Stream at Grand Banks → thick fog and the richest cod fishing.','మంచు కొండలను దక్షిణానికి తెస్తుంది (టైటానిక్, 1912); చల్లని తీరం; గ్రాండ్ బ్యాంక్స్ వద్ద వెచ్చని గల్ఫ్ స్ట్రీమ్‌ను కలిసి → దట్టమైన పొగమంచు, సంపన్న కాడ్ చేపల వేట.'],1]];
+function frac(x){return x-Math.floor(x)}
+function labL(g,x,y,s,col,sz,al){g.font=`700 ${sz||12}px "Noto Sans Telugu","Poppins",sans-serif`;g.textAlign=al||'left';g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='rgba(255,255,255,.92)';g.strokeText(s,x,y);g.fillStyle=col||'#222';g.fillText(s,x,y)}
+function infoL(g,st,lines){const sz=st.W<420?11.5:12.5;g.font=`700 ${sz}px "Noto Sans Telugu","Poppins",sans-serif`;g.textAlign='left';let y=17;lines.forEach(l=>wrap(g,l[0],st.W-62).forEach(t=>{g.lineWidth=3.5;g.lineJoin='round';g.strokeStyle='rgba(255,255,255,.9)';g.strokeText(t,10,y);g.fillStyle=l[1]||'#222';g.fillText(t,10,y);y+=sz+3.5}));return y}
+function currents(g,st){const C=CUR[st.mode]||CUR[0],warm=C[2]===1,ice=C[6];
+  const sky=g.createLinearGradient(0,0,0,st.H);sky.addColorStop(0,warm?'#8fc3ef':'#c9d6e3');sky.addColorStop(1,warm?'#dceefc':'#eef1f4');g.fillStyle=sky;g.fillRect(0,0,st.W,st.H);
+  const S=Math.min(st.W*.3,st.H*.36)*st.zoom,cx=st.W*.5,cy=st.H*.74,yaw=Math.max(-.9,Math.min(.9,st.yaw))-.5,pit=.42+(st.pitch-.35)*.5;
+  const P=(x,y,z)=>{const r=rot([x,y,z],yaw,pit),f=6/(6-r[2]);return [cx+r[0]*S*f,cy-r[1]*S*f,r[2]]};
+  const quad=(a,col,st2)=>{g.fillStyle=col;g.beginPath();a.forEach((p,i)=>{const q=P(...p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath();g.fill();if(st2){g.strokeStyle=st2;g.lineWidth=1;g.stroke()}};
+  const t=st.t;
+  /* sea: front face (depth) and surface */
+  const sea=warm?'#1f78d1':'#0f4c8a',deep=warm?'#0b3d7a':'#062a52';
+  quad([[-1.2,0,1],[0,0,1],[0,-.42,1],[-1.2,-.42,1]],deep);
+  /* upwelling / warm layer on the front face */
+  if(!warm){for(let i=0;i<10;i++){const u=frac(t*.25+i/10),x=-.2-i*.09,y=-.4+u*.38,q=P(x,y,1),q2=P(x+.04,y+.06,1);g.strokeStyle='rgba(120,220,255,'+(.9-u*.5)+')';g.lineWidth=1.6;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q2[0],q2[1]);g.stroke()}
+    const q=P(-.3,-.33,1);labL(g,q[0],q[1],T('Upwelling: cold deep water rises','అప్‌వెల్లింగ్: లోతైన చల్లని నీరు పైకి'),'#0b4f7a',10.5,'center')}
+  else{quad([[-1.2,0,1],[0,0,1],[0,-.1,1],[-1.2,-.1,1]],'rgba(255,120,60,.55)');const q=P(-.5,-.22,1);labL(g,q[0],q[1],T('Warm surface water','వెచ్చని ఉపరితల నీరు'),'#8a2b00',10.5,'center')}
+  quad([[-1.2,0,-1],[0,0,-1],[0,0,1],[-1.2,0,1]],sea);
+  /* land block */
+  const landTop=warm?'#5f9f45':ice?'#dfe6ea':'#e3c47c',landSide=warm?'#3f7330':ice?'#9fb0bb':'#b8954e';
+  quad([[0,.06,1],[1.25,.06,1],[1.25,-.42,1],[0,-.42,1]],landSide);quad([[0,.06,-1],[1.25,.06,-1],[1.25,.06,1],[0,.06,1]],landTop);quad([[0,0,1],[0,.06,1],[0,.06,-1],[0,0,-1]],landSide);
+  /* current particles flowing along the coast */
+  const dir=(C[3][C[3].length-1][0]>C[3][0][0])?1:-1;/* poleward if latitude grows in north */
+  for(let i=0;i<46;i++){const x=-1.1+((i*37)%46)/46*.95,z=frac(i*.618+t*.18*(dir*(C[3][0][0]>=0?1:-1)))*2-1,q=P(x,.005,z),q2=P(x,.005,z-.09*(dir*(C[3][0][0]>=0?1:-1)));g.strokeStyle=warm?'#ff8a50':'#7fdcff';g.lineWidth=2.2;g.beginPath();g.moveTo(q2[0],q2[1]);g.lineTo(q[0],q[1]);g.stroke();g.fillStyle=g.strokeStyle;g.beginPath();g.arc(q[0],q[1],1.8,0,TAU);g.fill()}
+  let q=P(-.55,.03,.55);labL(g,q[0],q[1],(warm?'🔥 ':'❄ ')+T(C[0]+(warm?' – WARM current':' – COLD current'),C[1]+(warm?' – వెచ్చని ప్రవాహం':' – శీతల ప్రవాహం')),warm?'#b23c00':'#005b8f',12.5,'center');
+  if(warm){
+    /* evaporation → clouds → rain */
+    for(let i=0;i<44;i++){const u=frac(t*.16+i/44),x=-1+u*1.55,y=.04+Math.min(u*1.2,.62),z=((i*53)%44)/44*1.8-.9,p=P(x,y,z);g.fillStyle='rgba(255,255,255,'+(.25+.5*(1-u))+')';g.beginPath();g.arc(p[0],p[1],1.6+u*1.6,0,TAU);g.fill()}
+    q=P(-.75,.2,-.85);labL(g,q[0],q[1],T('Evaporation ↑ warm moist air rises','బాష్పీభవనం ↑ వెచ్చని తేమ గాలి పైకి'),'#5b2a00',10.5,'center');
+    const cl=[[.25,-.5],[.55,0],[.85,.5],[.4,.6],[.75,-.55]];cl.forEach((c,k)=>{const dx=Math.sin(t*.4+k)*.04;for(let j=0;j<5;j++){const p=P(c[0]+dx+(j-2)*.07,.66+(j%2)*.04,c[1]);g.fillStyle='rgba(240,244,250,.95)';g.beginPath();g.arc(p[0],p[1],S*.07,0,TAU);g.fill()}
+      g.strokeStyle='rgba(30,90,200,.75)';g.lineWidth=1.3;for(let r=0;r<6;r++){const u=frac(t*1.3+r/6+k*.17),x=c[0]+dx+(r-2.5)*.05,y=.62-u*.56,a=P(x,y,c[1]),b=P(x-.01,y-.07,c[1]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}});
+    q=P(.55,.8,0);labL(g,q[0],q[1],T('Clouds → RAIN on the coast','మేఘాలు → తీరంపై వర్షం'),'#0d47a1',12,'center');
+    for(let k=0;k<9;k++){const x=.15+(k%3)*.4,z=-.75+Math.floor(k/3)*.7,b=P(x,.06,z),tp=P(x,.2,z);g.fillStyle='#2e6b22';g.beginPath();g.moveTo(tp[0],tp[1]);g.lineTo(b[0]-5,b[1]);g.lineTo(b[0]+5,b[1]);g.closePath();g.fill()}
+    const a1=P(-.5,.42,-.2),a2=P(.1,.42,-.2);g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.moveTo(a1[0],a1[1]);g.lineTo(a2[0],a2[1]);g.stroke();g.beginPath();g.moveTo(a2[0],a2[1]);g.lineTo(a2[0]-8,a2[1]-5);g.moveTo(a2[0],a2[1]);g.lineTo(a2[0]-8,a2[1]+5);g.stroke();
+    q=P(-.2,.47,-.2);labL(g,q[0],q[1],T('moist wind blows onto land →','తేమ గాలి భూమి వైపు →'),'#0d3c6e',10,'center');
+  }else{
+    /* cool sinking air, fog, desert */
+    for(let k=0;k<4;k++){const x=-.95+k*.24,u=frac(t*.35+k*.25),a=P(x,.75-u*.45,0),b=P(x,.68-u*.45,0);g.strokeStyle='rgba(60,90,140,.8)';g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0]-4,b[1]-5);g.moveTo(b[0],b[1]);g.lineTo(b[0]+4,b[1]-5);g.stroke()}
+    q=P(-.25,.9,0);labL(g,q[0],q[1],T('Air cooled from below → heavy, sinks → no rising clouds','కింద నుండి చల్లబడిన గాలి → బరువై కిందకు → మేఘాలు పైకి లేవవు'),'#1a3a66',10.5,'center');
+    for(let k=0;k<14;k++){const x=-.7+frac(k*.37+t*.03)*1.1,z=-.9+(k%7)*.3,p=P(x,.1,z);g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.ellipse(p[0],p[1],S*.16,S*.04,0,0,TAU);g.fill()}
+    q=P(-.3,.2,-.7);labL(g,q[0],q[1],T('Coastal FOG, but no rain','తీర పొగమంచు, కానీ వర్షం లేదు'),'#455a64',11,'center');
+    if(!ice){g.strokeStyle='#c99b4a';g.lineWidth=1.6;for(let k=0;k<5;k++){g.beginPath();for(let j=0;j<=20;j++){const x=.15+j*.052,z=-.85+k*.42,p=P(x,.06+Math.abs(Math.sin(j*.7+k))*.035,z);j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke()}
+      const sp=P(.9,.95,-.4);g.fillStyle='#ffca28';g.beginPath();g.arc(sp[0],sp[1],S*.07,0,TAU);g.fill();
+      q=P(.65,.3,.2);labL(g,q[0],q[1],T('DESERT – dry land','ఎడారి – పొడి భూమి'),'#7a4f10',12.5,'center')}
+    else{for(let k=0;k<3;k++){const u=frac(t*.06+k/3),p=P(-.3-k*.25,.0,u*2-1);g.fillStyle='#fff';g.beginPath();g.moveTo(p[0],p[1]-12);g.lineTo(p[0]+9,p[1]);g.lineTo(p[0]-9,p[1]);g.closePath();g.fill()}
+      q=P(.65,.3,.2);labL(g,q[0],q[1],T('Cold coast, icebergs','చల్లని తీరం, మంచు కొండలు'),'#37474f',12,'center')}}
+  q=P(.7,.1,.6);labL(g,q[0],q[1],T(C[4][0],C[4][1]),warm?'#123d0c':'#5a3a08',11,'center');
+  /* locator globe */
+  const R=Math.min(st.W,st.H)*.13,gx=st.W-R-8,gy=st.H*.3+R*.2,mid=C[3][Math.floor(C[3].length/2)],gyaw=-mid[1]*D,gp=mid[0]*D*.8;
+  const st2={pitch:gp};globeBase(g,st2,R,gx,gy,gyaw);g.strokeStyle=warm?'#ff5722':'#00b0ff';g.lineWidth=2.4;g.beginPath();let pen=false;const pts=[];
+  C[3].forEach(p=>{const r=rot(sph(p[0],p[1]),gyaw,gp);pts.push([gx+r[0]*R,gy-r[1]*R]);pen?g.lineTo(gx+r[0]*R,gy-r[1]*R):g.moveTo(gx+r[0]*R,gy-r[1]*R);pen=true});g.stroke();
+  const u=frac(t*.3)*(pts.length-1),k=Math.floor(u),f=u-k,a=pts[k],b=pts[Math.min(k+1,pts.length-1)];g.fillStyle='#fff';g.beginPath();g.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,3.2,0,TAU);g.fill();
+  const iy=infoL(g,st,[[warm?T('CAUSE: warm water heats the air → more evaporation → warm, moist air rises','కారణం: వెచ్చని నీరు గాలిని వేడి చేస్తుంది → ఎక్కువ బాష్పీభవనం → వెచ్చని తేమ గాలి పైకి లేస్తుంది'):T('CAUSE: cold water cools the air above → air sinks, holds little moisture','కారణం: చల్లని నీరు పై గాలిని చల్లబరుస్తుంది → గాలి కిందకు దిగుతుంది, తేమ తక్కువ'),warm?'#7a1f00':'#0d2b52'],
+    [warm?T('EFFECT: clouds and rain on the coast → humid climate, forests','ఫలితం: తీరంపై మేఘాలు, వర్షం → తేమ వాతావరణం, అడవులు'):(ice?T('EFFECT: very cold coast, fog where it meets warm water','ఫలితం: అతి చల్లని తీరం, వెచ్చని నీటిని కలిసే చోట పొగమంచు'):T('EFFECT: fog but no rain → coastal DESERT; upwelling → rich fishing','ఫలితం: పొగమంచు కానీ వర్షం లేదు → తీర ఎడారి; అప్‌వెల్లింగ్ → సంపన్న చేపల వేట')),warm?'#1b5e20':'#5d3a00'],
+    [T(C[5][0],C[5][1]),'#263238']])}
 /* ---------- registry, cards, controls ---------- */
 const A={solar:{f:solar,t:['3D Solar System','3D సౌర వ్యవస్థ'],h:320,o:{pitch:.42,lab:1}},seasons:{f:seasons,t:['Seasons – tilted axis, equinoxes and solstices','ఋతువులు – వంగిన అక్షం, విషవత్తులు, ఆయనాంతాలు'],h:330,o:{pitch:.4}},eclipse:{f:eclipse,t:['Eclipses – solar and lunar','గ్రహణాలు – సూర్య, చంద్ర'],h:260,o:{pitch:.35}},
   globe:{f:globe,t:['3D Globe – latitudes and longitudes','3D గ్లోబ్ – అక్షాంశాలు, రేఖాంశాలు'],h:330,o:{pitch:.35,yaw:-80*D}},india:{f:indiaTrip,t:["India's journey – from Gondwana to Asia","ఇండియా ప్రయాణం – గోండ్వానా నుండి ఆసియాకు"],h:330,o:{pitch:.2,needIndia:1}},
   interior:{f:interior,t:["Earth's interior – 3D cutaway","భూ అంతర్భాగం – 3D కట్‌అవే"],h:310,o:{pitch:.38}},waves:{f:waves,t:['Seismic waves and shadow zone','భూకంప తరంగాలు, ఛాయా మండలం'],h:320,o:{}},
   pangaea:{f:pangaea,t:['Pangaea to today – continents moving (6 stages)','పాంజియా నుండి నేటి వరకు – ఖండాల కదలిక (6 దశలు)'],h:340,o:{pitch:.25,yaw:-15*D,needIndia:1,mode:0},modes:[['250 Ma','250 Ma'],['200 Ma','200 Ma'],['150 Ma','150 Ma'],['90 Ma','90 Ma'],['50 Ma','50 Ma'],['Today','నేడు']]},
   pbglobe:{f:pbGlobe,t:['Real plate boundaries on the globe','గ్లోబ్‌పై నిజమైన పలకల సరిహద్దులు'],h:330,o:{pitch:.3,yaw:-20*D}},
+  currents:{f:currents,t:['Ocean currents – cause and effect (rain or desert)','సముద్ర ప్రవాహాలు – కారణం, ఫలితం (వర్షం లేదా ఎడారి)'],h:440,o:{pitch:.35},modes:CUR.map(c=>[(c[2]?'🔥 ':'❄ ')+c[0].replace(' (Peru)',''),(c[2]?'🔥 ':'❄ ')+c[1].replace(' (పెరూ)','')])},
   plates:{f:plates,t:['Plate boundaries in 3D','పలకల సరిహద్దులు – 3D'],h:300,o:{},modes:[['Divergent','అపసరణ'],['Ocean–Continent','సముద్ర–ఖండం'],['Continent–Continent','ఖండం–ఖండం'],['Transform','సమాంతర']]}};
 const bst='padding:7px 12px;border-radius:18px;border:1px solid rgba(128,128,128,.45);background:rgba(128,128,128,.12);color:inherit;font-size:13px;font-weight:600';
 function card(a,mode){const X=A[a];if(!X)return '';return `<div class="card g3d" data-a="${a}" data-m="${mode||0}" style="padding:10px"><div style="font-weight:700;margin-bottom:6px">🌐 ${T(X.t[0],X.t[1])}</div><div style="position:relative"><canvas style="width:100%;height:${X.h}px;display:block;border-radius:10px;touch-action:pan-y"></canvas><button data-c="fs" style="position:absolute;right:8px;top:8px;${bst};background:rgba(255,255,255,.92);color:#333">⛶</button></div>
