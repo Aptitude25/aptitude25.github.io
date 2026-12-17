@@ -846,6 +846,7 @@ function hnBody(n){const k=LANG==='te'?1:0;let h='';
   if(n.reg)h+=hnTable({t:['Who ruled where in this period','ఈ కాలంలో ఎక్కడ ఎవరు పాలించారు'],h:[['Region','ప్రాంతం'],['Rulers / cultures','పాలకులు / సంస్కృతులు'],['Dates','కాలం']],r:n.reg});
   if(n.sec)HN_SEC.forEach(([s,e,t])=>{const a=n.sec[s];if(a&&a.length)h+=`<div class="card"><div style="font-weight:700;margin-bottom:6px">${k?t:e}</div><ul style="margin:0;padding-left:20px;line-height:1.65">${a.map(x=>`<li style="margin-bottom:6px">${esc(hnTxt(x))}</li>`).join('')}</ul></div>`});
   if(n.gs)n.gs.forEach(([hd,a])=>{h+=`<div class="card"><div style="font-weight:700;margin-bottom:6px;color:var(--teal)">${esc(hnTxt(hd))}</div><ul style="margin:0;padding-left:20px;line-height:1.65">${a.map(x=>`<li style="margin-bottom:6px">${esc(hnTxt(x))}</li>`).join('')}</ul></div>`});
+  if(n.rel)h+=`<div class="card" style="border:1px solid rgba(30,79,160,.45);background:rgba(30,79,160,.06)"><div style="font-weight:700;margin-bottom:6px;color:#1e4fa0">🔗 ${L('Related facts (static GK)','సంబంధిత అంశాలు (స్థిర జీకే)')}</div><ul style="margin:0;padding-left:20px;line-height:1.65">${n.rel.map(x=>`<li style="margin-bottom:6px">${esc(hnTxt(x))}</li>`).join('')}</ul></div>`;
   if(n.rem)h+=`<div class="card" style="border:1px solid rgba(246,196,83,.55);background:rgba(246,196,83,.08)"><div style="font-weight:700;margin-bottom:6px">⭐ ${L('Remember','గుర్తుంచుకోండి')}</div><ol style="margin:0;padding-left:20px;line-height:1.65">${n.rem.map(x=>`<li style="margin-bottom:6px;font-weight:600">${esc(hnTxt(x))}</li>`).join('')}</ol></div>`;
   if(n.p&&n.p.length&&!n.sec)h+=`<div class="card"><ol style="margin:0;padding-left:20px;line-height:1.65">${n.p.map(x=>`<li style="margin-bottom:8px">${esc(x[k])}</li>`).join('')}</ol></div>`;
   const tbs=(n.tb||[]).concat(...(n.tbk||[]).map(q=>{const m=(NOTES()||[]).find(y=>y.k===q);return m&&m.tb||[]}));
@@ -954,6 +955,7 @@ async function hnPDF(i){const V=hnV(),n=V[i];if(!n)return;if(!window.jspdf)retur
       const img=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(sv)});
       let w=CW,hh=CW*vb[1]/vb[0];if(hh>BOT-300){hh=BOT-300;w=hh*vb[0]/vb[1]}head('🗺️ '+hnTxt(mp.t||['Map','పటం']));need(hh+20);x.drawImage(img,M+(CW-w)/2,y-10,w,hh);y+=hh+20}}catch(e){}}
   if(n.gs)n.gs.forEach(([hd,a])=>{head(cv(hd));a.forEach(z=>{const ls=wrap(hnTxt(z),21,false,CW-34);ls.forEach((l,li)=>{need(33);if(!li){x.fillStyle='#2e7d32';x.beginPath();x.arc(M+12,y-8,5,0,7);x.fill()}text(l,M+30,21,false,'#22243a');y+=33});y+=6})});
+  if(n.rel){head(L('🔗 Related facts','🔗 సంబంధిత అంశాలు'));n.rel.forEach((z,zi)=>{const ls=wrap(hnTxt(z),21,false,CW-44);ls.forEach((l,li)=>{need(33);if(!li)text('•',M+8,21,true,'#1e4fa0');text(l,M+44,21,false,'#22243a');y+=33});y+=6})}
   if(n.rem){head(L('⭐ Remember','⭐ గుర్తుంచుకోండి'));n.rem.forEach((z,zi)=>{const ls=wrap(hnTxt(z),21,true,CW-44);ls.forEach((l,li)=>{need(33);if(!li)text((zi+1)+'.',M,21,true,'#b4462b');text(l,M+44,21,true,'#3a1d10');y+=33});y+=6})}
   if(n.reg)table({t:['Who ruled where in this period','ఈ కాలంలో ఎక్కడ ఎవరు పాలించారు'],h:[['Region','ప్రాంతం'],['Rulers / cultures','పాలకులు / సంస్కృతులు'],['Dates','కాలం']],r:n.reg});
   if(n.sec)HN_SEC.forEach(([s0,e,t])=>{const a=n.sec[s0];if(a&&a.length){head(k?t:e);a.forEach(z=>{const ls=wrap(hnTxt(z),21,false,CW-34);ls.forEach((l,li)=>{need(33);if(!li){x.fillStyle='#b4462b';x.beginPath();x.arc(M+12,y-8,5,0,7);x.fill()}text(l,M+30,21,false,'#22243a');y+=33});y+=6})}});
@@ -1261,5 +1263,46 @@ async function makePDFte(dt,sol,cx,opt){if(!window.jspdf){toast(L('PDF tool not 
   else go('login');if(LANG==='te')setLang('te')})();
 addEventListener('online',()=>{flush();const c=data&&data.cur;if(c&&!c.done&&ex&&c.end<Date.now())finish()});
 </script>
+<style>
+.dm-btn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(246,196,83,.65);background:linear-gradient(145deg,#1d2656,#5a1430);color:#f6c453;font-size:20px;line-height:1;cursor:pointer;margin-right:10px;box-shadow:0 3px 10px rgba(29,38,86,.3)}
+#dm-ov{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+#dm-ov.on{opacity:1;pointer-events:auto}
+#dm{position:fixed;top:0;left:0;bottom:0;width:min(82vw,320px);z-index:61;transform:translateX(-102%);transition:transform .28s ease;background:linear-gradient(180deg,#0f1638 0%,#1d2656 55%,#3a1030 100%);color:#fff;overflow-y:auto;box-shadow:6px 0 28px rgba(0,0,0,.45);border-right:2px solid #f6c453}
+#dm.on{transform:none}
+#dm .dm-hd{padding:26px 18px 18px;background:radial-gradient(circle at 85% 10%,rgba(246,196,83,.35),transparent 60%);border-bottom:1px solid rgba(246,196,83,.35)}
+#dm .dm-ap{font-family:inherit;font-weight:800;font-size:1.35rem;letter-spacing:.5px;color:#f6c453;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+#dm .dm-us{font-size:.85rem;opacity:.85;margin-top:4px}
+#dm .dm-sec{margin:16px 18px 6px;font-size:.72rem;font-weight:800;letter-spacing:2px;color:#f6c453;text-transform:uppercase}
+#dm .dm-it{display:flex;align-items:center;gap:12px;width:calc(100% - 20px);margin:3px 10px;padding:11px 12px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:.98rem;font-weight:600;text-align:left;cursor:pointer}
+#dm .dm-it:active,#dm .dm-it:hover{background:rgba(246,196,83,.14)}
+#dm .dm-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.08);border:1px solid rgba(246,196,83,.35)}
+#dm .dm-ln{height:2px;margin:16px 18px;background:linear-gradient(90deg,transparent,#f6c453,transparent);position:relative}
+#dm .dm-ln:after{content:'◆';position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);color:#f6c453;font-size:11px;background:#1d2656;padding:0 6px}
+#dm .dm-ft{padding:18px;font-size:.75rem;opacity:.6;text-align:center}
+</style>
+<div id="dm-ov" onclick="dmClose()"></div>
+<nav id="dm" aria-label="Menu"></nav>
+<script>
+function dmClose(){document.getElementById('dm').classList.remove('on');document.getElementById('dm-ov').classList.remove('on')}
+function dmGo(f){dmClose();setTimeout(f,120)}
+function dmTest(cls){go('home');setTimeout(()=>{const c=document.querySelector('#v-home .card.today'+(cls?'.'+cls:''));if(c)c.scrollIntoView({behavior:'smooth',block:'start'})},150)}
+function dmOpen(){const it=(ic,en,te,f)=>`<button class="dm-it" onclick="dmGo(()=>{${f}})"><span class="dm-ic">${ic}</span><span>${L(en,te)}</span></button>`;
+  const vis=cls=>{const c=document.querySelector('#v-home .card.today'+(cls?'.'+cls:''));return c&&getComputedStyle(c).display!=='none'};
+  let h=`<div class="dm-hd"><div class="dm-ap">✦ Aptitude Daily</div><div class="dm-us">${user?esc(user.name||'Aspirant'):''}</div></div>`;
+  const N=[];if(isAdm()||(user&&user.hn))N.push(it('📜','History notes','చరిత్ర నోట్స్',"NSET='h';hnOpen()"));
+  if(isAdm()||(user&&user.ca))N.push(it('📘','Current Affairs notes','కరెంట్ అఫైర్స్ నోట్స్',"NSET='c';CNCAT='all';hnOpen()"));
+  if(isAdm()||(user&&user.geo))N.push(it('🌏','Geography notes','భూగోళశాస్త్రం నోట్స్',"NSET='g';hnOpen()"));
+  if(N.length)h+=`<div class="dm-sec">${L('Notes','నోట్స్')}</div>`+N.join('')+`<div class="dm-ln"></div>`;
+  h+=`<div class="dm-sec">${L('Tests','పరీక్షలు')}</div>`;
+  [['','🧮','Arithmetic & Reasoning','అంకగణితం & రీజనింగ్'],['hist','🏺','History','చరిత్ర'],['geo','🗺️','Geography','భూగోళశాస్త్రం'],['pol','⚖️','Indian Polity','భారత రాజ్యాంగం'],['sci','🔬','Science & Technology','సైన్స్ & టెక్నాలజీ'],['ca','📰','Current Affairs','కరెంట్ అఫైర్స్']].forEach(t=>{if(vis(t[0]))h+=it(t[1],t[2],t[3],`dmTest('${t[0]}')`)});
+  if(isAdm()||(user&&user.ca))h+=it('📝','Statement practice (CA)','స్టేట్‌మెంట్ ప్రశ్నలు (CA)','cnStFrom(-1)');
+  h+=it('🗂️','All papers','అన్ని పేపర్లు',"go('archive')");
+  if(isAdm()||(user&&user.pr))h+=it('⭐','Practice','అభ్యాసం',"go('practice')");
+  h+=`<div class="dm-ln"></div>`+it('🏠','Home','హోమ్',"go('home');window.scrollTo(0,0)")+it('👤','Profile','ప్రొఫైల్',"go('profile')");
+  h+=`<div class="dm-ft">Designed by Sivananda Pujari</div>`;
+  const d=document.getElementById('dm');d.innerHTML=h;d.classList.add('on');document.getElementById('dm-ov').classList.add('on')}
+document.querySelectorAll('#v-home > .top, #v-notes > .top, #v-archive > .top, #v-practice > .top, #v-profile > .top').forEach(t=>{const b=document.createElement('button');b.className='dm-btn';b.textContent='☰';b.setAttribute('aria-label','Menu');b.onclick=dmOpen;t.style.alignItems='center';t.insertBefore(b,t.firstChild)});
+</script>
+
 </body>
 </html>
