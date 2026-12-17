@@ -241,9 +241,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
 
 <!-- HOME -->
 <section class="view" id="v-home">
-  <div class="top"><div><div class="mut xs" id="h-greet">Good evening</div><div style="font-weight:700;font-size:1.2rem" id="h-name">—</div></div><div class="row" style="flex:none;gap:8px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button><div class="avatar" id="h-av">A</div></div></div>
-  <div class="subj-bar"><select id="subj-sel" aria-label="Exam subject" onchange="subjChange(this.value)"></select></div>
-  <div class="card hid" id="subj-hint"><div class="h3" id="subj-hint-t">Choose an exam subject</div><div class="mut sm" id="subj-hint-s">Select a subject from the dropdown above, or use the ☰ menu.</div></div>
+  <div class="top"><div style="display:none"><div class="mut xs" id="h-greet">Good evening</div><div id="h-name">—</div></div><div class="subj-bar"><select id="subj-sel" aria-label="Exam subject" onchange="subjChange(this.value)"><option value="none">Select exam subject ▾</option></select></div><div class="row" style="flex:none;gap:8px"><button class="langbtn nt" onclick="toggleLang()">తెలుగు</button><div class="avatar" id="h-av">A</div></div></div>
   <div class="card today">
     <h2 class="brand nt">Arithmetic</h2>
     <div class="meta"><span id="t-date">—</span><span>30 Qs · 36 Min</span></div>
@@ -1275,8 +1273,10 @@ addEventListener('online',()=>{flush();const c=data&&data.cur;if(c&&!c.done&&ex&
 <style>
 .dm-btn{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(246,196,83,.65);background:linear-gradient(145deg,#1d2656,#5a1430);color:#f6c453;font-size:20px;line-height:1;cursor:pointer;margin-right:10px;box-shadow:0 3px 10px rgba(29,38,86,.3)}
 .hid{display:none!important}
-.subj-bar{margin:0 0 14px}
-.subj-bar select{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--gold);background:#1d2656;color:#fff;font:600 1rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer}
+#v-home > .top{position:sticky;top:0;z-index:30;padding:8px 0;gap:8px;align-items:center;backdrop-filter:blur(10px)}
+body.lite #v-home > .top{background:rgba(238,241,246,.96)}
+.subj-bar{flex:1;min-width:0}
+.subj-bar select{width:100%;height:42px;padding:0 12px;border-radius:12px;border:1px solid #c9a227;background:#fff;color:#1b2140;font:600 .95rem Poppins,'Noto Sans Telugu',sans-serif;cursor:pointer;-webkit-appearance:menulist}
 #dm-ov{position:fixed;inset:0;background:rgba(10,12,30,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
 #dm-ov.on{opacity:1;pointer-events:auto}
 #dm{position:fixed;top:0;left:0;bottom:0;width:min(82vw,320px);z-index:61;transform:translateX(-102%);transition:transform .28s ease;background:linear-gradient(180deg,#0f1638 0%,#1d2656 55%,#3a1030 100%);color:#fff;overflow-y:auto;box-shadow:6px 0 28px rgba(0,0,0,.45);border-right:2px solid #f6c453}
@@ -1309,7 +1309,7 @@ function subjBuild(){const s=document.getElementById('subj-sel');if(!s)return;co
 function subjChange(v){SUBJ_SEL=v==='none'?null:subjCls(v);selSubj(SUBJ_SEL)}
 function selSubj(cls){const h=document.getElementById('v-home');if(!h)return;
   [...h.children].forEach(el=>{if(el.classList.contains('top')||el.classList.contains('subj-bar')||el.id==='install-card')return;el.classList.add('hid')});
-  if(cls===null||cls===undefined){document.getElementById('subj-hint').classList.remove('hid');return}
+  if(cls===null||cls===undefined)return;
   const c=h.querySelector(':scope > .card'+(cls===''?'.today:not(.hist):not(.geo):not(.pol):not(.sci):not(.ca)':'.today.'+cls));if(c)c.classList.remove('hid')}
 function dmTest(cls){SUBJ_SEL=cls;go('home');window.scrollTo(0,0)}
 function dmOpen(){const it=(ic,en,te,f)=>`<button class="dm-it" onclick="dmGo(()=>{${f}})"><span class="dm-ic">${ic}</span><span>${L(en,te)}</span></button>`;
@@ -1326,6 +1326,7 @@ function dmOpen(){const it=(ic,en,te,f)=>`<button class="dm-it" onclick="dmGo(()
   h+=`<div class="dm-ft">Designed by Sivananda Pujari</div>`;
   const d=document.getElementById('dm');d.innerHTML=h;d.classList.add('on');document.getElementById('dm-ov').classList.add('on')}
 document.querySelectorAll('#v-home > .top, #v-notes > .top, #v-archive > .top, #v-practice > .top, #v-profile > .top').forEach(t=>{const b=document.createElement('button');b.className='dm-btn';b.textContent='☰';b.setAttribute('aria-label','Menu');b.onclick=dmOpen;t.style.alignItems='center';t.insertBefore(b,t.firstChild)});
+selSubj(SUBJ_SEL);
 </script>
 
 <script src="gloss.js?v=3" defer></script>
