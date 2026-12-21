@@ -250,7 +250,7 @@ body.lite .modal .sheet,body.cbt .modal .sheet{background:#fff;color:#1f2937}
   <div class="card today hist">
     <h2 class="brand">History</h2>
     <div class="seg nt" id="htabs" style="margin-top:8px"></div>
-    <div id="htab-d"><div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span></div>
+    <div id="htab-d"><div class="meta"><span class="hdate"></span><span>30 Qs · 30 Min</span><span>8 Ancient · 8 Medieval · 14 Modern</span></div>
     <div id="h-act"></div></div>
     <div id="htab-ap" style="display:none"><div class="meta"><span>📝 75 Qs</span><span>⏱ 75 Min</span><span>➖ ⅓ neg.</span><span>🏛 Group-II Mains</span></div><div id="aph-act"></div></div>
   </div>
@@ -709,12 +709,12 @@ function histPaper(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];
     if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
     const t=typeof HIST_TE!=='undefined'&&HIST_TE[x.b];if(t){q.tq=t[0];q.to=ord.map(i=>t[1][i]);q.te=t[2];if(t[3])q.ttbl=[['జాబితా-I ('+t[3].h1+')','జాబితా-II ('+t[3].h2+')']].concat(t[3].l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+t[3].l2[k]]))}
     return q})}
-function HOPT(){return {brand:'HISTORY DAILY 30',sub:L('Indian & AP History and Culture  |  APPSC Group 1 / Group 2 pattern','భారత & ఏపీ చరిత్ర, సంస్కృతి  |  APPSC గ్రూప్ 1 / గ్రూప్ 2 పద్ధతి'),mins:30}}
+function HOPT(){return {brand:'HISTORY DAILY 30',sub:L('Indian History: 8 Ancient, 8 Medieval, 14 Modern  |  APPSC Group 1 / Group 2 pattern','భారత చరిత్ర: ప్రాచీన 8, మధ్యయుగ 8, ఆధునిక 14  |  APPSC గ్రూప్ 1 / గ్రూప్ 2 పద్ధతి'),mins:30}}
 function startHist(dt){const k='H:'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
   if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the history paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
   startExam({key:k,title:'History Prelims · '+fdate(dt),date:dt,secs:HIST_SECS,mode:'hist',qs:histPaper(dt)})}
 function histPDF(dt,sol,noKey){const a=data.att['H:'+dt],qs=a&&a.qs?a.qs:histPaper(dt);
-  makePDF(dt,sol,{qs,title:L('History & Culture Daily Prelims - '+fdate(dt),'చరిత్ర & సంస్కృతి రోజువారీ ప్రిలిమ్స్ - '+(trText(fdate(dt))||fdate(dt))),name:'History-Prelims-'+dt},Object.assign(HOPT(),{att:a||null,noKey:!!noKey,gk:'H:'+dt}))}
+  makePDF(dt,sol,{qs,title:L('Indian History Daily Prelims - '+fdate(dt),'భారత చరిత్ర రోజువారీ ప్రిలిమ్స్ - '+(trText(fdate(dt))||fdate(dt))),name:'History-Prelims-'+dt},Object.assign(HOPT(),{att:a||null,noKey:!!noKey,gk:'H:'+dt}))}
 function histPdfMenu(dt){if(!(isAdm()||!!(user&&user.pdf)))return histPDF(dt,false);sheet(`<div class="h3">History paper · ${fdate(dt)}</div>
   <button class="btn" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',true)">📘 Paper with answers &amp; explanations${data.att['H:'+dt]?' (with my answers)':''}</button>
   <button class="btn ghost" style="margin-bottom:10px" onclick="closeSheet();histPDF('${dt}',false)">📄 Question paper (answer key at end)</button>
