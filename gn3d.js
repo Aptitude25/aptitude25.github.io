@@ -1,7 +1,7 @@
 /* Geography notes – 3D animations (plain canvas, no libraries). Designed by Sivananda Pujari. */
 (function(){
 const TAU=Math.PI*2,D=Math.PI/180,te=()=>typeof LANG!=='undefined'&&LANG==='te',T=(e,t)=>te()?t:e;
-const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-earth3':['latlong','globe','seasons','eclipse'],'g-earth':['solar','latlong','globe','seasons','eclipse'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates'],'g-ocean':['currents']};
+const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-ll':['latlong','globe'],'g-earth3':['latlong','globe','seasons','eclipse'],'g-earth':['solar','latlong','globe','seasons','eclipse'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates'],'g-ocean':['currents']};
 const MODE0={'g-mountains':2,'g-volcano':1,'g-quake':3};
 function rot(p,yaw,pitch){let x=p[0],y=p[1],z=p[2],c=Math.cos(yaw),s=Math.sin(yaw);const x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(pitch);s=Math.sin(pitch);return [x1,y*c-z1*s,y*s+z1*c]}
 const stars=[];for(let i=0;i<160;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2]);
