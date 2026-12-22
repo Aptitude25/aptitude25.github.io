@@ -1,7 +1,7 @@
 /* Geography notes – 3D animations (plain canvas, no libraries). Designed by Sivananda Pujari. */
 (function(){
 const TAU=Math.PI*2,D=Math.PI/180,te=()=>typeof LANG!=='undefined'&&LANG==='te',T=(e,t)=>te()?t:e;
-const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates'],'g-ocean':['currents']};
+const CH={'g-solar':['solar','seasons','eclipse'],'g-latlong':['globe'],'g-earth':['solar','latlong','globe','seasons','eclipse'],'g-interior':['interior','waves'],'g-plates':['pangaea','pbglobe','plates','india'],'g-quake':['waves','plates'],'g-mountains':['plates'],'g-volcano':['plates'],'g-ocean':['currents']};
 const MODE0={'g-mountains':2,'g-volcano':1,'g-quake':3};
 function rot(p,yaw,pitch){let x=p[0],y=p[1],z=p[2],c=Math.cos(yaw),s=Math.sin(yaw);const x1=x*c+z*s,z1=-x*s+z*c;c=Math.cos(pitch);s=Math.sin(pitch);return [x1,y*c-z1*s,y*s+z1*c]}
 const stars=[];for(let i=0;i<160;i++)stars.push([Math.random(),Math.random(),Math.random()*1.2+.2]);
@@ -232,8 +232,49 @@ function currents(g,st){const C=CUR[st.mode]||CUR[0],warm=C[2]===1,ice=C[6];
   const iy=infoL(g,st,[[warm?T('CAUSE: warm water heats the air → more evaporation → warm, moist air rises','కారణం: వెచ్చని నీరు గాలిని వేడి చేస్తుంది → ఎక్కువ బాష్పీభవనం → వెచ్చని తేమ గాలి పైకి లేస్తుంది'):T('CAUSE: cold water cools the air above → air sinks, holds little moisture','కారణం: చల్లని నీరు పై గాలిని చల్లబరుస్తుంది → గాలి కిందకు దిగుతుంది, తేమ తక్కువ'),warm?'#7a1f00':'#0d2b52'],
     [warm?T('EFFECT: clouds and rain on the coast → humid climate, forests','ఫలితం: తీరంపై మేఘాలు, వర్షం → తేమ వాతావరణం, అడవులు'):(ice?T('EFFECT: very cold coast, fog where it meets warm water','ఫలితం: అతి చల్లని తీరం, వెచ్చని నీటిని కలిసే చోట పొగమంచు'):T('EFFECT: fog but no rain → coastal DESERT; upwelling → rich fishing','ఫలితం: పొగమంచు కానీ వర్షం లేదు → తీర ఎడారి; అప్‌వెల్లింగ్ → సంపన్న చేపల వేట')),warm?'#1b5e20':'#5d3a00'],
     [T(C[5][0],C[5][1]),'#263238']])}
+/* ---------- latitude & longitude lesson (animated, step by step) ---------- */
+function latlong(g,st){bg(g,st);const W=st.W,H=st.H,DUR=9,step=st.mode?st.mode-1:Math.floor(st.t/DUR)%6,u=st.mode?st.t%DUR:st.t%DUR,p=Math.min(1,u/6.5);
+  const R=Math.min(W*.4,H*.31)*st.zoom,cx=W/2,cy=H*.62;
+  const cap=(a,b)=>info(g,st,[[(step+1)+'/6 · '+a,'#ffe9a8'],[b,'#cfe3ff']]);
+  const ln=(x1,y1,x2,y2,c,w,d)=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d||[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([])};
+  if(step===2){ /* side cut: latitude is an angle from the centre */
+    g.fillStyle='#123f7c';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();ln(cx-R,cy,cx+R,cy,'#ff5252',3);ln(cx,cy-R-10,cx,cy+R+10,'#bbb',1,[4,4]);
+    const seq=[23.5,66.5,90,15],k=Math.min(3,Math.floor(u/2.25)),f=Math.min(1,(u-k*2.25)/1.4),from=k?seq[k-1]:0,a=from+(seq[k]-from)*f,ar=a*D,X=cx+R*Math.cos(ar),Y=cy-R*Math.sin(ar);
+    ln(cx,cy,cx+R,cy,'#fff',2);ln(cx,cy,X,Y,'#ffd54f',2.6);g.strokeStyle='#ffd54f';g.lineWidth=2;g.beginPath();g.arc(cx,cy,R*.32,-ar,0);g.stroke();
+    ln(cx-R*Math.cos(ar),Y,X,Y,'#81d4fa',1.6,[5,4]);ball(g,X,Y,6,'#ffd54f',-1,-1);
+    label(g,cx+R*.36,cy-R*.1,Math.round(a*2)/2+'°N','#ffd54f',15);label(g,cx-R+4,cy+16,T('Equator 0°','భూమధ్యరేఖ 0°'),'#ff8a80',12);label(g,cx,cy-R-14,T('North Pole 90°N','ఉత్తర ధ్రువం 90°ఉ'),'#fff',11,'center');label(g,cx-6,cy+4,'•','#fff',20);
+    cap(T('Latitude = angle from the Equator, measured at the centre of the Earth','అక్షాంశం = భూకేంద్రం వద్ద భూమధ్యరేఖ నుండి కోణం'),T('23½° Tropic · 66½° Arctic Circle · 90° Pole · 15° N passes near Guntakal','23½° కర్కటరేఖ · 66½° ఆర్కిటిక్ · 90° ధ్రువం · 15°ఉ గుంతకల్ సమీపంలో'));return}
+  if(step===4){ /* view from above the North Pole: longitude and time */
+    g.fillStyle='#123f7c';g.beginPath();g.arc(cx,cy,R,0,TAU);g.fill();
+    for(let l=0;l<360;l+=15){const a=(90-l)*D;ln(cx,cy,cx+R*Math.cos(a),cy-R*Math.sin(a),'rgba(255,255,255,.22)',.8)}
+    const lon=82.5*Math.min(1,u/3)+ (u>4?(180-82.5)*Math.min(1,(u-4)/3):0),end=Math.PI/2,A=end-lon*D;
+    g.fillStyle='rgba(255,213,79,.3)';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,R,A,end);g.closePath();g.fill();
+    ln(cx,cy,cx,cy+R,'#69f0ae',3);ln(cx,cy,cx+R*Math.cos(A),cy+R*Math.sin(A),'#ffd54f',3);
+    const h=lon/15,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+    label(g,cx,cy+R+16,T('Greenwich 0° · 12:00 noon','గ్రీనిచ్ 0° · మధ్యాహ్నం 12:00'),'#69f0ae',12,'center');label(g,cx,cy-R-8,'180°','#eee',12,'center');label(g,cx+R+4,cy+4,'90°E','#fff',11);label(g,cx-R-4,cy+4,'90°W','#fff',11,'right');
+    label(g,cx,cy-R*.45,Math.round(lon*2)/2+'°E  =  +'+hh+' h '+mm+' min','#ffd54f',15,'center');label(g,cx,cy-5,'N','#fff',13,'center');
+    cap(T('Longitude = angle east or west of Greenwich (seen from above the North Pole)','రేఖాంశం = గ్రీనిచ్‌కు తూర్పు/పడమర కోణం (ఉత్తర ధ్రువం పైనుండి)'),T('Earth turns 360° in 24 hours: 15° = 1 hour, 1° = 4 minutes. IST 82½°E = +5:30','24 గంటల్లో 360°: 15° = 1 గంట, 1° = 4 నిమిషాలు. IST 82½°తూ = +5:30'));return}
+  const yaw=st.yaw-60*D+(step===3?(u/DUR)*1.6-.8:Math.sin(st.t*.35)*.35);globeBase(g,st,R,cx,cy,yaw);
+  const lat=(la,c,w,d,f)=>gline(g,st,R,cx,cy,yaw,v=>[la,-yaw/D-180+360*v*(f==null?1:f)],c,w,d),lon=(lo,c,w,d,f)=>gline(g,st,R,cx,cy,yaw,v=>[90-180*v*(f==null?1:f),lo],c,w,d);
+  const tag=(la,lo,s,c,al,dy)=>{const r=rot(sph(la,lo),yaw,st.pitch);if(r[2]>0)label(g,cx+r[0]*R,cy-r[1]*R+(dy||-4),s,c,11.5,al||'center')};
+  const side=(la,s,c)=>{const r=rot(sph(la,-yaw/D+58),yaw,st.pitch);label(g,Math.min(W-6,cx+R+6),cy-r[1]*R+4,s,c,11,'right')};
+  if(step===0){ /* equator and hemispheres */
+    lat(0,'#ff5252',3.5,0,p);if(p>=1){const b=.6+.4*Math.sin(u*4);g.globalAlpha=b;label(g,cx,cy-R*.55,T('NORTHERN HEMISPHERE','ఉత్తరార్ధగోళం'),'#fff',13,'center');label(g,cx,cy+R*.62,T('SOUTHERN HEMISPHERE','దక్షిణార్ధగోళం'),'#fff',13,'center');g.globalAlpha=1}
+    tag(0,-yaw/D,T('EQUATOR 0°','భూమధ్యరేఖ 0°'),'#ff8a80','center',-7);
+    cap(T('Equator: the 0° latitude, midway between the two poles','భూమధ్యరేఖ: రెండు ధ్రువాల మధ్య 0° అక్షాంశం'),T('It is the longest latitude (about 40,075 km) and divides the Earth into two halves','ఇది అతి పొడవైన అక్షాంశం (సుమారు 40,075 కి.మీ); భూమిని రెండు భాగాలు చేస్తుంది'));return}
+  if(step===1){const L=[[0,'Equator 0°','భూమధ్యరేఖ 0°','#ff8a80'],[23.5,'Cancer 23½°N','కర్కటరేఖ 23½°ఉ','#ffb74d'],[-23.5,'Capricorn 23½°S','మకరరేఖ 23½°ద','#ffb74d'],[66.5,'Arctic 66½°N','ఆర్కిటిక్ 66½°ఉ','#81d4fa'],[-66.5,'Antarctic 66½°S','అంటార్కిటిక్ 66½°ద','#81d4fa']],n=Math.floor(u/1.2);
+    for(let la=-75;la<=75;la+=15)lat(la,'rgba(255,255,255,.28)',.8);L.forEach((l,i)=>{if(i<=n){lat(l[0],l[3],2.4,i?[6,4]:0,i===n?Math.min(1,(u-i*1.2)/1):1);side(l[0],T(l[1],l[2]),l[3])}});
+    cap(T('Latitudes (parallels): circles running east–west','అక్షాంశాలు: తూర్పు–పడమరగా ఉండే వృత్తాలు'),T('They never meet, become smaller towards the poles; 1° of latitude ≈ 111 km','ఇవి కలవవు; ధ్రువాల వైపు చిన్నవవుతాయి; 1° ≈ 111 కి.మీ'));return}
+  if(step===3){const n=Math.floor(p*24);for(let i=0;i<n;i++)lon(-180+i*15,'rgba(255,255,255,.35)',.8);lon(0,'#69f0ae',3,0,p);lon(82.5,'#ce93d8',2.6,0,p);lon(180,'#fff',2,[6,4],p);
+    if(p>=1){tag(25,0,T('Greenwich 0°','గ్రీనిచ్ 0°'),'#69f0ae','right');tag(-15,82.5,'IST 82½°E','#e1bee7','left');tag(35,-35,T('WEST','పడమర'),'#fff');tag(35,40,T('EAST','తూర్పు'),'#fff')}
+    cap(T('Longitudes (meridians): half circles from pole to pole','రేఖాంశాలు: ధ్రువం నుండి ధ్రువం వరకు అర్ధవృత్తాలు'),T('All are equal in length and meet at the poles. 0° Greenwich, 180° date line','అన్నీ సమాన పొడవు, ధ్రువాల వద్ద కలుస్తాయి. 0° గ్రీనిచ్, 180° దినరేఖ'));return}
+  /* 6: grid and locating a place */
+  for(let la=-75;la<=75;la+=15)lat(la,'rgba(255,255,255,.22)',.7);for(let lo=-180;lo<180;lo+=15)lon(lo,'rgba(255,255,255,.22)',.7);lat(0,'#ff5252',2);lon(0,'#69f0ae',2);
+  const f1=Math.min(1,u/2.5),f2=Math.min(1,Math.max(0,(u-2.7)/2.5));lat(15.17,'#ffd54f',2.8,0,f1);if(f2)lon(77.37,'#ff80ab',2.8,0,f2);
+  if(f2>=1){const r=rot(sph(15.17,77.37),yaw,st.pitch);if(r[2]>0){const X=cx+r[0]*R,Y=cy-r[1]*R;ball(g,X,Y,5+2*Math.sin(u*6),'#ffeb3b',-1,-1);label(g,Math.max(80,Math.min(X,W-85)),Y-14,T('Guntakal 15.2°N, 77.4°E','గుంతకల్ 15.2°ఉ, 77.4°తూ'),'#fff',12,'center')}}
+  cap(T('Latitude + longitude = the exact address of a place','అక్షాంశం + రేఖాంశం = స్థలం ఖచ్చిత చిరునామా'),T('Yellow: latitude of the place. Pink: its longitude. Where they cross is the place.','పసుపు: అక్షాంశం. గులాబీ: రేఖాంశం. రెండూ కలిసేచోటే ఆ స్థలం.'))}
 /* ---------- registry, cards, controls ---------- */
-const A={solar:{f:solar,t:['3D Solar System','3D సౌర వ్యవస్థ'],h:320,o:{pitch:.42,lab:1}},seasons:{f:seasons,t:['Seasons – tilted axis, equinoxes and solstices','ఋతువులు – వంగిన అక్షం, విషవత్తులు, ఆయనాంతాలు'],h:330,o:{pitch:.4}},eclipse:{f:eclipse,t:['Eclipses – solar and lunar','గ్రహణాలు – సూర్య, చంద్ర'],h:260,o:{pitch:.35}},
+const A={latlong:{f:latlong,t:['Animation – Equator, latitudes and longitudes','యానిమేషన్ – భూమధ్యరేఖ, అక్షాంశాలు, రేఖాంశాలు'],h:420,o:{pitch:.35},modes:[['▶ All','▶ అన్నీ'],['1 Equator','1 భూమధ్యరేఖ'],['2 Latitudes','2 అక్షాంశాలు'],['3 Lat. angle','3 అక్షాంశ కోణం'],['4 Longitudes','4 రేఖాంశాలు'],['5 Time','5 సమయం'],['6 Locate','6 స్థలం']]},solar:{f:solar,t:['3D Solar System','3D సౌర వ్యవస్థ'],h:320,o:{pitch:.42,lab:1}},seasons:{f:seasons,t:['Seasons – tilted axis, equinoxes and solstices','ఋతువులు – వంగిన అక్షం, విషవత్తులు, ఆయనాంతాలు'],h:330,o:{pitch:.4}},eclipse:{f:eclipse,t:['Eclipses – solar and lunar','గ్రహణాలు – సూర్య, చంద్ర'],h:260,o:{pitch:.35}},
   globe:{f:globe,t:['3D Globe – latitudes and longitudes','3D గ్లోబ్ – అక్షాంశాలు, రేఖాంశాలు'],h:330,o:{pitch:.35,yaw:-80*D}},india:{f:indiaTrip,t:["India's journey – from Gondwana to Asia","ఇండియా ప్రయాణం – గోండ్వానా నుండి ఆసియాకు"],h:330,o:{pitch:.2,needIndia:1}},
   interior:{f:interior,t:["Earth's interior – 3D cutaway","భూ అంతర్భాగం – 3D కట్‌అవే"],h:310,o:{pitch:.38}},waves:{f:waves,t:['Seismic waves and shadow zone','భూకంప తరంగాలు, ఛాయా మండలం'],h:320,o:{}},
   pangaea:{f:pangaea,t:['Pangaea to today – continents moving (6 stages)','పాంజియా నుండి నేటి వరకు – ఖండాల కదలిక (6 దశలు)'],h:340,o:{pitch:.25,yaw:-15*D,needIndia:1,mode:0},modes:[['250 Ma','250 Ma'],['200 Ma','200 Ma'],['150 Ma','150 Ma'],['90 Ma','90 Ma'],['50 Ma','50 Ma'],['Today','నేడు']]},
