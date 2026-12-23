@@ -711,13 +711,32 @@ const qtx=q=>esc(QX(q).q).replace(/\n/g,'<br>');
 function hHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function hRng(seed){let t=seed>>>0;return()=>{t=(t+0x6D2B79F5)>>>0;let r=Math.imul(t^(t>>>15),1|t);r=(r+Math.imul(r^(r>>>7),61|r))^r;return((r^(r>>>14))>>>0)/4294967296}}
 function hSeeded(arr,key){const r=hRng(hHash(String(key))),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function histPaper(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];const order=HIST.ch.map(c=>c[0]),name=Object.fromEntries(HIST.ch);
+function histPaperOld(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];const order=HIST.ch.map(c=>c[0]),name=Object.fromEntries(HIST.ch);
   const chs=hSeeded(order,'paper'+dt).slice(0,HIST_N).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
   return chs.map(ch=>{const pool=HIST.q.filter(x=>x.c===ch&&!(x.d&&x.d>dt)).map(x=>x.b),b=hSeeded(pool,'pick'+dt)[0],x=HIST.q.find(y=>y.b===b),ord=x.f||hSeeded([0,1,2,3],'po'+dt+b);
     const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(0),e:x.e,t:x.t,sec:'History & Culture',ex:[name[ch]],hist:1};
     if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
     const t=typeof HIST_TE!=='undefined'&&HIST_TE[x.b];if(t){q.tq=t[0];q.to=ord.map(i=>t[1][i]);q.te=t[2];if(t[3])q.ttbl=[['జాబితా-I ('+t[3].h1+')','జాబితా-II ('+t[3].h2+')']].concat(t[3].l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+t[3].l2[k]]))}
     return q})}
+/* Indian history only (same builder as the apt-paper server function) */
+const HPER=[['Ancient',8,['prehistory','chalco','indus','vedic','sixth','maurya','postmaurya','gupta','postgupta'],[]],
+ ['Medieval',8,['earlymed','c13','c14','mughal','maratha','bhakti'],['mughal','c13','c14','earlymed','bhakti','maratha']],
+ ['Modern',14,['c18','europeans','britraj','consol','econ','reform','revolts','r1857','nm1','nm2','facts','postind'],['nm2','nm1','reform','econ','r1857','britraj']]];
+const HNOAP=new Set([3669,3757,3817,3819,4066,4265,4333,4353,5054,5113,5149,5174]);
+function histQ(x,ch,name,dt,per){const ord=x.f||hSeeded([0,1,2,3],'po'+dt+x.b);
+  const q={q:x.q,o:ord.map(i=>x.o[i]),a:ord.indexOf(0),e:x.e,t:x.t,sec:'Indian History - '+per,ex:[name[ch]],hist:1};
+  if(x.m)q.tbl=[['List-I ('+x.m.h1+')','List-II ('+x.m.h2+')']].concat(x.m.l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+x.m.l2[k]]));
+  const t=typeof HIST_TE!=='undefined'&&HIST_TE[x.b];if(t){q.tq=t[0];q.to=ord.map(i=>t[1][i]);q.te=t[2];if(t[3])q.ttbl=[['జాబితా-I ('+t[3].h1+')','జాబితా-II ('+t[3].h2+')']].concat(t[3].l1.map((v,k)=>['ABCD'[k]+'. '+v,HRN[k]+'. '+t[3].l2[k]]))}
+  return q}
+function histPaper(dt){if(typeof HIST==='undefined')return (SRVP.H||{})[dt]||[];
+  const at=data&&data.att&&data.att['H:'+dt];if(at&&!at.qs&&dt<'2026-12-22')return histPaperOld(dt);
+  const name=Object.fromEntries(HIST.ch),out=[];
+  HPER.forEach(P=>{const per=P[0],n=P[1],chs=P[2],ex=P[3];let sel=hSeeded(chs,'hp'+per+dt).slice(0,n);
+    if(sel.length<n)sel=sel.concat(hSeeded(ex,'hx'+per+dt).slice(0,n-sel.length));
+    const used={};const rows=sel.map(ch=>{const pool=hSeeded(HIST.q.filter(x=>x.c===ch&&!(x.d&&x.d>dt)&&!(dt>='2026-12-24'&&HNOAP.has(x.b))).map(x=>x.b),'pick'+dt+ch),k=used[ch]||0;used[ch]=k+1;const b=pool[k%pool.length];return {ch,x:HIST.q.find(y=>y.b===b)}});
+    rows.sort((a,b)=>chs.indexOf(a.ch)-chs.indexOf(b.ch));
+    rows.forEach(r=>out.push(histQ(r.x,r.ch,name,dt,per)))});
+  return out}
 function HOPT(){return {brand:'HISTORY DAILY 30',sub:L('Indian History: 8 Ancient, 8 Medieval, 14 Modern  |  APPSC Group 1 / Group 2 pattern','భారత చరిత్ర: ప్రాచీన 8, మధ్యయుగ 8, ఆధునిక 14  |  APPSC గ్రూప్ 1 / గ్రూప్ 2 పద్ధతి'),mins:30}}
 function startHist(dt){const k='H:'+dt;if(data.att[k])return showResult(k);if(!openOK(dt)&&!(data.cur&&!data.cur.done&&data.cur.key===k))return expiredMsg();
   if(data.cur&&!data.cur.done){if(data.cur.key===k)return resumeExam();return sheet(`<div class="h3">Finish your open paper first</div><p class="mut sm">You have “${esc(data.cur.title)}” in progress. Resume it and submit, then start the history paper.</p><div class="row"><button class="btn ghost" onclick="closeSheet()">Close</button><button class="btn" onclick="closeSheet();resumeExam()">Resume</button></div>`)}
